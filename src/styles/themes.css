@@ -1,0 +1,64 @@
+/*
+ * DigitalScopeLab theme layer — semantic color tokens (UI_UX_PLAN §3.1–3.3).
+ * Tokens are semantic (no hue words); themes only swap values.
+ * Status colors are reserved for status presentation, never decoration.
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #fcfcfa;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f4f4f1;
+  --border: #e5e5e0;
+  --border-strong: #cfcfc8;
+
+  --text-primary: #191a1c;
+  --text-secondary: #55565a;
+  --text-tertiary: #8a8b90;
+
+  /* Focus Amber */
+  --accent: #b7791f;
+  --accent-strong: #8c5a12;
+  --accent-fill: #e8a33d;
+  --accent-contrast: #1c1508;
+  --accent-subtle: rgb(232 163 61 / 0.12);
+
+  --grid-line: rgb(25 26 28 / 0.05);
+
+  /* semantic status */
+  --status-online: #0e9f6e;
+  --status-beta: #0369a1;
+  --status-development: #6d28d9;
+  --status-maintenance: #c2410c;
+  --status-offline: #9f1239;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0c0d0f;
+  --bg-elevated: #131417;
+  --bg-subtle: #17181c;
+  --border: #26272c;
+  --border-strong: #3a3b42;
+
+  --text-primary: #f2f3f5;
+  --text-secondary: #a6a7ad;
+  --text-tertiary: #6e6f76;
+
+  --accent: #f2b84b;
+  --accent-strong: #ffc96b;
+  --accent-fill: #e8a33d;
+  --accent-contrast: #1c1508;
+  --accent-subtle: rgb(242 184 75 / 0.14);
+
+  --grid-line: rgb(242 243 245 / 0.05);
+
+  --status-online: #34d399;
+  --status-beta: #38bdf8;
+  --status-development: #a78bfa;
+  --status-maintenance: #fb923c;
+  --status-offline: #fb7185;
+}

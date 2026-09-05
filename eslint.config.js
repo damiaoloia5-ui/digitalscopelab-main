@@ -16,6 +16,8 @@ export default tseslint.config(
     rules: {
       'no-console': 'error',
       'vue/multi-word-component-names': 'off',
+      // TS type-only props express optionality; runtime defaults are unnecessary
+      'vue/require-default-prop': 'off',
     },
   },
   eslintConfigPrettier,
