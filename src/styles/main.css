@@ -1,0 +1,63 @@
+/*
+ * Temporary scaffold styles — Phase 1 engineering verification only.
+ * Replaced in Phase 2 by the DigitalScopeLab design system
+ * (tokens.css / themes.css / base.css / utilities.css per UI_UX_PLAN §3).
+ * The values below intentionally preview the Phase 2 neutral palette,
+ * but they are NOT the token system yet.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    'Inter Variable', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  background: #fcfcfa;
+  color: #191a1c;
+}
+
+.scaffold {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.scaffold__eyebrow {
+  margin: 0;
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a8b90;
+}
+
+.scaffold__title {
+  margin: 0;
+  font-size: 40px;
+  letter-spacing: -0.02em;
+}
+
+.scaffold__slogan {
+  margin: 0;
+  font-size: 17px;
+  color: #55565a;
+}
+
+.scaffold__note {
+  margin: 0;
+  font-family: 'JetBrains Mono Variable', monospace;
+  font-size: 12px;
+  color: #8a8b90;
+}
