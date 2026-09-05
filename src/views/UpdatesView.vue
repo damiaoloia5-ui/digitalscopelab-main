@@ -1,16 +1,21 @@
 <script setup lang="ts">
 import AppContainer from '@/components/layout/AppContainer.vue'
-import SectionHeader from '@/components/common/SectionHeader.vue'
+import UpdatesContent from '@/components/updates/UpdatesContent.vue'
 </script>
 
 <template>
   <AppContainer>
-    <section class="section placeholder">
-      <SectionHeader
-        eyebrow="Lab Journal"
-        title="Updates"
-        description="更新动态时间线在 Phase 7 构建。"
-      />
-    </section>
+    <Suspense>
+      <UpdatesContent />
+      <template #fallback>
+        <div class="page-fallback" />
+      </template>
+    </Suspense>
   </AppContainer>
 </template>
+
+<style scoped>
+.page-fallback {
+  min-height: 50vh;
+}
+</style>
