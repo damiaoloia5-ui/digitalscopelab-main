@@ -12,3 +12,11 @@ export const STATUS_META: Readonly<Record<ServiceStatus, { label: string }>> = O
   maintenance: { label: 'Maintenance' },
   offline: { label: 'Offline' },
 })
+
+/** Update type presentation metadata (labels are brand-layer English). */
+export const UPDATE_TYPE_META: Readonly<Record<string, { label: string }>> = Object.freeze({
+  release: { label: 'Release' },
+  milestone: { label: 'Milestone' },
+  post: { label: 'Post' },
+  announcement: { label: 'Announcement' },
+})
