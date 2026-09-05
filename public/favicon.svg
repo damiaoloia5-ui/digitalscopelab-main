@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- DigitalScopeLab mark — reticle with signal arc, Focus Amber -->
+  <circle cx="256" cy="256" r="176" stroke="#E8A33D" stroke-width="28"/>
+  <path d="M256 24v88M256 400v88M24 256h88M400 256h88" stroke="#E8A33D" stroke-width="28" stroke-linecap="round"/>
+  <path d="M354 98a176 176 0 0 1 78 146" stroke="#B7791F" stroke-width="36" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="30" fill="#E8A33D"/>
+</svg>

@@ -20,5 +20,12 @@ export default tseslint.config(
       'vue/require-default-prop': 'off',
     },
   },
+  {
+    // Node build scripts: console is their output channel
+    files: ['scripts/**/*.mjs'],
+    rules: {
+      'no-console': 'off',
+    },
+  },
   eslintConfigPrettier,
 )

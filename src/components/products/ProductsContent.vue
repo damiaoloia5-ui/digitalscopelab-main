@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useHead } from '@unhead/vue'
+
 import SectionHeader from '@/components/common/SectionHeader.vue'
 import ProductCard from '@/components/products/ProductCard.vue'
 import StatusSummary from '@/components/products/StatusSummary.vue'
@@ -21,6 +23,26 @@ const counts = countByStatus(services)
 function tierOf(service: ServiceItem): 'feature' | 'compact' {
   return service.category === 'service' ? 'compact' : 'feature'
 }
+
+// Structured data: SoftwareApplication for real, live products only.
+const appsJsonLd = JSON.stringify(
+  services
+    .filter((service) => service.url && service.category !== 'service')
+    .map((service) => ({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: service.name,
+      url: service.url,
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Web',
+      ...(service.version ? { softwareVersion: service.version.replace(/^v/, '') } : {}),
+      ...(service.description ? { description: service.description } : {}),
+    })),
+)
+
+useHead({
+  script: [{ type: 'application/ld+json', innerHTML: appsJsonLd }],
+})
 </script>
 
 <template>
