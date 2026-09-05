@@ -41,6 +41,10 @@ const ctaLabel = computed(() => CTA_BY_STATUS[props.service.status] ?? 'Visit')
 
     <p class="product-card__tagline">{{ service.tagline }}</p>
 
+    <ul v-if="tier === 'feature' && service.highlights?.length" class="product-card__highlights">
+      <li v-for="item in service.highlights.slice(0, 3)" :key="item">{{ item }}</li>
+    </ul>
+
     <div v-if="tier === 'feature' && service.tags?.length" class="product-card__tags">
       <TagPill v-for="tag in service.tags" :key="tag">{{ tag }}</TagPill>
     </div>
@@ -109,6 +113,22 @@ const ctaLabel = computed(() => CTA_BY_STATUS[props.service.status] ?? 'Visit')
   font-size: var(--fs-body-s);
   color: var(--text-secondary);
   flex: 1;
+}
+
+.product-card__highlights {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.product-card__highlights li {
+  font-size: var(--fs-body-s);
+  color: var(--text-secondary);
+}
+
+.product-card__highlights li::before {
+  content: '+ ';
+  color: var(--accent);
+  font-family: var(--font-mono);
 }
 
 .product-card__tags {
