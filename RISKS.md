@@ -1,6 +1,6 @@
 # DigitalScopeLab — Risk Analysis
 
-> 版本：v0.1-draft · 日期：2026-09-05 · 状态：待评审
+> 版本：v0.1 · 日期：2026-09-05 · 状态：Approved / In Development（Phase 0 Review Fix 已并入）
 > 配套文档：[PRODUCT_PLAN.md](./PRODUCT_PLAN.md) · [UI_UX_PLAN.md](./UI_UX_PLAN.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [ROADMAP.md](./ROADMAP.md)
 
 风险分级：🔴 高（需主动设计规避）· 🟡 中（需监控）· 🟢 低（已由架构覆盖）。
@@ -11,7 +11,7 @@
 
 | # | 风险 | 级 | 影响 | 缓解方案 |
 | --- | --- | --- | --- | --- |
-| T1 | **vite-ssg 与最新 Vite 版本兼容性滞后**，升级受阻 | 🟡 | 构建链断裂 | Phase 1 即验证组合；必要时锁低一档 Vite（静态站无新特性刚需）；回退链：vite-plugin-prerender → SPA+useHead（ARCHITECTURE §1.3） |
+| T1 | **vite-ssg 与最新 Vite 版本兼容性滞后**，升级受阻 | 🟢 | 构建链断裂 | ✅ Phase 1 已实测锁定兼容版本组合（以 package-lock.json 为准）；后续升级 Vite 前先核对 vite-ssg peer 范围；回退链：vite-plugin-prerender → SPA+useHead（ARCHITECTURE §1.3） |
 | T2 | 依赖漂移：小工具站被依赖腐蚀（动画库/UI 库偷偷进包） | 🟡 | bundle 超预算、模板感 | 依赖白名单制（ARCHITECTURE §1.1 之外一律先评审）；Phase 10 visualizer 审计；性能预算写入验收 |
 | T3 | 自托管字体体积拖慢首屏 | 🟢 | LCP 劣化 | 可变字体 + unicode-range 子集 + `font-display: swap` + preload 两个 woff2；CJK 永不打包 |
 | T4 | Windows（开发）与 Linux（部署）路径/构建差异 | 🟢 | 部署脚本失效 | 产物为纯静态，rsync 目录整体传输；脚本在 Git Bash 验证 |
@@ -21,7 +21,7 @@
 | # | 风险 | 级 | 影响 | 缓解方案 |
 | --- | --- | --- | --- | --- |
 | A1 | **配置文件膨胀与漂移**（几十个服务后难以维护、字段错填） | 🔴 | 数据错乱、页面异常 | 类型即约束 + Phase 4 配置不变式单测（枚举/唯一性/URL 白名单）；按 category 拆文件；v0.3+ 迁 API |
-| A2 | **config → API 迁移断层**（后期改动面失控） | 🟡 | 重写页面 | `services/provider.ts` 单出口边界层已前置；组件只认接口不认数据来源（ARCHITECTURE §3） |
+| A2 | **config → API 迁移断层**（后期改动面失控） | 🟡 | 重写页面 | `services/provider.ts` 单出口边界层已前置；**全部 Provider API 自 V0.1 即为 Promise 签名**，同步→异步迁移缝已固化；组件只认接口不认数据来源（ARCHITECTURE §3） |
 | A3 | 主站与子项目意外耦合（import/构建依赖） | 🔴 | 破坏故障隔离承诺 | 架构契约：主站对子项目的认知仅来自配置/HTTP；Code review 检查项 |
 | A4 | 前端状态蔓延，后期 Pinia 迁移成本高 | 🟢 | 返工 | V0.1 状态面极小且集中在 composable，迁移路径已演练（ROADMAP v0.2） |
 
@@ -47,7 +47,7 @@
 
 | # | 风险 | 级 | 影响 | 缓解方案 |
 | --- | --- | --- | --- | --- |
-| P1 | **发布操作影响既有子域名服务**（blog/diagram/nav/api） | 🔴 | 生产事故 | 独立 server block/root；只 `nginx -t && reload` 不 restart；symlink 原子切换秒级回滚；首次上线先在非高峰操作 |
+| P1 | **发布操作影响既有子域名服务**（blog/diagram/nav/api） | 🔴 | 生产事故 | 独立 server block/root；**常规静态发布零 Nginx 操作**（symlink 原子切换、秒级回滚）；仅 Nginx 配置本身变更时 `nginx -t` + graceful reload（reload 作用于整棵配置树，非单个 vhost）；首次上线非高峰操作 |
 | P2 | 证书配置失误（多子域共存） | 🔴 | 全站不可达 | 主站单独 certbot 域名，不动既有证书；续期定时任务验证；部署前备份 nginx 配置 |
 | P3 | 缓存策略错误导致用户看到旧版 | 🟡 | 更新不生效 | 资源带哈希 + immutable 一年；index.html no-cache；发布后强制刷新验证 |
 | P4 | 单人 VPS 资源（带宽/内存）被构建挤占 | 🟢 | 服务抖动 | 本地构建 + 仅上传产物；服务器零构建 |
@@ -82,3 +82,10 @@
 
 - 🔴 高风险 6 项（A1 配置漂移、A3 耦合隔离、D1 同质化、S1 SEO 抓取、P1 发布隔离、P2 证书、M3 信息暴露）——**全部已有结构性缓解**并落在对应 Phase 的验收标准中。
 - 每阶段汇报需更新本表：新增风险入表，已缓解风险标记关闭。
+
+---
+
+## 更新记录
+
+- 2026-09-05（Phase 0 Review Fix）：T1 由 🟡 调整为 🟢 待 Phase 1 实测后确认；A2 迁移缝固化为 Promise 契约；P1 按真实 Nginx 行为修正（常规静态发布零 Nginx 操作，reload 作用于整棵配置树）。
+- 2026-09-05（Phase 1 完成后）：T1 正式关闭（兼容组合已实测锁定）。

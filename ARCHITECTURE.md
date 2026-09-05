@@ -1,6 +1,6 @@
 # DigitalScopeLab — Architecture
 
-> 版本：v0.1-draft · 日期：2026-09-05 · 状态：待评审
+> 版本：v0.1 · 日期：2026-09-05 · 状态：Approved / In Development（Phase 0 Review Fix 已并入）
 > 配套文档：[PRODUCT_PLAN.md](./PRODUCT_PLAN.md) · [UI_UX_PLAN.md](./UI_UX_PLAN.md) · [ROADMAP.md](./ROADMAP.md) · [RISKS.md](./RISKS.md)
 
 ---
@@ -20,8 +20,10 @@
 | CSS（原生现代架构） | Cascade Layers + Nesting | ✅ 自建设计系统，**不用** Tailwind/UnoCSS（见 §2） |
 | @vueuse/core | latest | ✅ 树摇后按需仅 KB 级：主题/媒体查询/IO 观察 |
 | lucide-vue-next | latest | ✅ 图标按需 tree-shaking |
+| @vitejs/plugin-vue | latest | ✅ Vite 官方 Vue SFC 编译插件（构建必需） |
+| @unhead/vue | Phase 1 实测锁定 | ✅ vite-ssg 配套 head 管理：title/meta/OG/JSON-LD 单一出口 |
 | @fontsource-variable/inter + jetbrains-mono | latest | ✅ 自托管可变字体，OFL 许可 |
-| Vitest | ^3 | ✅ 仅测配置解析/主题逻辑/关键交互 |
+| Vitest + @vue/test-utils + happy-dom | Phase 1 实测锁定 | ✅ 组件测试仅选一个 DOM runtime（happy-dom：较 jsdom 更轻更快）；仅测配置/逻辑/关键交互，不测纯展示 |
 | ESLint(flat) + Prettier + vue-tsc | latest | ✅ 工程质量底线 |
 
 ### 1.2 否决项与理由
@@ -107,19 +109,24 @@ digitalscopelab/
 ```text
 src/config/*.ts  ──(类型约束)──►  src/services/provider.ts  ──►  组件/composable
       ▲                                      │
-      │  V0.1 同步导出                        │  接口签名固定
+      │  V0.1 async 导出（本地 config）        │  接口签名固定
       │                                      ▼
    人工维护                        v0.3+ 可替换为 HTTP(Status API)
                                              │
                                              ▼
                                     config → API → database 迁移路径
+// services/provider.ts —— 自 V0.1 起统一 Promise 签名（异步迁移契约）
+export async function getServices(): Promise<readonly ServiceItem[]>
+export async function getTools(): Promise<readonly ToolItem[]>
+export async function getUpdates(): Promise<readonly UpdateEntry[]>
+// V0.1 实现直接返回本地配置快照；v0.3+ 内部替换为 fetch + 内存缓存，签名与调用方不变
 ```
 
 新增服务的完整动作：`services.ts` 增加一个对象字面量 → 全站（首页矩阵/产品页/工具页/状态汇总/sitemap 外链）自动更新。
 
 ### 3.2 迁移缝（Build for Extension）
 
-`provider.ts` 对外暴露同步/异步均可实现的函数签名（V0.1 直接返回静态数据；v0.3 改为 `fetch` + 内存缓存，调用方零改动）。状态数据专门隔离在 `services/status.ts` + `useServiceStatus()`，是第一个 API 化的候选点。
+`provider.ts` 的全部数据访问 API **自 V0.1 起即为 `Promise` 签名**——V0.1 返回本地配置快照，v0.3+ 内部替换为 `fetch` + 内存缓存时签名不变，"组件零修改"才真实成立（若 V0.1 用同步签名、v0.3 改异步，所有调用方都要改）。状态数据专门隔离在 `services/status.ts` + `useServiceStatus()`，是第一个 API 化的候选点。
 
 ---
 
@@ -128,7 +135,7 @@ src/config/*.ts  ──(类型约束)──►  src/services/provider.ts  ──
 ```text
 层级（@layer）：tokens → themes → base → components → utilities
 主题：html[data-theme="light"|"dark"]，语义 token 不含色相词
-FOUC：index.html 内联脚本（≤20 行，sha256 进 CSP）先于绘制设置 data-theme
+FOUC：index.html 内联脚本（≤20 行，其哈希计入 CSP 的 script-src 指令）先于绘制设置 data-theme
 ```
 
 Tailwind/UnoCSS 的否决理由见 §1.2。约束：组件内允许 scoped style，但**新颜色/字号/间距必须引用 token**，禁止字面量（ESLint 自定义规则或 review 约定，Phase 9 抽查）。
@@ -157,7 +164,7 @@ export interface ServiceItem {
   shortName?: string
   tagline: string                 // 卡片一句话
   description: string             // 详情长描述
-  url: string                     // 主入口（外链子域名）
+  url?: string                  // 主入口；未上线服务省略（禁止填虚假地址）
   category: ServiceCategory
   status: ServiceStatus
   version?: string                // 'v0.9.0'
@@ -229,7 +236,7 @@ export interface ServiceStatusInfo {   // v0.3 Status API 的目标形状
 // package.json scripts
 {
   "dev": "vite",
-  "build": "vue-tsc -b && vite-ssg build",      // 类型检查前置进构建
+  "build": "vue-tsc --noEmit && vite-ssg build", // 类型检查前置：类型失败则构建失败
   "preview": "vite preview",
   "lint": "eslint .",
   "lint:fix": "eslint . --fix",
@@ -270,8 +277,13 @@ meta      每路由 title/description/canonical/OG/Twitter，统一在 views + h
 响应头    Nginx 层：HSTS（证书稳定后）、X-Content-Type-Options: nosniff、
           Referrer-Policy: strict-origin-when-cross-origin、X-Frame-Options: DENY、
           Permissions-Policy（最小集）、Content-Security-Policy
-CSP       default-src 'self'；style-src 'self' + FOUC 内联脚本 sha256；img-src 'self' data:；
-          connect-src 'self'（v0.3 再加 status API 域）；frame-ancestors 'none'
+CSP       （Phase 10 定稿；脚本哈希基于最终 FOUC 内联代码生成；正式方案禁用 unsafe-inline）
+          default-src 'self'；
+          script-src 'self' 'sha256-<fouc-script-hash>'   ← FOUC 内联脚本的哈希属于 script-src
+          style-src 'self'；
+          img-src 'self' data:；font-src 'self'
+          connect-src 'self'（v0.3 再加 Status API 域）
+          frame-ancestors 'none'；base-uri 'self'
 依赖      锁版本（package-lock），如入 npm audit 流程
 ```
 
@@ -282,7 +294,8 @@ CSP       default-src 'self'；style-src 'self' + FOUC 内联脚本 sha256；img
 ### 10.1 隔离原则
 
 - 每域名独立 server block、独立 root，互不共享配置片段（除证书通用 snippet）。
-- 主站发布只 `reload` 自己的配置且先 `nginx -t`；**绝不 restart**（避免惊扰其他 vhost 连接）。
+- **常规静态版本发布零 Nginx 操作**：上传新 release → 切换 `current` symlink 即时生效，天然不触碰其他 vhost。
+- 仅当 **Nginx 配置本身变更**（server block / 安全头 / CSP / 缓存规则 / TLS / 证书 / 域名 / include）时，才执行 `nginx -t && systemctl reload nginx`。reload 是对**整棵配置树**的优雅重载（graceful）——不存在"只 reload 某个 vhost"，只是不影响存量连接。
 - 发布采用版本目录 + symlink 原子切换，回滚 = 切回旧 symlink。
 
 ### 10.2 目录与发布流
@@ -294,7 +307,10 @@ CSP       default-src 'self'；style-src 'self' + FOUC 内联脚本 sha256；img
 
 本地：npm run build
       rsync -avz --delete dist/ server:/var/www/digitalscopelab/releases/v0.1.0/
-      ssh server 'ln -sfn …/releases/v0.1.0 …/current && nginx -t && nginx -s reload'
+      验证：抽查 release 目录关键文件（index.html / assets 完整性）
+      切换：ssh server 'ln -sfn …/releases/v0.1.0 …/current'   # 原子切换，即时生效
+      Smoke Test：curl 校验首页关键内容
+      （Nginx 配置未变化 → 不执行任何 reload；回滚 = 切回旧 release 的 symlink）
 ```
 
 ### 10.3 Nginx server block 样例（完整版 Phase 10 随 DEPLOYMENT.md 交付）

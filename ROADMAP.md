@@ -1,6 +1,6 @@
 # DigitalScopeLab — Development Roadmap
 
-> 版本：v0.1-draft · 日期：2026-09-05 · 状态：待评审
+> 版本：v0.1 · 日期：2026-09-05 · 状态：Approved / In Development（Phase 0 Review Fix 已并入）
 > 配套文档：[PRODUCT_PLAN.md](./PRODUCT_PLAN.md) · [UI_UX_PLAN.md](./UI_UX_PLAN.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [RISKS.md](./RISKS.md)
 
 ---
@@ -34,6 +34,8 @@ npm run lint && npm run typecheck && npm run build && npm test
 | 验收标准 | 规划覆盖需求全部 40 节；决策有理由；用户确认后进入 Phase 1 |
 | Commit | `docs: add product, ux, architecture, roadmap and risk planning` |
 
+> **2026-09-05 Phase 0 Review Fix 已并入**：`url` 改为可选并确立 URL/CTA 硬约束；移除虚假 Notify me / Watch CTA；Provider 全量 API 统一 `Promise` 签名；CSP 修正为 script-src 哈希（禁 unsafe-inline）；移除 wireframe 中非法的 `planned` 状态展示（Status 不入 V0.1 矩阵）；Nginx 发布模型修正（常规发布零 Nginx 操作）；测试栈定型（Vitest + @vue/test-utils + happy-dom，单一 DOM runtime）；确立语言策略（English-first Brand + Chinese-support Content）。
+
 ---
 
 ## Phase 1 — 工程脚手架
@@ -41,9 +43,9 @@ npm run lint && npm run typecheck && npm run build && npm test
 | 项 | 内容 |
 | --- | --- |
 | 目标 | 建立可构建、可检查、可测试的空项目骨架 |
-| 修改内容 | 初始化 Vite + Vue3 + TS（strict）；接入 vite-ssg、Vue Router、@vueuse/core、lucide；配置 ESLint(flat)/Prettier/vue-tsc/Vitest；建立 ARCHITECTURE §2 全目录骨架（空占位）；`main.ts` SSG 入口 + 空 App.vue 渲染 |
-| 新增文件 | `package.json` `vite.config.ts` `tsconfig*.json` `eslint.config.js` `.prettierrc` `.gitignore` `.env.example` `index.html` `src/main.ts` `src/App.vue` `src/router/index.ts`（仅 `/`）`src/views/HomeView.vue`（占位）等 |
-| 测试方法 | 四条验收命令全绿；`npm run dev` 可开；`npm run preview` 可看 SSG 产物 |
+| 修改内容 | 初始化 Vite + Vue3 + TS strict（含 `noUncheckedIndexedAccess` / `verbatimModuleSyntax`）；接入 vite-ssg、Vue Router、@vueuse/core、lucide、@unhead/vue（按 vite-ssg 推荐方案验证兼容性并锁定版本）；配置 ESLint(flat)/Prettier/vue-tsc/Vitest + @vue/test-utils + happy-dom；建立目录骨架；`main.ts` SSG 入口 + 工程验证页 |
+| 新增文件 | `package.json` `vite.config.ts` `tsconfig.json` `eslint.config.js` `.prettierrc` `.gitignore` `.env.example` `index.html` `src/main.ts` `src/App.vue` `src/router/index.ts`（仅 `/`）`src/views/HomeView.vue`（占位）等 |
+| 测试方法 | `lint / typecheck / test / build` 全绿；`dist/index.html` 为真实预渲染 HTML（含品牌内容与 title/description，非 SPA 空壳）；`npm run dev` 与 `npm run preview` 冒烟通过 |
 | 验收标准 | strict 无 any 报错；dist 产出含预渲染 index.html；无多余依赖（对照 ARCHITECTURE §1 清单） |
 | Commit | `chore: scaffold vite vue3 typescript project with tooling` |
 
@@ -82,7 +84,7 @@ npm run lint && npm run typecheck && npm run build && npm test
 | 目标 | 建立"加配置即上站"的数据底座 |
 | 修改内容 | `src/types/index.ts` 全量领域类型；`config/services.ts`（6 条初始数据，见 PRODUCT_PLAN §6.3）、`config/tools.ts`、`config/updates.ts`；`services/provider.ts` + `services/status.ts`（静态实现）；`utils/collection.ts`（分组/排序/featured 提取） |
 | 新增文件 | 如上 |
-| 测试方法 | **Vitest 重点**：id 唯一性、status/category 枚举合法、url 为 https 且属白名单域、featured 数量 1–3、updates 按 date 倒序、provider 返回不可变快照 |
+| 测试方法 | **Vitest 重点**：id 唯一性、status/category 枚举合法、url 若存在必须为 https 且属白名单域（无 url 条目不得渲染外链 CTA）、featured 数量 1–3、updates 按 date 倒序、provider 以 Promise 签名返回不可变快照 |
 | 验收标准 | 测试覆盖配置不变式；故意写错配置能被测试捕获（红→绿验证一次） |
 | Commit | `feat: add configuration-driven data layer with typed schemas` |
 
@@ -157,7 +159,7 @@ npm run lint && npm run typecheck && npm run build && npm test
 | 项 | 内容 |
 | --- | --- |
 | 目标 | 达到可发布状态并具备部署手册 |
-| 修改内容 | bundle 分析与削减（懒加载核对、图标按需、字体子集）；`content-visibility` 优化长页；`docs/DEPLOYMENT.md`（发布/回滚/证书/排查）+ Nginx 样例（安全头/缓存/CSP）；**Final Audit 清单**（UI/双主题/响应式/路由/SEO/a11y/性能/build/lint/TS/死代码/依赖审计/安全/Nginx 兼容）逐项勾检 |
+| 修改内容 | bundle 分析与削减（懒加载核对、图标按需、字体子集）；`content-visibility` 优化长页；`docs/DEPLOYMENT.md`（发布/回滚/证书/排查；**常规发布零 Nginx 操作，仅配置变更才 `nginx -t` + graceful reload**）+ Nginx 样例（安全头/缓存/CSP）；**Final Audit 清单**（UI/双主题/响应式/路由/SEO/a11y/性能/build/lint/TS/死代码/依赖审计/安全/Nginx 兼容）逐项勾检 |
 | 新增文件 | `docs/DEPLOYMENT.md` `docs/nginx/digitalscopelab.conf.sample` |
 | 测试方法 | 全验收命令；rollup-plugin-visualizer 产物审计对照性能预算 |
 | 验收标准 | Final Audit 全通过；首屏 JS（gz）≤150KB；部署演练（本地 preview 模拟 Nginx 行为）成功 |

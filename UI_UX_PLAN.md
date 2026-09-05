@@ -1,6 +1,6 @@
 # DigitalScopeLab — UI/UX Plan
 
-> 版本：v0.1-draft · 日期：2026-09-05 · 状态：待评审
+> 版本：v0.1 · 日期：2026-09-05 · 状态：Approved / In Development（Phase 0 Review Fix 已并入）
 > 配套文档：[PRODUCT_PLAN.md](./PRODUCT_PLAN.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [ROADMAP.md](./ROADMAP.md) · [RISKS.md](./RISKS.md)
 
 ---
@@ -77,6 +77,18 @@ CTA secondary    What's New             (/updates)
 ### 2.3 品牌色：Focus Amber
 
 选择理由：开发者站点被蓝/紫/青 saturate，琥珀色具备仪器面板的"焦点指示"气质，暖色在冷灰底上天然醒目，且明暗两主题下均可做出达标对比度——**独特但克制**。
+
+### 2.4 语言规范（V0.1：English-first Brand + Chinese-support Content）
+
+```text
+品牌层（全英文）  站名 / Slogan / 定位语 / 导航（Products·Tools·Updates·About）
+                 区块标题与 eyebrow / 按钮文案（Explore Products·What's New·Open App）
+                 状态标签（Operational·Beta·In Development·Maintenance·Offline）
+                 页脚标题 / mono 读数
+内容层（中文为主）正文段落 / 产品描述 / 关于叙事 / 动态摘要（可含英文原词术语）
+```
+
+硬规则：**同一层级禁止混合语言**——导航不得中英混杂、按钮与状态名称全站统一英文、正文中文段落内英文术语保留原词。本策略是单一语言策略，不是 i18n（i18n 属 v1.x，见 PRODUCT_PLAN §8）。规范依据见 PRODUCT_PLAN §4.4。
 
 ---
 
@@ -176,7 +188,7 @@ Z-Index：base 0 / sticky 100 / drawer 400 / overlay 500 / focus-ring above all
 系统跟随：matchMedia('(prefers-color-scheme: dark)')
 ```
 
-**FOUC 防护（关键）**：`index.html` `<head>` 内联阻塞小脚本（≤ 20 行，CSP 用 sha256 白名单）在任何绘制前读取 localStorage / 系统偏好并设置 `data-theme`。SSG 产物默认输出 `data-theme="light"`（避免暗色用户闪白：脚本先行，无感知）。
+**FOUC 防护（关键）**：`index.html` `<head>` 内联阻塞小脚本（≤ 20 行；其内容哈希计入 CSP 的 **script-src** 指令，Phase 10 定稿）在任何绘制前读取 localStorage / 系统偏好并设置 `data-theme`。SSG 产物默认输出 `data-theme="light"`（避免暗色用户闪白：脚本先行，无感知）。
 
 主题切换控件：Header 右侧三态按钮（Sun / Monitor / Moon 图标），带 `aria-label` 与当前态提示。
 
@@ -207,7 +219,7 @@ Z-Index：base 0 / sticky 100 / drawer 400 / overlay 500 / focus-ring above all
 | Feature（次级 featured） | 4–5 列 | 名称 + tagline + tags + 状态 + Link CTA |
 | Compact（常规条目） | 紧凑行/小卡，4 列网格 | 图标 + 名称 + 一行描述 + 状态点（hover 才出全徽标） |
 
-卡片交互：整卡可点（外链产品）或进入锚点；`coming soon / development` 态卡片降透明度、CTA 变 "Notify me / Watch"（v0.2 接 GitHub）。所有外链 `rel="noopener noreferrer"` + `target="_blank"`。
+卡片交互：整卡可点（外链产品）或进入锚点；`development` 且无 `url` 的卡片降透明度、**仅展示状态文本（In Development / Coming Soon），不渲染任何 CTA**——V0.1 无订阅/通知/账户能力，UI 不承诺系统当前不存在的能力；`development` 但有**真实可访问**测试地址的卡片，CTA 方可为 `Preview` / `Open Beta`。所有外链 `rel="noopener noreferrer"` + `target="_blank"`。
 
 ### 5.4 SectionHeader（区块头模式，全站统一）
 
@@ -237,7 +249,7 @@ Z-Index：base 0 / sticky 100 / drawer 400 / overlay 500 / focus-ring above all
 │         独立软件实验室，打造制图平台、开发者工具与在线工具……      │
 │         [ Explore Products → ]  [ What's New ]                │
 │                                                              │
-│   ● 6 services · 2 operational · 3 in development  (状态条)   │
+│   ● 6 services · 2 operational · 1 beta · 3 in development        │
 ├──────────────────────────────────────────────────────────────┤
 │ FEATURED ────────────────────────────────────────────────────│
 │ ┌────────────────────────┐  DigitalScope Diagram             │
@@ -251,9 +263,9 @@ Z-Index：base 0 / sticky 100 / drawer 400 / overlay 500 / focus-ring above all
 │ ┌───────────────┐ ┌───────────────┐                          │
 │ │ DevPrompt  ⬤dev│ │ Tools       ⬤dev│   ← Feature 级        │
 │ └───────────────┘ └───────────────┘                          │
-│ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐              │
-│ │ Blog  ●on│ │ Nav   ●on│ │ Docs  ⬤dev│ │ Status ○planned│   │
-│ └─────────┘ └─────────┘ └─────────┘ └─────────┘ ← Compact    │
+│ ┌─────────┐ ┌─────────┐ ┌─────────┐                          │
+│ │ Blog  ●on│ │ Nav   ●on│ │ Docs  ⬤dev│     ← Compact          │
+│ └─────────┘ └─────────┘ └─────────┘                          │
 ├──────────────────────────────────────────────────────────────┤
 │ TOOLS ── SQL · JSON · Encoding · Network · AI …  [All tools →]│
 ├──────────────────────────────────────────────────────────────┤
@@ -266,7 +278,7 @@ Z-Index：base 0 / sticky 100 / drawer 400 / overlay 500 / focus-ring above all
 ├──────────────────────────────────────────────────────────────┤
 │ ABOUT BAND ── 独立 · 配置驱动 · 为扩展而建 + 微型生态图         │
 ├──────────────────────────────────────────────────────────────┤
-│ FOOTER: sitemap / 生态子域 / Status / 主题 / © 2026           │
+│ FOOTER: sitemap / 生态子域 / Status Platform · planned（纯文本）/ 主题 │
 └──────────────────────────────────────────────────────────────┘
 ```
 

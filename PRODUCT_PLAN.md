@@ -1,6 +1,6 @@
 # DigitalScopeLab — Product Plan
 
-> 版本：v0.1-draft · 日期：2026-09-05 · 状态：待评审
+> 版本：v0.1 · 日期：2026-09-05 · 状态：Approved / In Development（Phase 0 Review Fix 已并入）
 > 配套文档：[UI_UX_PLAN.md](./UI_UX_PLAN.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [ROADMAP.md](./ROADMAP.md) · [RISKS.md](./RISKS.md)
 
 ---
@@ -83,6 +83,17 @@ Actual Services  真正的服务运行与交付
 
 > 原则：当前不用 ≠ 当前全部开发。预留能力以"架构接缝"形式存在，不写死也不提前实现。
 
+### 4.4 语言策略（V0.1）
+
+采用 **English-first Brand + Chinese-support Content**（这是单一语言策略，不是 i18n；i18n 属 v1.x）：
+
+| 层 | 语言 | 覆盖范围 |
+| --- | --- | --- |
+| 品牌层 | 全英文 | 站名、Slogan、定位语、导航（Products / Tools / Updates / About）、区块标题与 eyebrow、按钮文案（Explore Products / What's New / Open App）、状态标签（Operational / Beta / In Development / Maintenance / Offline）、页脚标题、mono 读数 |
+| 内容层 | 中文为主 + 必要英文术语 | 正文段落、产品描述、关于叙事、动态摘要 |
+
+硬规则：**同一层级禁止混合语言**——导航不得中英混杂、按钮全站统一英文、状态名称全站统一英文；中文正文内嵌英文术语（如 ER Diagram、Chen Notation）保留原词。理由：品牌面向国际开发者形象，而当前主要访问者仍以中文用户为主。
+
 ---
 
 ## 5. 信息架构（IA）
@@ -134,7 +145,7 @@ Blog 为外部子域，不出现在主导航（放在 Footer 生态区与首页�
 ```text
 product   产品     — 有独立子域名、版本生命周期、面向用户的软件（Diagram、DevPrompt）
 tool      工具     — tools.* 下的在线工具矩阵（未来大量扩展）
-service   服务     — 生态支撑服务（Blog、Navigation、Docs、Status、API*）
+service   服务     — 生态支撑服务（Blog、Navigation、Docs；内部 API 永不公开）
 project   项目     — 实验/开源/孵化中项目（v0.2 启用）
 ```
 
@@ -150,7 +161,7 @@ interface ServiceItem {
   shortName?: string
   tagline: string            // 卡片一句话
   description: string        // 详情页多行描述
-  url: string
+  url?: string              // 主入口（外链子域名）；未上线服务省略，禁止填虚假地址
   category: ServiceCategory
   status: ServiceStatus
   version?: string
@@ -159,23 +170,34 @@ interface ServiceItem {
   links?: { docs?: string; repo?: string }
   featured?: boolean         // 首页 Spotlight / 加大卡片
   highlights?: string[]      // 产品页能力要点
-  since?: string             // 立项时间 '2025-06'
+  since?: string             // 'YYYY-MM'
   order?: number             // 同级排序权重
 }
 ```
 
+**URL 与 CTA 规则（硬约束）**：
+
+```text
+存在 url    → 卡片可渲染 Open App / Visit / Preview 等真实可用的外链 CTA
+不存在 url  → 仅展示状态信息（In Development / Coming Soon），不渲染任何可点击入口
+任何情况下  → 禁止为了满足类型而填入尚不存在、不可访问的地址
+```
+
+> 原则：**UI 不承诺系统当前不存在的能力**。V0.1 无订阅/通知/账户系统，因此不出现 Notify me / Watch 类 CTA；`development` 但存在真实可访问测试地址的服务，方可使用 `Preview` / `Open Beta` CTA。
+
 ### 6.3 V0.1 初始数据（基于现况）
 
-| id | 名称 | 分类 | 状态 | 版本 | featured |
-| --- | --- | --- | --- | --- | --- |
-| diagram | DigitalScope Diagram | product | beta | 0.9.0 | ✅（旗舰 Spotlight） |
-| devprompt | DevPrompt | product | development | — | ✅ |
-| tools | Tools Platform | tool | development | — | — |
-| blog | Blog | service | online | — | — |
-| nav | Navigation | service | online | — | — |
-| docs | Docs | service | development | — | — |
+| id | 名称 | 分类 | 状态 | 版本 | url | featured |
+| --- | --- | --- | --- | --- | --- | --- |
+| diagram | DigitalScope Diagram | product | beta | 0.9.0 | ✅ diagram.* | ✅（旗舰 Spotlight） |
+| devprompt | DevPrompt | product | development | — | ✅ dev.* | ✅ |
+| tools | Tools Platform | tool | development | — | —（未上线） | — |
+| blog | Blog | service | online | — | ✅ blog.* | — |
+| nav | Navigation | service | online | — | ✅ nav.* | — |
+| docs | Docs | service | development | — | —（未上线） | — |
 
 > 安全约束：`api.digitalscopelab.com` 等内部/敏感服务**永不进入公开配置**。
+> Status Platform（status.*）在真正成为可访问服务之前**不进入产品矩阵**，仅在 Footer / 未来规划中以纯文本 "planned" 呈现——不为它扩展 `planned` 状态枚举。
 
 ### 6.4 状态体系（5 态，V0.1 静态 → V0.3 实时）
 
@@ -204,7 +226,7 @@ Header（sticky）
 5  Lab / Projects       简条（V0.1 少量真实条目，避免占版面）
 6  Latest Updates       最近 3 条动态时间线 + Blog 入口
 7  About Band           实验室原则 + 微型生态全景图
-Footer                 站点地图 / 生态子域 / Status 入口 / 主题切换
+Footer                 站点地图 / 生态子域 / Status Platform（planned，纯文本）/ 主题切换
 ```
 
 关键判断：
