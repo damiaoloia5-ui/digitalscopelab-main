@@ -6,9 +6,13 @@
     <title>DigitalScopeLab</title>
     <script>
       // FOUC protection — resolves the theme before first paint.
+      // Also flags JS availability so scroll-reveal only hides content for
+      // real clients (progressive enhancement, see utilities.css).
       // The hash of this inline script is allow-listed in the CSP script-src
       // directive (finalized in Phase 10). Keep under 20 lines.
       ;(function () {
+        var d = document.documentElement
+        d.classList.add('js')
         var stored = null
         try {
           stored = localStorage.getItem('dsl-theme')
@@ -21,7 +25,7 @@
             : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
               ? 'dark'
               : 'light'
-        document.documentElement.dataset.theme = theme
+        d.dataset.theme = theme
       })()
     </script>
   </head>

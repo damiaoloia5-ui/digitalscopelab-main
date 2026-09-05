@@ -30,13 +30,15 @@
   background: linear-gradient(to right, var(--border-strong), var(--border) 60%, transparent);
 }
 
-/* scroll reveal — activated by useScrollReveal (respects reduced motion) */
-.reveal {
+/* scroll reveal — activated by useScrollReveal (respects reduced motion).
+   Only hides content when JS is confirmed present (html.js set by the FOUC
+   script), so crawlers and no-JS visitors always see the full page. */
+html.js .reveal {
   opacity: 0;
   transform: translateY(12px);
 }
 
-.reveal.is-revealed {
+html.js .reveal.is-revealed {
   opacity: 1;
   transform: none;
   transition:
