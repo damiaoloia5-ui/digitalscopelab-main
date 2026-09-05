@@ -3,76 +3,50 @@ import { ArrowUpRight } from 'lucide-vue-next'
 
 import AppContainer from '@/components/layout/AppContainer.vue'
 import SectionHeader from '@/components/common/SectionHeader.vue'
-import { siteConfig, socials } from '@/config/site'
+import { socials } from '@/config/site'
+import { useI18n } from '@/locales'
 
-const TECH_STACK = [
-  'Vue 3 · TypeScript strict',
-  'Vite · vite-ssg 预渲染',
-  '原生 CSS 设计系统（Design Tokens）',
-  'Vitest · ESLint · Prettier',
-  'Nginx · 纯静态部署',
-] as const
+const { t } = useI18n()
 
 const ECOSYSTEM = [
-  { domain: 'digitalscopelab.com', note: '品牌门户 · 你在这里' },
-  { domain: 'diagram.digitalscopelab.com', note: '在线制图平台 · Beta' },
-  { domain: 'dev.digitalscopelab.com', note: 'DevPrompt · In Development' },
-  { domain: 'blog.digitalscopelab.com', note: '技术博客 · Operational' },
-  { domain: 'nav.digitalscopelab.com', note: '个人导航 · Operational' },
-  { domain: 'tools.digitalscopelab.com', note: '工具矩阵 · Planned' },
-  { domain: 'status.digitalscopelab.com', note: '状态平台 · Planned' },
+  { domain: 'digitalscopelab.com', noteIndex: 0 },
+  { domain: 'diagram.digitalscopelab.com', noteIndex: 1 },
+  { domain: 'dev.digitalscopelab.com', noteIndex: 2 },
+  { domain: 'blog.digitalscopelab.com', noteIndex: 3 },
+  { domain: 'nav.digitalscopelab.com', noteIndex: 4 },
+  { domain: 'tools.digitalscopelab.com', noteIndex: 5 },
+  { domain: 'status.digitalscopelab.com', noteIndex: 6 },
 ] as const
+
+const noteOf = (index: number): string => t.value.about.domainNotes[index] ?? ''
 </script>
 
 <template>
   <AppContainer>
     <section class="section about">
-      <SectionHeader
-        eyebrow="The Lab"
-        :level="1"
-        title="About DigitalScopeLab"
-        :description="siteConfig.tagline"
-      />
+      <SectionHeader :eyebrow="t.about.eyebrow" :title="t.about.title" :level="1" />
 
       <div class="about__grid">
         <div class="about__block">
-          <h3>这是什么</h3>
-          <p>
-            DigitalScopeLab 是一间独立软件实验室（Independent Software
-            Lab）。主域名承担品牌展示、产品发现与生态连接；每个产品和服务运行在独立的二级域名上，独立开发、独立部署、独立升级、独立故障隔离。
-          </p>
-          <p>
-            当前主力方向：DigitalScope Diagram（在线制图平台，Beta）、DevPrompt（AI 开发辅助工具）与
-            Tools 工具矩阵。
-          </p>
+          <h3>{{ t.about.whatTitle }}</h3>
+          <p>{{ t.about.whatP1 }}</p>
+          <p>{{ t.about.whatP2 }}</p>
         </div>
 
         <div class="about__block">
-          <h3>原则</h3>
+          <h3>{{ t.about.principlesTitle }}</h3>
           <ul class="about__principles">
-            <li>
-              <span class="mono-label">Independent</span>
-              独立开发，小而完整，可持续演进。
-            </li>
-            <li>
-              <span class="mono-label">Configuration Driven</span>
-              配置驱动：新增服务只需一条配置，页面自动生成。
-            </li>
-            <li>
-              <span class="mono-label">Build for Extension</span>
-              为扩展而建：主站只做 Brand · Discover · Connect。
-            </li>
-            <li>
-              <span class="mono-label">Static First</span>
-              静态优先：能不引入后端就不引入，架构接缝先行。
+            <li v-for="principle in t.about.principles" :key="principle.label">
+              <span class="mono-label">{{ principle.label }}</span>
+              {{ principle.desc }}
             </li>
           </ul>
         </div>
 
         <div class="about__block">
-          <h3>技术栈</h3>
+          <h3>{{ t.about.stackTitle }}</h3>
           <ul class="about__stack">
-            <li v-for="item in TECH_STACK" :key="item">
+            <li v-for="item in t.about.stack" :key="item">
               <span class="mono-label">+</span>
               {{ item }}
             </li>
@@ -83,20 +57,24 @@ const ECOSYSTEM = [
 
     <section class="section about__eco" aria-label="Ecosystem">
       <SectionHeader
-        eyebrow="Ecosystem"
-        title="域名生态"
-        description="主站与各子服务的关系：总站不 import 子项目代码，对子产品的认知只来自配置（未来来自 API）。"
+        :eyebrow="t.about.ecoEyebrow"
+        :title="t.about.ecoTitle"
+        :description="t.about.ecoDesc"
       />
       <ul class="about__domains">
         <li v-for="item in ECOSYSTEM" :key="item.domain" class="about__domain">
           <span class="mono-label about__domain-name">{{ item.domain }}</span>
-          <span class="about__domain-note">{{ item.note }}</span>
+          <span class="about__domain-note">{{ noteOf(item.noteIndex) }}</span>
         </li>
       </ul>
     </section>
 
     <section class="section about__contact" aria-label="Contact">
-      <SectionHeader eyebrow="Contact" title="联系" description="通过 GitHub 找到我。" />
+      <SectionHeader
+        :eyebrow="t.about.contactEyebrow"
+        :title="t.about.contactTitle"
+        :description="t.about.contactDesc"
+      />
       <a :href="socials.github" class="about__github" target="_blank" rel="noopener noreferrer">
         github.com/digitalscopelab
         <ArrowUpRight :size="16" aria-hidden="true" />

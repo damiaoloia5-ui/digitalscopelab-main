@@ -3,17 +3,12 @@ import { computed } from 'vue'
 import { Monitor, Moon, Sun } from 'lucide-vue-next'
 
 import { useTheme } from '@/composables/useTheme'
-import type { ThemeMode } from '@/types'
+import { useI18n } from '@/locales'
 
 const { mode, cycleMode } = useTheme()
+const { t } = useI18n()
 
-const LABELS: Readonly<Record<ThemeMode, string>> = {
-  light: 'Light',
-  dark: 'Dark',
-  system: 'System',
-}
-
-const label = computed(() => `Theme: ${LABELS[mode.value]}`)
+const label = computed(() => `${t.value.a11y.themePrefix}: ${t.value.a11y.theme[mode.value]}`)
 </script>
 
 <template>

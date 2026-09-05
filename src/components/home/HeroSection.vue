@@ -1,10 +1,27 @@
 <script setup lang="ts">
-withDefaults(
+import { computed } from 'vue'
+
+import BaseButton from '@/components/common/BaseButton.vue'
+import { useI18n } from '@/locales'
+
+const props = withDefaults(
   defineProps<{
     summary?: { total: number; online: number; beta: number; development: number }
   }>(),
   { summary: () => ({ total: 0, online: 0, beta: 0, development: 0 }) },
 )
+
+const { t, lp, formatNumber } = useI18n()
+
+const statusLine = computed(() => {
+  const s = t.value.statusSummary
+  return [
+    `${formatNumber(props.summary.total)} ${s.services}`,
+    `${formatNumber(props.summary.online)} ${s.online}`,
+    `${formatNumber(props.summary.beta)} ${s.beta}`,
+    `${formatNumber(props.summary.development)} ${s.development}`,
+  ].join(' · ')
+})
 </script>
 
 <template>
@@ -36,19 +53,20 @@ withDefaults(
     </svg>
 
     <div class="container hero__inner">
-      <p class="mono-label hero__eyebrow">{{ 'Independent Software Lab' }}</p>
-      <h1 class="hero__title">See clearly.<br />Build precisely.</h1>
-      <p class="hero__sub">
-        独立软件实验室 —— 持续打造制图平台、开发者工具与在线实用工具，从构想到生产。
-      </p>
+      <p class="mono-label hero__eyebrow">{{ t.hero.eyebrow }}</p>
+      <h1 class="hero__title">{{ t.hero.titleA }}<br />{{ t.hero.titleB }}</h1>
+      <p class="hero__sub">{{ t.hero.sub }}</p>
       <div class="hero__cta">
-        <BaseButton variant="primary" size="lg" to="/products">Explore Products</BaseButton>
-        <BaseButton variant="secondary" size="lg" to="/updates">What's New</BaseButton>
+        <BaseButton variant="primary" size="lg" :to="lp('/products')">
+          {{ t.cta.exploreProducts }}
+        </BaseButton>
+        <BaseButton variant="secondary" size="lg" :to="lp('/updates')">
+          {{ t.cta.whatsNew }}
+        </BaseButton>
       </div>
       <p class="mono-label hero__status">
         <span class="hero__status-dot" aria-hidden="true" />
-        {{ summary.total }} services · {{ summary.online }} operational · {{ summary.beta }} beta ·
-        {{ summary.development }} in development
+        {{ statusLine }}
       </p>
     </div>
   </section>

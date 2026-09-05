@@ -1,28 +1,32 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/common/SectionHeader.vue'
+import BaseButton from '@/components/common/BaseButton.vue'
+import { useI18n } from '@/locales'
 import type { ToolGroup } from '@/types'
 
 defineProps<{
   groups: readonly { group: ToolGroup; count: number }[]
 }>()
+
+const { t, lp, lt } = useI18n()
 </script>
 
 <template>
   <section class="tools-strip reveal">
     <SectionHeader
-      eyebrow="Developer Tools"
-      title="A toolbox, under construction"
-      description="工具平台首批聚焦 SQL、JSON 与编码转换，全部本地运行、无后端依赖。"
+      :eyebrow="t.home.tools.eyebrow"
+      :title="t.home.tools.title"
+      :description="t.home.tools.desc"
     >
       <template #action>
-        <BaseButton variant="link" to="/tools">All tools →</BaseButton>
+        <BaseButton variant="link" :to="lp('/tools')">{{ t.cta.viewAll }}</BaseButton>
       </template>
     </SectionHeader>
 
     <ul class="tools-strip__chips">
       <li v-for="{ group, count } in groups" :key="group.id">
-        <RouterLink :to="`/tools#${group.id}`" class="tools-strip__chip">
-          <span class="tools-strip__label">{{ group.label }}</span>
+        <RouterLink :to="`${lp('/tools')}#${group.id}`" class="tools-strip__chip">
+          <span class="tools-strip__label">{{ lt(group.label) }}</span>
           <span class="mono-label">{{ count }}</span>
         </RouterLink>
       </li>

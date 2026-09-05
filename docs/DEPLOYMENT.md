@@ -41,9 +41,15 @@ ssh user@server 'ls /var/www/digitalscopelab/releases/v0.1.0/index.html'
 ssh user@server 'ln -sfn /var/www/digitalscopelab/releases/v0.1.0 /var/www/digitalscopelab/current'
 
 # Smoke Test（无需登录服务器的快速验证）
-curl -s https://digitalscopelab.com/ | grep -o "See clearly"
-curl -s -o /dev/null -w "%{http_code}" https://digitalscopelab.com/products   # 200
+curl -s https://digitalscopelab.com/ | grep -o "看清系统"          # 中文树
+curl -s https://digitalscopelab.com/en | grep -o "See clearly"     # 英文树
+curl -s -o /dev/null -w "%{http_code}" https://digitalscopelab.com/products          # 200
+curl -s -o /dev/null -w "%{http_code}" https://digitalscopelab.com/en/products       # 200
 ```
+
+> v0.1.1 起站点为双语双树（`/` 与 `/en`）。Nginx 配置**无需变更**：既有
+> `try_files $uri $uri/ =404` 已覆盖 `/en/*` 嵌套静态文件；sitemap 自动包含
+> 两语言全部 10 个正式 URL。
 
 ### 回滚
 

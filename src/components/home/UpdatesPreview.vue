@@ -1,36 +1,37 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/common/SectionHeader.vue'
-import { UPDATE_TYPE_META } from '@/services/status'
+import BaseButton from '@/components/common/BaseButton.vue'
+import { useI18n } from '@/locales'
 import type { UpdateEntry } from '@/types'
 
 defineProps<{
   updates: readonly UpdateEntry[]
 }>()
+
+const { t, lp, lt, formatDate } = useI18n()
 </script>
 
 <template>
   <section class="updates-preview reveal">
     <SectionHeader
-      eyebrow="Latest Updates"
-      title="From the lab journal"
-      description="发布、里程碑与公告 —— 实验室的运行记录。"
+      :eyebrow="t.home.updates.eyebrow"
+      :title="t.home.updates.title"
+      :description="t.home.updates.desc"
     >
       <template #action>
-        <BaseButton variant="link" to="/updates">All updates →</BaseButton>
+        <BaseButton variant="link" :to="lp('/updates')">{{ t.cta.viewAll }}</BaseButton>
       </template>
     </SectionHeader>
 
     <ol class="updates-preview__list">
       <li v-for="entry in updates" :key="entry.id" class="updates-preview__item">
-        <span class="mono-label updates-preview__date">{{ entry.date }}</span>
+        <span class="mono-label updates-preview__date">{{ formatDate(entry.date) }}</span>
         <div class="updates-preview__body">
           <p class="updates-preview__title">
-            <span class="mono-label updates-preview__type">
-              {{ UPDATE_TYPE_META[entry.type]?.label ?? entry.type }}
-            </span>
-            {{ entry.title }}
+            <span class="mono-label updates-preview__type">{{ t.updateType[entry.type] }}</span>
+            {{ lt(entry.title) }}
           </p>
-          <p class="updates-preview__summary">{{ entry.summary }}</p>
+          <p class="updates-preview__summary">{{ lt(entry.summary) }}</p>
         </div>
       </li>
     </ol>
@@ -78,7 +79,7 @@ defineProps<{
 
 @media (min-width: 768px) {
   .updates-preview__item {
-    grid-template-columns: 120px 1fr;
+    grid-template-columns: 140px 1fr;
     gap: var(--space-4);
     align-items: baseline;
   }

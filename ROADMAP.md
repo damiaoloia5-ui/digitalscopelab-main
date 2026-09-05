@@ -10,6 +10,7 @@
 | 版本 | 主题 | 里程碑内容 |
 | --- | --- | --- |
 | **v0.1** | 品牌门户 | 设计系统、布局路由、配置驱动首页 + 4 个子页、三主题、SEO、响应式、部署上线 |
+| **v0.1.1** | Bilingual Release Fix | 路由式中英双语（/ 与 /en 双树 SSG）、typed locale 层、配置数据 LocalizedText 化、hreflang/双 lang/双语 sitemap、中/EN 切换器、本地化测试（70 个） |
 | v0.2 | 内容与生态 | Projects 页 + GitHub 集成、Blog 聚合、Updates 增强（RSS）、Status UI 增强、引入 Pinia |
 | v0.3 | 动态能力 | Status API + 二级域名健康探测 + 实时状态、Version API、更新聚合服务化 |
 | v1.0 | 平台化 | DigitalScopeLab Platform：数据 API 化评估、账户体系（account.*）、管理后台（admin.*）评估、i18n / PWA / Search |

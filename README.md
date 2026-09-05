@@ -10,16 +10,23 @@
 
 | 项 | 值 |
 | --- | --- |
-| 当前版本 | v0.1.0（Release Candidate，待部署上线） |
-| 开发阶段 | **Phase 0–10 全部完成**（v0.1 全量功能 + 审计通过） |
-| 规划基线 | [PRODUCT_PLAN.md](./PRODUCT_PLAN.md) · [UI_UX_PLAN.md](./UI_UX_PLAN.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [ROADMAP.md](./ROADMAP.md) · [RISKS.md](./RISKS.md)（均已 Approved，Phase 0 Review Fix 已并入） |
+| 当前版本 | v0.1.1-rc.1（Bilingual Release Fix，待人工确认后打 v0.1.1） |
+| 开发阶段 | v0.1 全量 + **v0.1.1 完整中英双语**（路由式 / 与 /en 双树 SSG） |
+| 规划基线 | [PRODUCT_PLAN.md](./PRODUCT_PLAN.md) · [UI_UX_PLAN.md](./UI_UX_PLAN.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [ROADMAP.md](./ROADMAP.md) · [RISKS.md](./RISKS.md)（均已 Approved） |
 | 部署手册 | [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md)（含 Nginx 样例与回滚流程） |
+
+## 语言体系（v0.1.1）
+
+中文站 `/ /products /tools /updates /about`；英文站 `/en /en/products /en/tools /en/updates /en/about`。
+语言由 URL 前缀派生，SSG 全量预渲染两棵树；Header 提供 `中 / EN` 切换器（移动端在抽屉内）。
+文案集中于 `src/locales/{zh-CN,en-US}.ts`（typed dictionary，未引入 vue-i18n）；配置数据用户文案为 `LocalizedText`。
 
 ## 技术栈（Phase 1 实测锁定版本）
 
 ```text
-Vue 3.5 (<script setup>) · TypeScript 5.9 strict · Vite 8 · vite-ssg 28（SSG 预渲染）
-Vue Router 4 · @unhead/vue 2（vite-ssg 内置接管 head） · @vueuse/core · lucide-vue-next
+Vue 3.5 (<script setup>) · TypeScript 5.9 strict · Vite 8 · vite-ssg 28（SSG 预渲染，双语 11 页）
+Vue Router 4（/ 与 /en 双路由树） · @unhead/vue 2（vite-ssg 内置接管 head） · @vueuse/core · lucide-vue-next
+双语层：src/locales typed dictionary（zh-CN / en-US，无 vue-i18n）
 自托管可变字体：Inter Variable + JetBrains Mono（@fontsource-variable/*，OFL）
 工程链：ESLint 10 (flat) + eslint-plugin-vue + typescript-eslint · Prettier · vue-tsc
 测试：Vitest 5 + @vue/test-utils + happy-dom（单一 DOM runtime）

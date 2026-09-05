@@ -1,36 +1,27 @@
 <script setup lang="ts">
-const PRINCIPLES = [
-  {
-    label: 'Independent',
-    title: '独立开发',
-    description: '单人实验室，独立决策 —— 小而完整，可持续演进，不追逐规模。',
-  },
-  {
-    label: 'Configuration Driven',
-    title: '配置驱动',
-    description: '新增一个服务只需一条配置，页面自动生成 —— 数据与展示彻底分离。',
-  },
-  {
-    label: 'Build for Extension',
-    title: '为扩展而建',
-    description: '主站只做 Brand · Discover · Connect，服务在子域名独立运行、独立故障隔离。',
-  },
-] as const
+import BaseButton from '@/components/common/BaseButton.vue'
+import { useI18n } from '@/locales'
+
+const { t, lp } = useI18n()
 </script>
 
 <template>
   <section class="about-band">
     <div class="container about-band__inner reveal">
-      <p class="mono-label about-band__eyebrow">◆ About the Lab</p>
+      <p class="mono-label about-band__eyebrow">◆ {{ t.home.aboutBand.eyebrow }}</p>
       <div class="about-band__grid">
-        <div v-for="principle in PRINCIPLES" :key="principle.label" class="about-band__item">
+        <div
+          v-for="principle in t.home.aboutBand.principles"
+          :key="principle.label"
+          class="about-band__item"
+        >
           <p class="mono-label about-band__label">{{ principle.label }}</p>
           <h3 class="about-band__title">{{ principle.title }}</h3>
-          <p class="about-band__desc">{{ principle.description }}</p>
+          <p class="about-band__desc">{{ principle.desc }}</p>
         </div>
       </div>
       <div class="about-band__cta">
-        <BaseButton variant="secondary" to="/about">About the Lab →</BaseButton>
+        <BaseButton variant="secondary" :to="lp('/about')">{{ t.home.aboutBand.cta }}</BaseButton>
       </div>
     </div>
   </section>

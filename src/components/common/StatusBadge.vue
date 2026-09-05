@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { STATUS_META } from '@/services/status'
+import { useI18n } from '@/locales'
 import type { ServiceStatus } from '@/types'
 
 const props = withDefaults(
@@ -12,7 +12,8 @@ const props = withDefaults(
   { compact: false },
 )
 
-const label = computed(() => STATUS_META[props.status].label)
+const { t } = useI18n()
+const label = computed(() => t.value.status[props.status])
 </script>
 
 <template>
@@ -34,7 +35,6 @@ const label = computed(() => STATUS_META[props.status].label)
   font-family: var(--font-mono);
   font-size: var(--fs-label);
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-secondary);
   white-space: nowrap;
 }

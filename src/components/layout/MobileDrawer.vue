@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { nextTick, onUnmounted, ref, watch } from 'vue'
 
+import LocaleToggle from '@/components/common/LocaleToggle.vue'
 import { navLinks, socials } from '@/config/site'
+import { useI18n } from '@/locales'
 
 const props = defineProps<{
   open: boolean
@@ -10,6 +12,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   close: []
 }>()
+
+const { t, lp } = useI18n()
 
 const panel = ref<HTMLElement | null>(null)
 
@@ -61,18 +65,19 @@ function onKeydown(event: KeyboardEvent): void {
           id="mobile-nav"
           ref="panel"
           class="mobile-drawer"
-          aria-label="Mobile navigation"
+          :aria-label="t.a11y.mobileNav"
           @click.stop
           @keydown="onKeydown"
         >
           <ul class="mobile-drawer__list">
-            <li v-for="link in navLinks" :key="link.to">
-              <RouterLink :to="link.to" class="mobile-drawer__link" @click="emit('close')">
-                {{ link.label }}
+            <li v-for="link in navLinks" :key="link.key">
+              <RouterLink :to="lp(link.path)" class="mobile-drawer__link" @click="emit('close')">
+                {{ t.nav[link.key] }}
               </RouterLink>
             </li>
           </ul>
           <div class="mobile-drawer__footer">
+            <LocaleToggle />
             <a
               :href="socials.github"
               class="mobile-drawer__link"
@@ -128,6 +133,12 @@ function onKeydown(event: KeyboardEvent): void {
 
 .mobile-drawer__link:hover {
   background: var(--bg-subtle);
+}
+
+.mobile-drawer__footer {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
 }
 
 .drawer-enter-active,

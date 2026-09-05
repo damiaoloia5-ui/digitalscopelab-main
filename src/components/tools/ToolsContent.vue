@@ -2,9 +2,12 @@
 import SectionHeader from '@/components/common/SectionHeader.vue'
 import StatusBadge from '@/components/common/StatusBadge.vue'
 import ToolCard from '@/components/tools/ToolCard.vue'
+import { useI18n } from '@/locales'
 import { getToolGroups, getTools } from '@/services/provider'
 
 const [groups, tools] = await Promise.all([getToolGroups(), getTools()])
+
+const { t, lt } = useI18n()
 
 const toolsByGroup = (groupId: string) => tools.filter((tool) => tool.group === groupId)
 </script>
@@ -13,19 +16,19 @@ const toolsByGroup = (groupId: string) => tools.filter((tool) => tool.group === 
   <div class="tools">
     <section class="section tools__intro">
       <SectionHeader
-        eyebrow="Developer Tools"
+        :eyebrow="t.toolsPage.eyebrow"
+        :title="t.toolsPage.title"
+        :description="t.toolsPage.desc"
         :level="1"
-        title="Tools"
-        description="开发者工具矩阵 —— 全部工具在浏览器本地运行，无后端依赖、数据不出本机。平台与首批工具正在开发中。"
       >
         <template #action>
           <StatusBadge status="development" />
         </template>
       </SectionHeader>
 
-      <nav class="tools__nav" aria-label="Tool groups">
+      <nav class="tools__nav" :aria-label="t.toolsPage.groupsNav">
         <a v-for="group in groups" :key="group.id" :href="`#${group.id}`" class="tools__nav-link">
-          {{ group.label }}
+          {{ lt(group.label) }}
           <span class="mono-label">{{ toolsByGroup(group.id).length }}</span>
         </a>
       </nav>
@@ -36,12 +39,12 @@ const toolsByGroup = (groupId: string) => tools.filter((tool) => tool.group === 
       :id="group.id"
       :key="group.id"
       class="section tools__group"
-      :aria-label="group.label"
+      :aria-label="lt(group.label)"
     >
       <SectionHeader
-        :eyebrow="'Tool Group'"
-        :title="group.label"
-        :description="group.description"
+        :eyebrow="t.toolsPage.groupEyebrow"
+        :title="lt(group.label)"
+        :description="lt(group.description)"
       />
       <div class="tools__grid">
         <ToolCard v-for="tool in toolsByGroup(group.id)" :key="tool.id" :tool="tool" />

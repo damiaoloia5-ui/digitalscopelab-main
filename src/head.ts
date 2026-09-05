@@ -3,31 +3,35 @@ import { useHead } from '@unhead/vue'
 import { useRoute } from 'vue-router'
 
 import { siteConfig, socials } from '@/config/site'
+import { alternatePath, localeKeyOf, messagesOf, resolveLocale } from '@/locales'
 
 const SITE_URL: string = import.meta.env.VITE_SITE_URL || siteConfig.url
 
 /**
- * Site-level head, reactive to the active route — the single SEO entry point
- * (ARCHITECTURE §8): title, description, canonical, Open Graph, Twitter card
- * and Organization/WebSite structured data. Route-specific JSON-LD is added
- * by the views that own the data (e.g. SoftwareApplication on /products).
+ * Site-level head, reactive to the active route AND its language — the single
+ * SEO entry point (ARCHITECTURE §8): localized title/description, canonical,
+ * Open Graph (with locale alternates), Twitter card, hreflang alternates
+ * (zh-CN / en / x-default), dynamic <html lang>, and structured data.
  */
 export function useSiteHead(): void {
   const route = useRoute()
 
+  const locale = computed(() => resolveLocale(route.path))
+  const key = computed(() => localeKeyOf(locale.value))
+
   const siteTitle = `${siteConfig.name} — ${siteConfig.tagline}`
-  const pageTitle = computed(() => {
-    const metaTitle = route.meta.title
-    return typeof metaTitle === 'string' ? metaTitle : ''
-  })
-  const description = computed(() => {
-    const metaDescription = route.meta.description
-    return typeof metaDescription === 'string' ? metaDescription : siteConfig.description
-  })
+  const pageTitle = computed(() => route.meta.title?.[key.value] ?? '')
+  const description = computed(
+    () => route.meta.description?.[key.value] ?? messagesOf(locale.value).hero.sub,
+  )
   const socialTitle = computed(() =>
     pageTitle.value ? `${pageTitle.value} · ${siteConfig.name}` : siteTitle,
   )
   const canonical = computed(() => `${SITE_URL}${route.path}`)
+  const zhUrl = computed(() => `${SITE_URL}${alternatePath(route.path, 'zh-CN')}`)
+  const enUrl = computed(() => `${SITE_URL}${alternatePath(route.path, 'en-US')}`)
+  const ogLocale = computed(() => (locale.value === 'en-US' ? 'en_US' : 'zh_CN'))
+  const ogLocaleAlt = computed(() => (locale.value === 'en-US' ? 'zh_CN' : 'en_US'))
 
   const jsonLd = JSON.stringify([
     {
@@ -43,12 +47,14 @@ export function useSiteHead(): void {
       '@type': 'WebSite',
       name: siteConfig.name,
       url: SITE_URL,
+      inLanguage: ['zh-CN', 'en-US'],
     },
   ])
 
   useHead({
     title: pageTitle,
     titleTemplate: (chunk) => (chunk ? `${chunk} · ${siteConfig.name}` : siteTitle),
+    htmlAttrs: { lang: locale },
     meta: [
       { name: 'description', content: description },
       { property: 'og:site_name', content: siteConfig.name },
@@ -57,13 +63,19 @@ export function useSiteHead(): void {
       { property: 'og:description', content: description },
       { property: 'og:url', content: canonical },
       { property: 'og:image', content: `${SITE_URL}/og.png` },
-      { property: 'og:locale', content: 'zh_CN' },
+      { property: 'og:locale', content: ogLocale },
+      { property: 'og:locale:alternate', content: ogLocaleAlt },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: socialTitle },
       { name: 'twitter:description', content: description },
       { name: 'twitter:image', content: `${SITE_URL}/og.png` },
     ],
-    link: [{ rel: 'canonical', href: canonical }],
+    link: [
+      { rel: 'canonical', href: canonical },
+      { rel: 'alternate', hreflang: 'zh-CN', href: zhUrl },
+      { rel: 'alternate', hreflang: 'en', href: enUrl },
+      { rel: 'alternate', hreflang: 'x-default', href: zhUrl },
+    ],
     script: [{ type: 'application/ld+json', innerHTML: jsonLd }],
   })
 }

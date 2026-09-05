@@ -11,8 +11,8 @@ describe('siteConfig', () => {
     expect(siteConfig.slogan.trim().length).toBeGreaterThan(0)
   })
 
-  it('has a non-empty description for the SEO meta tag', () => {
-    expect(siteConfig.description.trim().length).toBeGreaterThan(0)
+  it('has a non-empty English tagline', () => {
+    expect(siteConfig.tagline.trim().length).toBeGreaterThan(0)
   })
 
   it('uses an https canonical site url', () => {

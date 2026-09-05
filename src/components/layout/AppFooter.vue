@@ -3,6 +3,7 @@ import { RouterLink } from 'vue-router'
 
 import LogoMark from '@/components/common/LogoMark.vue'
 import { navLinks, siteConfig, socials } from '@/config/site'
+import { useI18n } from '@/locales'
 
 // Ecosystem column switches to provider data in Phase 4/5 (config-driven).
 const ecosystem = [
@@ -11,6 +12,7 @@ const ecosystem = [
   { label: 'Navigation', href: 'https://nav.digitalscopelab.com' },
 ] as const
 
+const { t, lp } = useI18n()
 const year = new Date().getFullYear()
 </script>
 
@@ -19,24 +21,26 @@ const year = new Date().getFullYear()
     <div class="container">
       <div class="app-footer__grid">
         <div class="app-footer__brand">
-          <RouterLink to="/" class="app-footer__logo">
+          <RouterLink :to="lp('/')" class="app-footer__logo">
             <LogoMark :size="22" />
             <span>{{ siteConfig.name }}</span>
           </RouterLink>
-          <p class="app-footer__tagline">{{ siteConfig.tagline }}</p>
+          <p class="app-footer__tagline">{{ t.footer.tagline }}</p>
         </div>
 
-        <nav class="app-footer__col" aria-label="Footer">
-          <p class="mono-label app-footer__heading">Sitemap</p>
+        <nav class="app-footer__col" :aria-label="t.footer.sitemap">
+          <p class="mono-label app-footer__heading">{{ t.footer.sitemap }}</p>
           <ul>
-            <li v-for="link in navLinks" :key="link.to">
-              <RouterLink :to="link.to" class="app-footer__link">{{ link.label }}</RouterLink>
+            <li v-for="link in navLinks" :key="link.key">
+              <RouterLink :to="lp(link.path)" class="app-footer__link">
+                {{ t.nav[link.key] }}
+              </RouterLink>
             </li>
           </ul>
         </nav>
 
         <div class="app-footer__col">
-          <p class="mono-label app-footer__heading">Ecosystem</p>
+          <p class="mono-label app-footer__heading">{{ t.footer.ecosystem }}</p>
           <ul>
             <li v-for="item in ecosystem" :key="item.label">
               <a
@@ -50,13 +54,13 @@ const year = new Date().getFullYear()
             </li>
             <li>
               <!-- Planned platform — plain text only, no fake link (PRODUCT_PLAN §6.3) -->
-              <span class="app-footer__planned">Status Platform · planned</span>
+              <span class="app-footer__planned">{{ t.footer.planned }}</span>
             </li>
           </ul>
         </div>
 
         <div class="app-footer__col">
-          <p class="mono-label app-footer__heading">Connect</p>
+          <p class="mono-label app-footer__heading">{{ t.footer.connect }}</p>
           <ul>
             <li>
               <a
@@ -73,7 +77,7 @@ const year = new Date().getFullYear()
       </div>
 
       <div class="app-footer__bottom">
-        <p class="mono-label">© {{ year }} {{ siteConfig.name }} · Independent Software Lab</p>
+        <p class="mono-label">© {{ year }} {{ siteConfig.name }} · {{ t.footer.copyright }}</p>
       </div>
     </div>
   </footer>

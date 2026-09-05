@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/common/SectionHeader.vue'
+import BaseButton from '@/components/common/BaseButton.vue'
 import ProductCard from '@/components/products/ProductCard.vue'
+import { useI18n } from '@/locales'
 import type { ServiceItem } from '@/types'
 
 const props = defineProps<{
   services: readonly ServiceItem[]
 }>()
+
+const { t, lp } = useI18n()
 
 // Non-uniform grid (UI_UX_PLAN §5.3): products & platform entries render as
 // feature cards; supporting services render compact.
@@ -20,12 +24,12 @@ const compact = () => props.services.filter((s) => tierOf(s) === 'compact')
 <template>
   <section class="matrix reveal">
     <SectionHeader
-      eyebrow="Products & Services"
-      title="The ecosystem, at a glance"
-      description="产品与生态服务矩阵 —— 每个服务独立部署、独立演进，主站负责发现与连接。"
+      :eyebrow="t.home.matrix.eyebrow"
+      :title="t.home.matrix.title"
+      :description="t.home.matrix.desc"
     >
       <template #action>
-        <BaseButton variant="link" to="/products">View all →</BaseButton>
+        <BaseButton variant="link" :to="lp('/products')">{{ t.cta.viewAll }}</BaseButton>
       </template>
     </SectionHeader>
 

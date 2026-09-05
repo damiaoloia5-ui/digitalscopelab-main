@@ -83,30 +83,42 @@ Actual Services  真正的服务运行与交付
 
 > 原则：当前不用 ≠ 当前全部开发。预留能力以"架构接缝"形式存在，不写死也不提前实现。
 
-### 4.4 语言策略（V0.1）
+### 4.4 语言体系（v0.1.1 起：完整中英双语）
 
-采用 **English-first Brand + Chinese-support Content**（这是单一语言策略，不是 i18n；i18n 属 v1.x）：
+采用**路由式双语架构**（非混排、非 `?lang=`）：
 
-| 层 | 语言 | 覆盖范围 |
-| --- | --- | --- |
-| 品牌层 | 全英文 | 站名、Slogan、定位语、导航（Products / Tools / Updates / About）、区块标题与 eyebrow、按钮文案（Explore Products / What's New / Open App）、状态标签（Operational / Beta / In Development / Maintenance / Offline）、页脚标题、mono 读数 |
-| 内容层 | 中文为主 + 必要英文术语 | 正文段落、产品描述、关于叙事、动态摘要 |
+```text
+中文站（默认）       英文站
+/                   /en
+/products           /en/products
+/tools              /en/tools
+/updates            /en/updates
+/about              /en/about
+```
 
-硬规则：**同一层级禁止混合语言**——导航不得中英混杂、按钮全站统一英文、状态名称全站统一英文；中文正文内嵌英文术语（如 ER Diagram、Chen Notation）保留原词。理由：品牌面向国际开发者形象，而当前主要访问者仍以中文用户为主。
+规则：
+
+- 每个语言树内**整站统一**：导航、CTA、状态、页面标题、介绍、About、Updates、Tools、Products、Footer 全部使用当前语言，禁止随机混排。
+- **品牌名与行业标准术语保持原文**（两语言一致）：DigitalScopeLab、DigitalScope Diagram、DevPrompt、ER Diagram、Chen Notation、UML、SQL、JSON、GitHub。
+- 语言由 URL 前缀派生（`resolveLocale(path)`，SSG 安全）；语言选择持久化到 localStorage 仅作偏好记录，**URL 优先级永远高于缓存，不做强制重定向**。
+- 状态文案映射：Operational↔正常运行、Beta↔测试版、In Development↔开发中、Maintenance↔维护中、Offline↔已离线；日期与数字按 locale 用 `Intl` 格式化。
+- Header 提供 `中 / EN` 切换器（Desktop 位于 GitHub/Theme 控件附近，Mobile 集成进 Drawer）。
+- SEO：每语言独立 title/description/canonical/OG/Twitter/JSON-LD + hreflang（zh-CN / en / x-default）+ 动态 `html lang`（zh-CN / en）。
+- 语言切换器中的「中」字为语言自称（endonym），按 i18n 惯例不翻译，属有意设计。
 
 ---
 
 ## 5. 信息架构（IA）
 
-### 5.1 V0.1 路由（精简为 5 + 404）
+### 5.1 路由（双语双树 + 404，v0.1.1）
 
 ```text
-/            首页 — 品牌叙事 + 精选产品 + 矩阵概览 + 最新动态
-/products    产品 — 完整产品与服务矩阵，支持分类/状态视图
-/tools       工具 — 开发者工具矩阵（现阶段多数为 coming soon，结构先行）
-/updates     更新动态 — 时间线：发布、里程碑、公告（含 changelog）
-/about       关于 — 实验室介绍、原则、技术栈、生态全景、联系方式
-/*           404
+/            首页（中文）          /en            首页（英文）
+/products    产品（中文）          /en/products    产品（英文）
+/tools       工具（中文）          /en/tools       工具（英文）
+/updates     更新动态（中文）       /en/updates     更新动态（英文）
+/about       关于（中文）          /en/about       关于（英文）
+/404 + catch-all                  404（按路径前缀渲染对应语言）
 ```
 
 ### 5.2 对需求清单中页面的取舍及理由

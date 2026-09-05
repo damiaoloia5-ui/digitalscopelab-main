@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Check } from 'lucide-vue-next'
+import { computed } from 'vue'
 
 import BaseButton from '@/components/common/BaseButton.vue'
 import DiagramScene from '@/components/home/DiagramScene.vue'
@@ -7,24 +8,28 @@ import SectionHeader from '@/components/common/SectionHeader.vue'
 import ServiceIcon from '@/components/common/ServiceIcon.vue'
 import StatusBadge from '@/components/common/StatusBadge.vue'
 import TagPill from '@/components/common/TagPill.vue'
+import { useI18n } from '@/locales'
 import type { ServiceItem } from '@/types'
 
 const props = defineProps<{
   service: ServiceItem
 }>()
 
-const CTA_BY_STATUS: Partial<Record<ServiceItem['status'], string>> = {
-  online: 'Visit',
-  beta: 'Open App',
-  development: 'Preview',
-}
+const { t, lt } = useI18n()
 
-const ctaLabel = () => CTA_BY_STATUS[props.service.status] ?? 'Visit'
+const ctaLabel = computed(() => {
+  const map: Partial<Record<ServiceItem['status'], string>> = {
+    online: t.value.cta.visit,
+    beta: t.value.cta.openApp,
+    development: t.value.cta.preview,
+  }
+  return map[props.service.status] ?? t.value.cta.visit
+})
 </script>
 
 <template>
   <article class="spotlight reveal">
-    <SectionHeader eyebrow="Featured Product" :title="service.name" />
+    <SectionHeader :eyebrow="t.home.spotlightEyebrow" :title="service.name" />
 
     <div class="spotlight__grid">
       <div class="spotlight__visual">
@@ -32,13 +37,13 @@ const ctaLabel = () => CTA_BY_STATUS[props.service.status] ?? 'Visit'
       </div>
 
       <div class="spotlight__content">
-        <p class="spotlight__tagline">{{ service.tagline }}</p>
-        <p class="spotlight__desc">{{ service.description }}</p>
+        <p class="spotlight__tagline">{{ lt(service.tagline) }}</p>
+        <p class="spotlight__desc">{{ lt(service.description) }}</p>
 
         <ul v-if="service.highlights" class="spotlight__highlights">
-          <li v-for="item in service.highlights" :key="item">
+          <li v-for="item in service.highlights" :key="item.zhCN">
             <Check :size="14" aria-hidden="true" />
-            <span>{{ item }}</span>
+            <span>{{ lt(item) }}</span>
           </li>
         </ul>
 
@@ -53,7 +58,7 @@ const ctaLabel = () => CTA_BY_STATUS[props.service.status] ?? 'Visit'
             <span v-if="service.version" class="mono-label">{{ service.version }}</span>
           </div>
           <BaseButton v-if="service.url" variant="primary" :href="service.url">
-            {{ ctaLabel() }} ↗
+            {{ ctaLabel }} ↗
           </BaseButton>
         </div>
       </div>

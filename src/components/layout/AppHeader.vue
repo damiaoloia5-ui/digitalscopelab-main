@@ -3,15 +3,18 @@ import { ref } from 'vue'
 import { computed } from 'vue'
 import { Menu, X } from 'lucide-vue-next'
 import { useWindowScroll } from '@vueuse/core'
-import { RouterLink } from 'vue-router'
 
+import LocaleToggle from '@/components/common/LocaleToggle.vue'
 import LogoMark from '@/components/common/LogoMark.vue'
 import ThemeToggle from '@/components/common/ThemeToggle.vue'
 import MobileDrawer from '@/components/layout/MobileDrawer.vue'
 import { navLinks, siteConfig, socials } from '@/config/site'
+import { useI18n } from '@/locales'
 
 const { y } = useWindowScroll()
 const scrolled = computed(() => y.value > 8)
+
+const { t, lp } = useI18n()
 
 const drawerOpen = ref(false)
 const menuButton = ref<HTMLButtonElement | null>(null)
@@ -30,27 +33,32 @@ function closeDrawer(): void {
 <template>
   <header class="app-header" :class="{ 'app-header--scrolled': scrolled }">
     <div class="container app-header__inner">
-      <RouterLink to="/" class="app-header__brand" :aria-label="`${siteConfig.name} home`">
+      <RouterLink
+        :to="lp('/')"
+        class="app-header__brand"
+        :aria-label="`${siteConfig.name} ${t.a11y.home}`"
+      >
         <LogoMark :size="26" />
         <span class="app-header__wordmark">{{ siteConfig.name }}</span>
       </RouterLink>
 
-      <nav class="app-header__nav" aria-label="Primary">
+      <nav class="app-header__nav" :aria-label="t.a11y.primaryNav">
         <RouterLink
           v-for="link in navLinks"
-          :key="link.to"
-          :to="link.to"
+          :key="link.key"
+          :to="lp(link.path)"
           class="app-header__nav-link"
         >
-          {{ link.label }}
+          {{ t.nav[link.key] }}
         </RouterLink>
       </nav>
 
       <div class="app-header__actions">
+        <LocaleToggle />
         <a
           :href="socials.github"
           class="app-header__icon-link"
-          aria-label="GitHub"
+          :aria-label="t.a11y.github"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -67,7 +75,7 @@ function closeDrawer(): void {
           class="app-header__menu"
           :aria-expanded="drawerOpen"
           aria-controls="mobile-nav"
-          :aria-label="drawerOpen ? 'Close menu' : 'Open menu'"
+          :aria-label="drawerOpen ? t.a11y.closeMenu : t.a11y.openMenu"
           @click="drawerOpen ? closeDrawer() : openDrawer()"
         >
           <X v-if="drawerOpen" :size="20" aria-hidden="true" />

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { services } from './services'
 import { toolGroups, tools } from './tools'
 import { updates } from './updates'
-import type { ServiceStatus } from '@/types'
+import type { LocalizedText, ServiceStatus } from '@/types'
 
 const STATUSES: readonly ServiceStatus[] = [
   'online',
@@ -13,6 +13,11 @@ const STATUSES: readonly ServiceStatus[] = [
   'offline',
 ]
 const URL_PATTERN = /^https:\/\/[a-z0-9-]+\.digitalscopelab\.com\/?$/
+
+function expectLocalized(text: LocalizedText, context: string): void {
+  expect(text.zhCN.trim().length, `${context} zhCN`).toBeGreaterThan(0)
+  expect(text.enUS.trim().length, `${context} enUS`).toBeGreaterThan(0)
+}
 
 describe('services config invariants', () => {
   it('has globally unique ids', () => {
@@ -39,10 +44,13 @@ describe('services config invariants', () => {
     expect(featured.length).toBeLessThanOrEqual(3)
   })
 
-  it('gives every service a non-empty tagline and description', () => {
+  it('localizes tagline and description in both languages', () => {
     for (const service of services) {
-      expect(service.tagline.trim().length).toBeGreaterThan(0)
-      expect(service.description.trim().length).toBeGreaterThan(0)
+      expectLocalized(service.tagline, `services[${service.id}].tagline`)
+      expectLocalized(service.description, `services[${service.id}].description`)
+      for (const highlight of service.highlights ?? []) {
+        expectLocalized(highlight, `services[${service.id}].highlights`)
+      }
     }
   })
 })
@@ -66,6 +74,16 @@ describe('tools config invariants', () => {
       expect(tool.url).toMatch(URL_PATTERN)
     }
   })
+
+  it('localizes group labels, descriptions and tool taglines', () => {
+    for (const group of toolGroups) {
+      expectLocalized(group.label, `toolGroups[${group.id}].label`)
+      expectLocalized(group.description, `toolGroups[${group.id}].description`)
+    }
+    for (const tool of tools) {
+      expectLocalized(tool.tagline, `tools[${tool.id}].tagline`)
+    }
+  })
 })
 
 describe('updates config invariants', () => {
@@ -86,6 +104,13 @@ describe('updates config invariants', () => {
     for (const entry of updates) {
       if (entry.serviceId === undefined) continue
       expect(serviceIds.has(entry.serviceId)).toBe(true)
+    }
+  })
+
+  it('localizes titles and summaries in both languages', () => {
+    for (const entry of updates) {
+      expectLocalized(entry.title, `updates[${entry.id}].title`)
+      expectLocalized(entry.summary, `updates[${entry.id}].summary`)
     }
   })
 })

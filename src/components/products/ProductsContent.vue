@@ -1,21 +1,20 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useHead } from '@unhead/vue'
 
 import SectionHeader from '@/components/common/SectionHeader.vue'
 import ProductCard from '@/components/products/ProductCard.vue'
 import StatusSummary from '@/components/products/StatusSummary.vue'
+import { useI18n } from '@/locales'
 import { getServices } from '@/services/provider'
 import type { ServiceCategory, ServiceItem } from '@/types'
 import { countByStatus, groupServicesByCategory } from '@/utils/collection'
 
 const services = await getServices()
 
-const CATEGORY_LABELS: Record<ServiceCategory, string> = {
-  product: 'Products',
-  tool: 'Platform & Tools',
-  service: 'Supporting Services',
-  project: 'Projects',
-}
+const { t, lt, locale } = useI18n()
+
+const categoryLabels = computed<Record<ServiceCategory, string>>(() => t.value.products.categories)
 
 const groups = groupServicesByCategory(services)
 const counts = countByStatus(services)
@@ -24,7 +23,8 @@ function tierOf(service: ServiceItem): 'feature' | 'compact' {
   return service.category === 'service' ? 'compact' : 'feature'
 }
 
-// Structured data: SoftwareApplication for real, live products only.
+// Structured data: SoftwareApplication for real, live products only,
+// with the description in the page's language.
 const appsJsonLd = JSON.stringify(
   services
     .filter((service) => service.url && service.category !== 'service')
@@ -35,8 +35,9 @@ const appsJsonLd = JSON.stringify(
       url: service.url,
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Web',
+      inLanguage: locale.value,
       ...(service.version ? { softwareVersion: service.version.replace(/^v/, '') } : {}),
-      ...(service.description ? { description: service.description } : {}),
+      ...(service.description ? { description: lt(service.description) } : {}),
     })),
 )
 
@@ -49,23 +50,23 @@ useHead({
   <div class="products">
     <section class="section products__intro">
       <SectionHeader
-        eyebrow="Product Matrix"
+        :eyebrow="t.products.eyebrow"
+        :title="t.products.title"
+        :description="t.products.desc"
         :level="1"
-        title="Products & Services"
-        description="实验室的全部产品与生态服务。每个条目独立部署在二级域名，独立升级、独立故障隔离；主站只负责发现与连接。"
       />
       <StatusSummary :counts="counts" />
     </section>
 
     <section
-      v-for="group in groups"
+      v-for="(group, index) in groups"
       :key="group.category"
       class="section products__group"
-      :aria-label="CATEGORY_LABELS[group.category]"
+      :aria-label="categoryLabels[group.category]"
     >
       <SectionHeader
-        :eyebrow="'Matrix · ' + String(groups.indexOf(group) + 1).padStart(2, '0')"
-        :title="CATEGORY_LABELS[group.category]"
+        :eyebrow="String(index + 1).padStart(2, '0')"
+        :title="categoryLabels[group.category]"
       />
       <div class="products__grid">
         <ProductCard
@@ -89,12 +90,6 @@ useHead({
 @media (min-width: 768px) {
   .products__grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1280px) {
-  .products__grid :deep(.product-card--compact) {
-    grid-column: span 1;
   }
 }
 </style>

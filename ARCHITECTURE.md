@@ -62,10 +62,14 @@ digitalscopelab/
 │   │   ├── base.css         # reset、元素默认、focus、skip-link
 │   │   └── utilities.css    # 极少量布局工具类（container 等）
 │   ├── config/              # ★ 配置驱动架构的数据源（唯一事实来源）
-│   │   ├── site.ts           # 品牌、slogan、导航、社交、页脚
+│   │   ├── site.ts           # 品牌、导航结构、社交、页脚
 │   │   ├── services.ts       # ServiceItem[]（product/tool/service/project 四类）
 │   │   ├── tools.ts          # 工具矩阵（分类 + coming soon 规划位）
 │   │   └── updates.ts        # 更新动态时间线条目
+│   ├── locales/             # ★ 双语层（v0.1.1）
+│   │   ├── zh-CN.ts          # 中文字典（schema 定义方）
+│   │   ├── en-US.ts          # 英文字典（satisfies zh-CN schema）
+│   │   └── index.ts          # resolveLocale / alternatePath / useI18n / Intl 格式化
 │   ├── types/
 │   │   └── index.ts          # 全局领域类型（§5）
 │   ├── services/            # ★ 数据源边界层（config → 未来 API 的迁移缝）
@@ -209,16 +213,18 @@ export interface ServiceStatusInfo {   // v0.3 Status API 的目标形状
 
 ## 6. 路由与状态
 
-### 6.1 路由表
+### 6.1 路由表（v0.1.1 双语双树）
 
-| 路径 | 视图 | 懒加载 | SEO 重点 |
+| 路径（zh / en） | 视图 | 懒加载 | 说明 |
 | --- | --- | --- | --- |
-| `/` | HomeView | 否（首屏关键） | 品牌词 + Organization JSON-LD |
-| `/products` | ProductsView | ✅ | 产品矩阵 + SoftwareApplication JSON-LD |
-| `/tools` | ToolsView | ✅ | developer tools 关键词 |
-| `/updates` | UpdatesView | ✅ | 时间线 + 定期更新信号 |
-| `/about` | AboutView | ✅ | 关于 + 生态全景 |
-| `/:pathMatch(.*)*` | NotFoundView | ✅ | 404 |
+| `/` · `/en` | HomeView | 否（首屏关键） | 双语首页 |
+| `/products` · `/en/products` | ProductsView | ✅ | 产品矩阵 |
+| `/tools` · `/en/tools` | ToolsView | ✅ | 工具矩阵 |
+| `/updates` · `/en/updates` | UpdatesView | ✅ | 时间线 |
+| `/about` · `/en/about` | AboutView | ✅ | 关于 |
+| `/404` + catch-all | NotFoundView | ✅ | SSG 产出 404.html；catch-all 按路径前缀渲染对应语言 |
+
+**i18n 决策（v0.1.1）**：不引入 vue-i18n，采用 **typed locale dictionary**（`locales/{zh-CN,en-US}.ts`，`en-US satisfies typeof zh-CN` 保证结构一致）。理由：无运行时消息编译器（省 ~25KB+）、类型安全直达 `t.nav.products`、语言由 URL 派生无需运行时切换全局态；vue-i18n 的收益（复数/插值/按需加载）在本站规模下不存在。`useI18n()` 组合式函数提供 `t / lp / lt / formatDate / formatNumber`；语言切换器写入 localStorage 仅作偏好，URL 永远优先。
 
 滚动行为：切换路由回到顶部（`behavior: 'instant'`，尊重 reduced-motion）。
 
@@ -257,9 +263,11 @@ export interface ServiceStatusInfo {   // v0.3 Status API 的目标形状
 ## 8. SEO 实现清单
 
 ```text
-渲染      vite-ssg 全路由预渲染（真实 HTML + 完整 meta）
-meta      每路由 title/description/canonical/OG/Twitter，统一在 views + head.ts
-结构化    Organization + WebSite（全站）；SoftwareApplication（/products 各条目）
+渲染      vite-ssg 全路由预渲染（双语 11 页：5 zh + 5 en + 404）
+meta      每语言路由独立 title/description/canonical/OG/Twitter，统一在 views + head.ts
+双语 SEO  hreflang（zh-CN / en / x-default）+ 动态 html lang（zh-CN / en）
+          + og:locale 双向 alternate；sitemap 含两语言全部正式 URL（10 个）
+结构化    Organization + WebSite（全站）；SoftwareApplication（/products 各条目，按页面语言）
 图标      public/：favicon.svg + 32/16 png + apple-touch-icon 180 + manifest
 分享      og.png（1200×630，品牌资产之一）
 抓取      robots.txt（允许全站 + sitemap 指向）；sitemap.xml（构建产出，vite-ssg-sitemap 或 scripts 生成）
@@ -357,6 +365,6 @@ server {  # www → apex 301；80 → 443 301（另见样例文件）
 | 数据库/后台（v1.0+） | `services/provider.ts` 单出口 | provider 换 HTTP，config 目录退役 |
 | Blog 聚合（v0.2） | UpdatesPreview 数据槽位 + UpdateEntry.type='post' | 拉取 RSS/API 映射为 UpdateEntry |
 | GitHub 集成（v0.2） | ServiceItem.links.repo + LabStrip 组件 | 增 githubStore + /projects 页 |
-| i18n（v1.x） | 文案集中在组件顶部常量/config，路由无冲突前缀 | 引入 vue-i18n + /zh 前缀 |
+| i18n（v1.x 深化） | ✅ 已在 v0.1.1 以路由式双语落地（typed dictionary，无 vue-i18n） | 未来如需第三语言/复数插值再评估 vue-i18n |
 | PWA（v1.x） | manifest 先行、静态资源不可变缓存策略 | 加 service worker 注册 |
 | Admin/Account（v1.0+） | 独立子域规划（admin.* / account.*），主站仅持入口位 | 新建独立项目，遵守同一关系契约 |

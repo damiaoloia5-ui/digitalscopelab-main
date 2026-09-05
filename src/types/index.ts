@@ -13,6 +13,12 @@ export type UpdateType = 'release' | 'milestone' | 'post' | 'announcement'
 export type ToolGroupId =
   'sql' | 'json' | 'encoding' | 'developer' | 'ai' | 'text' | 'network' | 'image'
 
+/** User-facing bilingual text — pick via locales.pick(text, locale). */
+export interface LocalizedText {
+  zhCN: string
+  enUS: string
+}
+
 export interface ServiceLinks {
   docs?: string
   repo?: string
@@ -22,23 +28,25 @@ export interface ServiceLinks {
 export interface ServiceItem {
   /** kebab-case, unique across the site */
   id: string
+  /** brand name — intentionally NOT localized */
   name: string
   shortName?: string
-  /** one-liner for cards (brand layer tone) */
-  tagline: string
-  /** longer description for detail views (content layer, Chinese-first) */
-  description: string
+  /** one-liner for cards */
+  tagline: LocalizedText
+  /** longer description for detail views */
+  description: LocalizedText
   /** primary entry (external subdomain). Absent until the service is live — never fake it. */
   url?: string
   category: ServiceCategory
   status: ServiceStatus
   version?: string
+  /** technical tags — industry terms, kept as-is in both languages */
   tags?: string[]
   /** lucide icon key resolved by utils/icons.ts */
   icon?: string
   links?: ServiceLinks
   featured?: boolean
-  highlights?: string[]
+  highlights?: LocalizedText[]
   /** 'YYYY-MM' */
   since?: string
   /** sort weight within the same tier */
@@ -47,18 +55,19 @@ export interface ServiceItem {
 
 export interface ToolGroup {
   id: ToolGroupId
-  label: string
-  description: string
+  label: LocalizedText
+  description: LocalizedText
 }
 
 export interface ToolItem {
   id: string
+  /** tool names are product-style names — kept as-is in both languages */
   name: string
   group: ToolGroupId
   status: ServiceStatus
   /** absent until the tool is live */
   url?: string
-  tagline: string
+  tagline: LocalizedText
 }
 
 export interface UpdateEntry {
@@ -66,8 +75,8 @@ export interface UpdateEntry {
   /** 'YYYY-MM-DD' */
   date: string
   type: UpdateType
-  title: string
-  summary: string
+  title: LocalizedText
+  summary: LocalizedText
   /** references ServiceItem.id when the update belongs to a service */
   serviceId?: string
   version?: string
@@ -85,7 +94,7 @@ export interface ServiceStatusInfo {
 
 declare module 'vue-router' {
   interface RouteMeta {
-    title?: string
-    description?: string
+    title?: LocalizedText
+    description?: LocalizedText
   }
 }

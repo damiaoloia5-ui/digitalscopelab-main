@@ -1,22 +1,14 @@
 import type { ServiceStatus } from '@/types'
 
 /**
- * Status presentation metadata — the ONLY place status labels live.
- * Labels are English (brand layer, PRODUCT_PLAN §4.4); colors are applied
- * via CSS custom properties per status in StatusBadge.
+ * Canonical status iteration order. Presentation labels live in the locale
+ * dictionaries (locales/*.ts → status); this module remains the seam for the
+ * v0.3 Status API (ServiceStatusInfo).
  */
-export const STATUS_META: Readonly<Record<ServiceStatus, { label: string }>> = Object.freeze({
-  online: { label: 'Operational' },
-  beta: { label: 'Beta' },
-  development: { label: 'In Development' },
-  maintenance: { label: 'Maintenance' },
-  offline: { label: 'Offline' },
-})
-
-/** Update type presentation metadata (labels are brand-layer English). */
-export const UPDATE_TYPE_META: Readonly<Record<string, { label: string }>> = Object.freeze({
-  release: { label: 'Release' },
-  milestone: { label: 'Milestone' },
-  post: { label: 'Post' },
-  announcement: { label: 'Announcement' },
-})
+export const STATUS_ORDER: readonly ServiceStatus[] = Object.freeze([
+  'online',
+  'beta',
+  'development',
+  'maintenance',
+  'offline',
+])

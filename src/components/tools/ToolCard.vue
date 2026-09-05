@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import StatusBadge from '@/components/common/StatusBadge.vue'
+import { useI18n } from '@/locales'
 import type { ToolItem } from '@/types'
 
 defineProps<{
   tool: ToolItem
 }>()
+
+const { t, lt } = useI18n()
 </script>
 
 <template>
@@ -14,7 +17,7 @@ defineProps<{
       <h3 class="tool-card__name">{{ tool.name }}</h3>
       <StatusBadge :status="tool.status" compact />
     </div>
-    <p class="tool-card__tagline">{{ tool.tagline }}</p>
+    <p class="tool-card__tagline">{{ lt(tool.tagline) }}</p>
     <a
       v-if="tool.url"
       :href="tool.url"
@@ -22,9 +25,9 @@ defineProps<{
       target="_blank"
       rel="noopener noreferrer"
     >
-      Open ↗
+      {{ t.cta.visit }} ↗
     </a>
-    <span v-else class="mono-label tool-card__soon">Coming Soon</span>
+    <span v-else class="mono-label tool-card__soon">{{ t.common.comingSoon }}</span>
   </article>
 </template>
 

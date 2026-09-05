@@ -1,6 +1,12 @@
 <script setup lang="ts">
 // Static SVG scene: relational ER entities + a Chen-notation relationship
 // diamond — a compact visual summary of DigitalScope Diagram's scope.
+// The in-scene labels (USERS / ORDERS / places / export()) depict the product's
+// own English UI, like a screenshot, and stay as-is in both languages;
+// only the accessible label is localized.
+import { useI18n } from '@/locales'
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -9,7 +15,7 @@
     viewBox="0 0 640 420"
     fill="none"
     role="img"
-    aria-label="DigitalScope Diagram 界面示意：ER 实体与 Chen 关系菱形"
+    :aria-label="t.a11y.diagramScene"
   >
     <!-- canvas -->
     <rect

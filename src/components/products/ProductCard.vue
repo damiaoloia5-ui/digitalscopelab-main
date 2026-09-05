@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import ServiceIcon from '@/components/common/ServiceIcon.vue'
 import StatusBadge from '@/components/common/StatusBadge.vue'
 import TagPill from '@/components/common/TagPill.vue'
+import { useI18n } from '@/locales'
 import type { ServiceItem } from '@/types'
 
 const props = withDefaults(
@@ -14,13 +15,16 @@ const props = withDefaults(
   { tier: 'compact' },
 )
 
-const CTA_BY_STATUS: Partial<Record<ServiceItem['status'], string>> = {
-  online: 'Visit',
-  beta: 'Open App',
-  development: 'Preview',
-}
+const { t, lt } = useI18n()
 
-const ctaLabel = computed(() => CTA_BY_STATUS[props.service.status] ?? 'Visit')
+const ctaLabel = computed(() => {
+  const map: Partial<Record<ServiceItem['status'], string>> = {
+    online: t.value.cta.visit,
+    beta: t.value.cta.openApp,
+    development: t.value.cta.preview,
+  }
+  return map[props.service.status] ?? t.value.cta.visit
+})
 </script>
 
 <template>
@@ -39,10 +43,12 @@ const ctaLabel = computed(() => CTA_BY_STATUS[props.service.status] ?? 'Visit')
       <StatusBadge :status="service.status" compact />
     </header>
 
-    <p class="product-card__tagline">{{ service.tagline }}</p>
+    <p class="product-card__tagline">{{ lt(service.tagline) }}</p>
 
     <ul v-if="tier === 'feature' && service.highlights?.length" class="product-card__highlights">
-      <li v-for="item in service.highlights.slice(0, 3)" :key="item">{{ item }}</li>
+      <li v-for="item in service.highlights.slice(0, 3)" :key="item.zhCN">
+        {{ lt(item) }}
+      </li>
     </ul>
 
     <div v-if="tier === 'feature' && service.tags?.length" class="product-card__tags">
@@ -59,7 +65,7 @@ const ctaLabel = computed(() => CTA_BY_STATUS[props.service.status] ?? 'Visit')
       >
         {{ ctaLabel }} ↗
       </a>
-      <span v-else class="product-card__soon mono-label">Coming Soon</span>
+      <span v-else class="product-card__soon mono-label">{{ t.common.comingSoon }}</span>
       <span v-if="service.version" class="mono-label">{{ service.version }}</span>
     </footer>
   </article>

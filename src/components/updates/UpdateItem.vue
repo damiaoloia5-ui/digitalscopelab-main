@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { UPDATE_TYPE_META } from '@/services/status'
+import { useI18n } from '@/locales'
 import type { UpdateEntry } from '@/types'
 
 defineProps<{
   entry: UpdateEntry
   serviceName?: string
 }>()
+
+const { t, lt, formatDate } = useI18n()
 
 const TYPE_COLOR: Record<UpdateEntry['type'], string> = {
   release: 'var(--status-online)',
@@ -23,10 +25,8 @@ const TYPE_COLOR: Record<UpdateEntry['type'], string> = {
 
     <div class="update-item__body">
       <p class="update-item__meta">
-        <span class="mono-label update-item__date">{{ entry.date }}</span>
-        <span class="mono-label update-item__type">
-          {{ UPDATE_TYPE_META[entry.type]?.label ?? entry.type }}
-        </span>
+        <span class="mono-label update-item__date">{{ formatDate(entry.date) }}</span>
+        <span class="mono-label update-item__type">{{ t.updateType[entry.type] }}</span>
         <span v-if="entry.version" class="mono-label update-item__version">{{
           entry.version
         }}</span>
@@ -34,11 +34,11 @@ const TYPE_COLOR: Record<UpdateEntry['type'], string> = {
       </p>
       <h3 class="update-item__title">
         <a v-if="entry.url" :href="entry.url" target="_blank" rel="noopener noreferrer">
-          {{ entry.title }} ↗
+          {{ lt(entry.title) }} ↗
         </a>
-        <template v-else>{{ entry.title }}</template>
+        <template v-else>{{ lt(entry.title) }}</template>
       </h3>
-      <p class="update-item__summary">{{ entry.summary }}</p>
+      <p class="update-item__summary">{{ lt(entry.summary) }}</p>
     </div>
   </li>
 </template>

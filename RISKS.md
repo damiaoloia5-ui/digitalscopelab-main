@@ -66,7 +66,8 @@
 | --- | --- | --- | --- | --- |
 | E1 | 工具矩阵扩张后 /tools 页与配置失控 | 🟡 | 页面臃肿 | ToolItem 分组模型 + 分组导航已定；超过 ~40 条再考虑搜索（v1.x） |
 | E2 | 账户/后台引入时的安全面突变 | 🟡 | 攻击面扩大 | 独立子域独立项目（admin.*/account.*），主站零鉴权代码；届时单独安全评审 |
-| E3 | i18n 后补导致文案重构 | 🟢 | 返工 | 文案集中管理约定已在架构中；V0.1 英语先行是明确决策 |
+| E3 | i18n 后补导致文案重构 | 🟢 | 返工 | ✅ v0.1.1 已以路由式双语 + typed dictionary 落地（ARCHITECTURE §6.1） |
+| E4 | **双语文案漂移**（某语言漏译/结构不一致） | 🟡 | 语言缺失、渲染异常 | `en-US satisfies typeof zh-CN` 编译期结构约束 + locale key 对齐测试 + 配置 LocalizedText 双语非空测试 + SSG 产物逐页中文字符扫描（英文树零残留） |
 
 ## 8. 性能风险
 
@@ -90,3 +91,4 @@
 - 2026-09-05（Phase 0 Review Fix）：T1 由 🟡 调整为 🟢 待 Phase 1 实测后确认；A2 迁移缝固化为 Promise 契约；P1 按真实 Nginx 行为修正（常规静态发布零 Nginx 操作，reload 作用于整棵配置树）。
 - 2026-09-05（Phase 1 完成后）：T1 正式关闭（兼容组合已实测锁定）。
 - 2026-09-05（v0.1 全阶段完成）：D4 内容空窗缓解（updates 真实数据 + tools 以 planned 分组呈现路线感）；D2 对比度风险关闭（Phase 9 上调 text-tertiary 双主题值）；S1/S4 落地完成（SSG + 全量 meta + og.png + sitemap）；P3 缓存策略写入 Nginx 样例。新增关注项：GitHub org URL 与 og.png 字体渲染为占位实现，上线前需人工确认（见 DEPLOYMENT.md 检查单）。
+- 2026-09-05（v0.1.1 Bilingual Release Fix）：新增 E4（双语文案漂移）并以 locale key 对齐测试 + 配置 LocalizedText 双语非空测试缓解；S2 品牌词稀释进一步缓解（hreflang 明确 zh-CN/en 对应关系与 x-default）；S3 缓解增强（/en 树扩大可索引面）。首屏 JS 64→71KB gz（双语内容本身，零新依赖），F1 预算仍达标。

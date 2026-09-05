@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/common/SectionHeader.vue'
 import UpdateItem from '@/components/updates/UpdateItem.vue'
+import { useI18n } from '@/locales'
 import { getServices, getUpdates } from '@/services/provider'
 import { latestUpdates } from '@/utils/collection'
 
 const [updateList, serviceList] = await Promise.all([getUpdates(), getServices()])
+
+const { t } = useI18n()
 
 const entries = latestUpdates(updateList, updateList.length)
 
@@ -16,14 +19,14 @@ const nameOf = (serviceId?: string) =>
   <div class="updates">
     <section class="section updates__intro">
       <SectionHeader
-        eyebrow="Lab Journal"
+        :eyebrow="t.updatesPage.eyebrow"
+        :title="t.updatesPage.title"
+        :description="t.updatesPage.desc"
         :level="1"
-        title="Updates"
-        description="产品发布、里程碑与公告 —— 实验室的运行记录。更新动态与各产品的 changelog 同源。"
       />
     </section>
 
-    <section class="section" aria-label="Timeline">
+    <section class="section" :aria-label="t.updatesPage.timeline">
       <ol class="updates__timeline">
         <UpdateItem
           v-for="entry in entries"

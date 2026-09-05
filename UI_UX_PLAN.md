@@ -78,17 +78,20 @@ CTA secondary    What's New             (/updates)
 
 选择理由：开发者站点被蓝/紫/青 saturate，琥珀色具备仪器面板的"焦点指示"气质，暖色在冷灰底上天然醒目，且明暗两主题下均可做出达标对比度——**独特但克制**。
 
-### 2.4 语言规范（V0.1：English-first Brand + Chinese-support Content）
+### 2.4 语言规范（v0.1.1 起：路由式完整双语）
 
 ```text
-品牌层（全英文）  站名 / Slogan / 定位语 / 导航（Products·Tools·Updates·About）
-                 区块标题与 eyebrow / 按钮文案（Explore Products·What's New·Open App）
-                 状态标签（Operational·Beta·In Development·Maintenance·Offline）
-                 页脚标题 / mono 读数
-内容层（中文为主）正文段落 / 产品描述 / 关于叙事 / 动态摘要（可含英文原词术语）
+架构   /（中文树）与 /en（英文树）两套正式路由，SSG 全量预渲染
+切换   Header 内克制的中 / EN 切换器（Desktop 位于 GitHub 与 Theme 附近；
+       Mobile 集成进 Drawer）；「中」为语言自称（endonym），不翻译
+派生   语言 = URL 前缀的纯函数（resolveLocale），SSG 安全、无全局状态
+持久化 localStorage 仅记录偏好，URL 优先级永远更高，不做强制重定向
+文案   所有 UI 文案集中在 src/locales/{zh-CN,en-US}.ts（typed dictionary）
+数据   配置层用户文案为 LocalizedText { zhCN, enUS }，品牌名/术语保持原文
+格式化 日期/数字按 locale 经 Intl 格式化；状态映射见 PRODUCT_PLAN §4.4
 ```
 
-硬规则：**同一层级禁止混合语言**——导航不得中英混杂、按钮与状态名称全站统一英文、正文中文段落内英文术语保留原词。本策略是单一语言策略，不是 i18n（i18n 属 v1.x，见 PRODUCT_PLAN §8）。规范依据见 PRODUCT_PLAN §4.4。
+硬规则：任一语言树内禁止混排；英文树普通文案零中文残留（语言切换器除外）；中文树导航/CTA/状态不得保留英文普通词。规范依据见 PRODUCT_PLAN §4.4。
 
 ---
 

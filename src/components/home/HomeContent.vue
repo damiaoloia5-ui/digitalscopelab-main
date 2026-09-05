@@ -9,6 +9,7 @@ import ProductSpotlight from '@/components/home/ProductSpotlight.vue'
 import ToolStrip from '@/components/home/ToolStrip.vue'
 import UpdatesPreview from '@/components/home/UpdatesPreview.vue'
 import { useScrollReveal } from '@/composables/useScrollReveal'
+import { useI18n } from '@/locales'
 import { getServices, getToolGroups, getTools, getUpdates } from '@/services/provider'
 import { countByStatus, latestUpdates, sortServices } from '@/utils/collection'
 
@@ -20,6 +21,8 @@ const [serviceList, toolList, groupList, updateList] = await Promise.all([
   getToolGroups(),
   getUpdates(),
 ])
+
+const { t } = useI18n()
 
 const spotlight = sortServices(serviceList.filter((s) => s.featured))[0]
 const matrix = serviceList.filter((s) => s.id !== spotlight?.id)
@@ -48,23 +51,23 @@ useScrollReveal(root)
     <HeroSection :summary="summary" />
 
     <div class="container home-body">
-      <section v-if="spotlight" class="section" aria-label="Featured product">
+      <section v-if="spotlight" class="section" :aria-label="t.home.spotlightEyebrow">
         <ProductSpotlight :service="spotlight" />
       </section>
 
-      <section class="section cv-auto" aria-label="Product matrix">
+      <section class="section cv-auto" :aria-label="t.home.matrix.title">
         <ProductMatrix :services="matrix" />
       </section>
 
-      <section class="section cv-auto" aria-label="Tools">
+      <section class="section cv-auto" :aria-label="t.home.tools.title">
         <ToolStrip :groups="groupsWithCounts" />
       </section>
 
-      <section class="section cv-auto" aria-label="Lab and projects">
+      <section class="section cv-auto" :aria-label="t.home.lab.title">
         <LabStrip />
       </section>
 
-      <section class="section cv-auto" aria-label="Latest updates">
+      <section class="section cv-auto" :aria-label="t.home.updates.title">
         <UpdatesPreview :updates="latest" />
       </section>
     </div>
