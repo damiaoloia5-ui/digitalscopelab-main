@@ -52,6 +52,13 @@ export const routes: RouteRecordRaw[] = [
     },
   },
   {
+    // explicit path so SSG emits dist/404.html for the Nginx error_page directive
+    path: '/404',
+    name: 'not-found-page',
+    component: () => import('@/views/NotFoundView.vue'),
+    meta: { title: 'Page Not Found' },
+  },
+  {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/views/NotFoundView.vue'),

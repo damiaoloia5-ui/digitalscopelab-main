@@ -89,3 +89,4 @@
 
 - 2026-09-05（Phase 0 Review Fix）：T1 由 🟡 调整为 🟢 待 Phase 1 实测后确认；A2 迁移缝固化为 Promise 契约；P1 按真实 Nginx 行为修正（常规静态发布零 Nginx 操作，reload 作用于整棵配置树）。
 - 2026-09-05（Phase 1 完成后）：T1 正式关闭（兼容组合已实测锁定）。
+- 2026-09-05（v0.1 全阶段完成）：D4 内容空窗缓解（updates 真实数据 + tools 以 planned 分组呈现路线感）；D2 对比度风险关闭（Phase 9 上调 text-tertiary 双主题值）；S1/S4 落地完成（SSG + 全量 meta + og.png + sitemap）；P3 缓存策略写入 Nginx 样例。新增关注项：GitHub org URL 与 og.png 字体渲染为占位实现，上线前需人工确认（见 DEPLOYMENT.md 检查单）。

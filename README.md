@@ -10,9 +10,10 @@
 
 | 项 | 值 |
 | --- | --- |
-| 当前版本 | v0.1.0（开发中，未发布） |
-| 开发阶段 | **Phase 1 已完成**（工程脚手架）；下一阶段 Phase 2 — Design System & Theme |
+| 当前版本 | v0.1.0（Release Candidate，待部署上线） |
+| 开发阶段 | **Phase 0–10 全部完成**（v0.1 全量功能 + 审计通过） |
 | 规划基线 | [PRODUCT_PLAN.md](./PRODUCT_PLAN.md) · [UI_UX_PLAN.md](./UI_UX_PLAN.md) · [ARCHITECTURE.md](./ARCHITECTURE.md) · [ROADMAP.md](./ROADMAP.md) · [RISKS.md](./RISKS.md)（均已 Approved，Phase 0 Review Fix 已并入） |
+| 部署手册 | [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md)（含 Nginx 样例与回滚流程） |
 
 ## 技术栈（Phase 1 实测锁定版本）
 
@@ -51,8 +52,9 @@ src/
 npm install
 
 npm run dev          # 开发服务器
-npm run build        # 类型检查（vue-tsc）+ vite-ssg 生产构建（预渲染）
+npm run build        # 类型检查（vue-tsc）+ vite-ssg 生产构建 + sitemap 生成
 npm run preview      # 预览 dist/ 产物
+npm run assets:brand # 重新栅格化品牌资产（favicon/og.png，需 sharp，产物入库）
 npm run lint         # ESLint 检查
 npm run lint:fix     # ESLint 自动修复
 npm run format       # Prettier 格式化
