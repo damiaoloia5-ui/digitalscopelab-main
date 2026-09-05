@@ -12,3 +12,21 @@ export const siteConfig = {
 } as const
 
 export type SiteConfig = typeof siteConfig
+
+export interface NavLink {
+  label: string
+  to: string
+}
+
+/** Primary navigation — brand layer, English only. */
+export const navLinks: readonly NavLink[] = Object.freeze([
+  { label: 'Products', to: '/products' },
+  { label: 'Tools', to: '/tools' },
+  { label: 'Updates', to: '/updates' },
+  { label: 'About', to: '/about' },
+])
+
+/** Social / external profiles. TODO: confirm the real GitHub org URL. */
+export const socials = Object.freeze({
+  github: 'https://github.com/digitalscopelab',
+})

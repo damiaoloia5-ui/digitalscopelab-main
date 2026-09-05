@@ -16,11 +16,7 @@ const label = computed(() => STATUS_META[props.status].label)
 </script>
 
 <template>
-  <span
-    class="status-badge"
-    :data-status="status"
-    :class="{ 'status-badge--compact': compact }"
-  >
+  <span class="status-badge" :data-status="status" :class="{ 'status-badge--compact': compact }">
     <span class="status-badge__dot" aria-hidden="true" />
     <span class="status-badge__label">{{ label }}</span>
   </span>

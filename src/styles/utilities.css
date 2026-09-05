@@ -27,12 +27,7 @@
 .trace-line {
   height: 1px;
   flex: 1;
-  background: linear-gradient(
-    to right,
-    var(--border-strong),
-    var(--border) 60%,
-    transparent
-  );
+  background: linear-gradient(to right, var(--border-strong), var(--border) 60%, transparent);
 }
 
 /* scroll reveal — activated by useScrollReveal (respects reduced motion) */

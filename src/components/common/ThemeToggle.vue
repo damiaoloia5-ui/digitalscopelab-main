@@ -17,13 +17,7 @@ const label = computed(() => `Theme: ${LABELS[mode.value]}`)
 </script>
 
 <template>
-  <button
-    type="button"
-    class="theme-toggle"
-    :aria-label="label"
-    :title="label"
-    @click="cycleMode"
-  >
+  <button type="button" class="theme-toggle" :aria-label="label" :title="label" @click="cycleMode">
     <Sun v-if="mode === 'light'" :size="16" aria-hidden="true" />
     <Moon v-else-if="mode === 'dark'" :size="16" aria-hidden="true" />
     <Monitor v-else :size="16" aria-hidden="true" />

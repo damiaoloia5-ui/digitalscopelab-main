@@ -24,7 +24,11 @@ const ALL_STATUSES: readonly ServiceStatus[] = [
     <p class="verify__slogan">{{ siteConfig.slogan }}</p>
 
     <div class="verify__block">
-      <SectionHeader eyebrow="Controls" title="Theme & Actions" description="主题三态循环与按钮变体。" />
+      <SectionHeader
+        eyebrow="Controls"
+        title="Theme & Actions"
+        description="主题三态循环与按钮变体。"
+      />
       <div class="verify__row">
         <ThemeToggle />
         <BaseButton variant="primary" size="lg">Explore Products</BaseButton>
