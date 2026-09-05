@@ -107,7 +107,7 @@ CTA secondary    What's New             (/updates)
 | `--border-strong` | `#CFCFC8` | `#3A3B42` | 强调描边/hover |
 | `--text-primary` | `#191A1C` | `#F2F3F5` | 主文本 |
 | `--text-secondary` | `#55565A` | `#A6A7AD` | 次文本 |
-| `--text-tertiary` | `#8A8B90` | `#6E6F76` | 辅助/标注 |
+| `--text-tertiary` | `#75767A` | `#7E8087` | 辅助/标注（Phase 9 对比度审计上调，正文底上 ≥ 4.5:1） |
 
 ### 3.2 Color — Accent（Focus Amber）
 

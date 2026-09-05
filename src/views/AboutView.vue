@@ -29,6 +29,7 @@ const ECOSYSTEM = [
     <section class="section about">
       <SectionHeader
         eyebrow="The Lab"
+        :level="1"
         title="About DigitalScopeLab"
         :description="siteConfig.tagline"
       />

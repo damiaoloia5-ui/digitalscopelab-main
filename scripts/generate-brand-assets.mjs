@@ -31,7 +31,10 @@ async function main() {
     console.log(`✓ ${file} (${size}x${size})`)
   }
 
-  await sharp(ogSvg).resize(1200, 630).png({ compressionLevel: 9 }).toFile(path.join(outDir, 'og.png'))
+  await sharp(ogSvg)
+    .resize(1200, 630)
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(outDir, 'og.png'))
   console.log('✓ og.png (1200x630)')
 
   await writeFile(path.join(outDir, 'favicon.svg'), iconSvg)

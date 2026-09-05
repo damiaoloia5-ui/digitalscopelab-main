@@ -17,6 +17,7 @@ const nameOf = (serviceId?: string) =>
     <section class="section updates__intro">
       <SectionHeader
         eyebrow="Lab Journal"
+        :level="1"
         title="Updates"
         description="产品发布、里程碑与公告 —— 实验室的运行记录。更新动态与各产品的 changelog 同源。"
       />

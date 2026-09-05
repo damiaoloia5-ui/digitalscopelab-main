@@ -14,6 +14,7 @@ const toolsByGroup = (groupId: string) => tools.filter((tool) => tool.group === 
     <section class="section tools__intro">
       <SectionHeader
         eyebrow="Developer Tools"
+        :level="1"
         title="Tools"
         description="开发者工具矩阵 —— 全部工具在浏览器本地运行，无后端依赖、数据不出本机。平台与首批工具正在开发中。"
       >

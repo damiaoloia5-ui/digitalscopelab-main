@@ -1,20 +1,24 @@
 <script setup lang="ts">
-withDefaults(
+const props = withDefaults(
   defineProps<{
     eyebrow: string
     title: string
     description?: string
     center?: boolean
+    /** heading level: pass 1 for the page's single h1 (intro sections) */
+    level?: 1 | 2
   }>(),
-  { description: undefined, center: false },
+  { description: undefined, center: false, level: 2 },
 )
+
+const headingTag = () => `h${props.level}`
 </script>
 
 <template>
   <header class="section-header" :class="{ 'section-header--center': center }">
     <p class="mono-label section-header__eyebrow">{{ eyebrow }}</p>
     <div class="section-header__row">
-      <h2 class="section-header__title">{{ title }}</h2>
+      <component :is="headingTag()" class="section-header__title">{{ title }}</component>
       <span class="trace-line" aria-hidden="true" />
       <div v-if="$slots.action" class="section-header__action">
         <slot name="action" />

@@ -50,6 +50,7 @@ useHead({
     <section class="section products__intro">
       <SectionHeader
         eyebrow="Product Matrix"
+        :level="1"
         title="Products & Services"
         description="实验室的全部产品与生态服务。每个条目独立部署在二级域名，独立升级、独立故障隔离；主站只负责发现与连接。"
       />
