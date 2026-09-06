@@ -57,6 +57,7 @@ export const toolGroups: readonly ToolGroup[] = Object.freeze([
   },
 ])
 
+// Phase 8C：工具矩阵全部处于 development —— 公开站隐藏（visibility HIDDEN）
 export const tools: readonly ToolItem[] = Object.freeze([
   {
     id: 'sql-formatter',
@@ -170,4 +171,4 @@ export const tools: readonly ToolItem[] = Object.freeze([
     status: 'development',
     tagline: { zhCN: '本地图片压缩', enUS: 'Local image compression' },
   },
-])
+]).map((tool) => ({ ...tool, visibility: 'HIDDEN' as const }) as ToolItem)

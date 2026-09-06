@@ -26,7 +26,6 @@ export const navLinks: readonly NavLink[] = Object.freeze([
   { key: 'about', path: '/about' },
 ])
 
-/** Social / external profiles. TODO: confirm the real GitHub org URL. */
-export const socials = Object.freeze({
-  github: 'https://github.com/digitalscopelab',
-})
+/** Social / external profiles（Phase 8C）：真实 org 尚未建立 —— 不虚构占位链接；
+ * 空对象时 Footer 隐藏 Connect 栏。建立后在此登记真实 URL。 */
+export const socials: Readonly<Record<string, string>> = Object.freeze({})

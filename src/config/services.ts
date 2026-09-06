@@ -59,7 +59,8 @@ export const services: readonly ServiceItem[] = Object.freeze([
       zhCN: '开发者指令生成与 AI 开发辅助工具：模板组合、变量注入与提示词管理，让 AI 协作流程化。',
       enUS: 'Prompt generation and AI development assistance: template composition, variable injection, and prompt management that make AI collaboration systematic.',
     },
-    url: 'https://dev.digitalscopelab.com',
+    // 未正式部署：HIDDEN（未来域名 prompt.digitalscopelab.com，DOMAIN_PLAN）；
+    // 不对公开用户暴露入口，正式上线时置 PUBLIC 并补真实 url
     category: 'product',
     status: 'development',
     tags: ['Prompt', 'AI', 'DevTools'],
@@ -67,6 +68,7 @@ export const services: readonly ServiceItem[] = Object.freeze([
     featured: true,
     order: 2,
     since: '2026-03',
+    visibility: 'HIDDEN',
   },
   {
     id: 'tools',
@@ -85,6 +87,7 @@ export const services: readonly ServiceItem[] = Object.freeze([
     icon: 'wrench',
     order: 3,
     since: '2026-08',
+    visibility: 'HIDDEN',
   },
   {
     id: 'blog',
@@ -135,5 +138,6 @@ export const services: readonly ServiceItem[] = Object.freeze([
     status: 'development',
     icon: 'book-open',
     order: 6,
+    visibility: 'HIDDEN',
   },
 ])

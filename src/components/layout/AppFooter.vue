@@ -3,6 +3,9 @@ import { RouterLink } from 'vue-router'
 
 import LogoMark from '@/components/common/LogoMark.vue'
 import { navLinks, siteConfig, socials } from '@/config/site'
+
+// Phase 8C：socials 为空时不渲染任何外链（不虚构占位）
+const socialEntries = Object.entries(socials).map(([label, url]) => ({ label, url }))
 import { useI18n } from '@/locales'
 
 // Ecosystem column switches to provider data in Phase 4/5 (config-driven).
@@ -61,18 +64,19 @@ const year = new Date().getFullYear()
 
         <div class="app-footer__col">
           <p class="mono-label app-footer__heading">{{ t.footer.connect }}</p>
-          <ul>
-            <li>
+          <ul v-if="socialEntries.length > 0">
+            <li v-for="entry in socialEntries" :key="entry.label">
               <a
-                :href="socials.github"
+                :href="entry.url"
                 class="app-footer__link"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                GitHub ↗
+                {{ entry.label }} ↗
               </a>
             </li>
           </ul>
+          <p v-else class="app-footer__planned">{{ t.footer.connectPending }}</p>
         </div>
       </div>
 

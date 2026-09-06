@@ -56,6 +56,7 @@ function closeDrawer(): void {
       <div class="app-header__actions">
         <LocaleToggle />
         <a
+          v-if="socials.github !== undefined"
           :href="socials.github"
           class="app-header__icon-link"
           :aria-label="t.a11y.github"

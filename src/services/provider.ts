@@ -2,6 +2,11 @@ import { services } from '@/config/services'
 import { toolGroups, tools } from '@/config/tools'
 import { updates } from '@/config/updates'
 import type { ServiceItem, ToolGroup, ToolItem, UpdateEntry } from '@/types'
+
+/** Phase 8C：公开端只暴露 PUBLIC 产品（HIDDEN/INTERNAL 仅存在于后台/数据层） */
+function isPublic(item: { visibility?: string }): boolean {
+  return (item.visibility ?? 'PUBLIC') === 'PUBLIC'
+}
 import { loadCmsContent, type CmsContent } from '@/services/providers/cms'
 
 /**
@@ -36,7 +41,8 @@ async function resolveCmsContent(): Promise<CmsContent | null> {
 
 export async function getServices(): Promise<readonly ServiceItem[]> {
   const cms = await resolveCmsContent()
-  return cms?.services ?? services
+  const list = cms?.services ?? services
+  return Object.freeze(list.filter(isPublic))
 }
 
 export async function getServiceById(id: string): Promise<ServiceItem | undefined> {
@@ -46,7 +52,8 @@ export async function getServiceById(id: string): Promise<ServiceItem | undefine
 
 export async function getTools(): Promise<readonly ToolItem[]> {
   const cms = await resolveCmsContent()
-  return cms?.tools ?? tools
+  const list = cms?.tools ?? tools
+  return Object.freeze(list.filter(isPublic))
 }
 
 export async function getToolGroups(): Promise<readonly ToolGroup[]> {

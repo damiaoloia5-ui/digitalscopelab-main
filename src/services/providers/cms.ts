@@ -28,6 +28,7 @@ interface CmsLocalizedText {
 
 interface CmsService {
   id: string
+  visibility?: string
   name: string
   shortName: string | null
   tagline: CmsLocalizedText
@@ -45,6 +46,16 @@ interface CmsService {
   order: number
 }
 
+interface CmsTool {
+  id: string
+  groupId: string
+  name: string
+  status: string
+  visibility?: string
+  tagline: CmsLocalizedText
+  order: number
+}
+
 interface CmsBundle {
   services: CmsService[]
   toolGroups: Array<{
@@ -53,14 +64,7 @@ interface CmsBundle {
     description: CmsLocalizedText
     order: number
   }>
-  tools: Array<{
-    id: string
-    groupId: string
-    name: string
-    status: string
-    tagline: CmsLocalizedText
-    order: number
-  }>
+  tools: CmsTool[]
   updates: Array<{
     id: string
     date: string
@@ -99,6 +103,7 @@ function toService(entry: CmsService): ServiceItem {
     featured: entry.featured,
     ...(entry.highlights !== null ? { highlights: entry.highlights } : {}),
     ...(entry.since !== null ? { since: entry.since } : {}),
+    ...(entry.visibility !== undefined ? { visibility: entry.visibility as ServiceItem['visibility'] } : {}),
     order: entry.order,
   }
 }
@@ -139,6 +144,7 @@ export async function loadCmsContent(): Promise<CmsContent> {
       group: tool.groupId as ToolGroupId,
       status: tool.status as ServiceStatus,
       tagline: tool.tagline,
+      ...(tool.visibility !== undefined ? { visibility: tool.visibility as ToolItem['visibility'] } : {}),
     })),
     updates: bundle.updates.map((update) => ({
       id: update.id,

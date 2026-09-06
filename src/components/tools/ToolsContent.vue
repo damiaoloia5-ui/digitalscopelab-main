@@ -5,11 +5,13 @@ import ToolCard from '@/components/tools/ToolCard.vue'
 import { useI18n } from '@/locales'
 import { getToolGroups, getTools } from '@/services/provider'
 
-const [groups, tools] = await Promise.all([getToolGroups(), getTools()])
+const [allGroups, tools] = await Promise.all([getToolGroups(), getTools()])
 
 const { t, lt } = useI18n()
 
 const toolsByGroup = (groupId: string) => tools.filter((tool) => tool.group === groupId)
+// Phase 8C：仅展示仍有公开工具的分组；全部隐藏时进入空态（不虚构内容）
+const groups = allGroups.filter((group) => toolsByGroup(group.id).length > 0)
 </script>
 
 <template>
@@ -26,12 +28,16 @@ const toolsByGroup = (groupId: string) => tools.filter((tool) => tool.group === 
         </template>
       </SectionHeader>
 
-      <nav class="tools__nav" :aria-label="t.toolsPage.groupsNav">
+      <nav v-if="groups.length > 0" class="tools__nav" :aria-label="t.toolsPage.groupsNav">
         <a v-for="group in groups" :key="group.id" :href="`#${group.id}`" class="tools__nav-link">
           {{ lt(group.label) }}
           <span class="mono-label">{{ toolsByGroup(group.id).length }}</span>
         </a>
       </nav>
+    </section>
+
+    <section v-if="groups.length === 0" class="section tools__empty">
+      <p>{{ t.toolsPage.empty }}</p>
     </section>
 
     <section

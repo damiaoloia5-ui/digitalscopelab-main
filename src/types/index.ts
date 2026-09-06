@@ -8,6 +8,10 @@ export type ServiceStatus = 'online' | 'beta' | 'development' | 'maintenance' | 
 
 export type ServiceCategory = 'product' | 'tool' | 'service' | 'project'
 
+/** 公开可见性（Ecosystem v1 / Phase 8C）：仅 PUBLIC 进入公开列表/导航/SEO；
+ * 未上线产品必须 HIDDEN（后台保留，上线时切换）；INTERNAL 为内部记录。 */
+export type ProductVisibility = 'PUBLIC' | 'HIDDEN' | 'INTERNAL'
+
 export type UpdateType = 'release' | 'milestone' | 'post' | 'announcement'
 
 export type ToolGroupId =
@@ -51,6 +55,7 @@ export interface ServiceItem {
   since?: string
   /** sort weight within the same tier */
   order?: number
+  visibility?: ProductVisibility
 }
 
 export interface ToolGroup {
@@ -68,6 +73,7 @@ export interface ToolItem {
   /** absent until the tool is live */
   url?: string
   tagline: LocalizedText
+  visibility?: ProductVisibility
 }
 
 export interface UpdateEntry {

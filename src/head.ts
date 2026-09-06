@@ -40,7 +40,7 @@ export function useSiteHead(): void {
       name: siteConfig.name,
       url: SITE_URL,
       logo: `${SITE_URL}/favicon.svg`,
-      sameAs: [socials.github],
+      sameAs: socials.github !== undefined ? [socials.github] : undefined,
     },
     {
       '@context': 'https://schema.org',

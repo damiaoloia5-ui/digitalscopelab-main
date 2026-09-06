@@ -6,16 +6,23 @@ import { tools } from '@/config/tools'
 import { updates } from '@/config/updates'
 
 describe('provider (async data-source boundary)', () => {
-  it('resolves services as a frozen snapshot', async () => {
+  it('resolves publicly visible services as a frozen snapshot (Phase 8C)', async () => {
     const list = await getServices()
-    expect(list).toHaveLength(services.length)
+    const expected = services.filter((s) => (s.visibility ?? 'PUBLIC') === 'PUBLIC')
+    expect(list).toHaveLength(expected.length)
     expect(Object.isFrozen(list)).toBe(true)
+    for (const service of list) {
+      expect(service.visibility ?? 'PUBLIC').toBe('PUBLIC')
+    }
   })
 
-  it('resolves tools and tool groups', async () => {
+  it('resolves publicly visible tools as a frozen snapshot (Phase 8C)', async () => {
     const list = await getTools()
     const groups = await getToolGroups()
-    expect(list).toHaveLength(tools.length)
+    const expected = tools.filter((tool) => (tool.visibility ?? 'PUBLIC') === 'PUBLIC')
+    expect(list).toHaveLength(expected.length)
+    expect(Object.isFrozen(list)).toBe(true)
+    // 分组始终可解析（内容可能为空 → ToolsContent 自行空态）
     expect(groups.length).toBeGreaterThan(0)
   })
 

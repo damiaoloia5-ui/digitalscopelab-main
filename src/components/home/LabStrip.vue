@@ -16,7 +16,13 @@ const { t } = useI18n()
       :description="t.home.lab.desc"
     >
       <template #action>
-        <a :href="socials.github" class="lab-strip__link" target="_blank" rel="noopener noreferrer">
+        <a
+          v-if="socials.github !== undefined"
+          :href="socials.github"
+          class="lab-strip__link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           GitHub
           <ArrowUpRight :size="14" aria-hidden="true" />
         </a>

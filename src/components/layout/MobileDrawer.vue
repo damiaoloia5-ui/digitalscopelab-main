@@ -79,6 +79,7 @@ function onKeydown(event: KeyboardEvent): void {
           <div class="mobile-drawer__footer">
             <LocaleToggle />
             <a
+              v-if="socials.github !== undefined"
               :href="socials.github"
               class="mobile-drawer__link"
               target="_blank"

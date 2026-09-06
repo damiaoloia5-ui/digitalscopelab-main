@@ -1,24 +1,37 @@
 <script setup lang="ts">
-import { ArrowUpRight } from 'lucide-vue-next'
+import { onMounted, ref } from 'vue'
 
 import AppContainer from '@/components/layout/AppContainer.vue'
 import SectionHeader from '@/components/common/SectionHeader.vue'
-import { socials } from '@/config/site'
+import { getServices } from '@/services/provider'
 import { useI18n } from '@/locales'
 
+/**
+ * Phase 8C：生态域名列表收编到数据层 —— 经 provider（local config / CMS
+ * 双源）从 PUBLIC 服务派生；不再在视图里维护第二份产品清单。
+ */
 const { t } = useI18n()
 
-const ECOSYSTEM = [
-  { domain: 'digitalscopelab.com', noteIndex: 0 },
-  { domain: 'diagram.digitalscopelab.com', noteIndex: 1 },
-  { domain: 'dev.digitalscopelab.com', noteIndex: 2 },
-  { domain: 'blog.digitalscopelab.com', noteIndex: 3 },
-  { domain: 'nav.digitalscopelab.com', noteIndex: 4 },
-  { domain: 'tools.digitalscopelab.com', noteIndex: 5 },
-  { domain: 'status.digitalscopelab.com', noteIndex: 6 },
-] as const
+interface EcosystemEntry {
+  domain: string
+  note: string | undefined
+}
 
-const noteOf = (index: number): string => t.value.about.domainNotes[index] ?? ''
+const ecosystem = ref<EcosystemEntry[]>([])
+
+onMounted(async () => {
+  const services = await getServices()
+  const entries: EcosystemEntry[] = [
+    { domain: 'digitalscopelab.com', note: t.value.about.domainNotes.apex },
+  ]
+  for (const service of services) {
+    if (service.url === undefined) continue
+    const domain = new URL(service.url).hostname
+    const note = t.value.about.domainNotes[service.id]
+    if (note !== undefined) entries.push({ domain, note })
+  }
+  ecosystem.value = entries
+})
 </script>
 
 <template>
@@ -62,9 +75,9 @@ const noteOf = (index: number): string => t.value.about.domainNotes[index] ?? ''
         :description="t.about.ecoDesc"
       />
       <ul class="about__domains">
-        <li v-for="item in ECOSYSTEM" :key="item.domain" class="about__domain">
+        <li v-for="item in ecosystem" :key="item.domain" class="about__domain">
           <span class="mono-label about__domain-name">{{ item.domain }}</span>
-          <span class="about__domain-note">{{ noteOf(item.noteIndex) }}</span>
+          <span class="about__domain-note">{{ item.note }}</span>
         </li>
       </ul>
     </section>
@@ -75,10 +88,8 @@ const noteOf = (index: number): string => t.value.about.domainNotes[index] ?? ''
         :title="t.about.contactTitle"
         :description="t.about.contactDesc"
       />
-      <a :href="socials.github" class="about__github" target="_blank" rel="noopener noreferrer">
-        github.com/digitalscopelab
-        <ArrowUpRight :size="16" aria-hidden="true" />
-      </a>
+      <!-- Phase 8C：真实 GitHub org 尚未建立 —— 不虚构链接；建立后经 site.ts socials 登记 -->
+      <p class="about__contact-pending mono-label">{{ t.about.contactPending }}</p>
     </section>
   </AppContainer>
 </template>
