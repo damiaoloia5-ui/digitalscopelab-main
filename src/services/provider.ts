@@ -2,32 +2,66 @@ import { services } from '@/config/services'
 import { toolGroups, tools } from '@/config/tools'
 import { updates } from '@/config/updates'
 import type { ServiceItem, ToolGroup, ToolItem, UpdateEntry } from '@/types'
+import { loadCmsContent, type CmsContent } from '@/services/providers/cms'
 
 /**
- * Data-source boundary layer (ARCHITECTURE §3).
+ * Data-source boundary layer (ARCHITECTURE §3；Ecosystem v1 / Phase 4，ADR-22).
  *
- * Every API here is async BY DESIGN from day one: V0.1 resolves local
- * configuration snapshots, v0.3+ may swap the internals for HTTP + caching
- * without touching a single call site — that is the config → API migration
- * seam. Callers must never import config files directly.
+ * Every API here is async BY DESIGN from day one — that is the config → API
+ * migration seam. Callers must never import config files directly.
+ *
+ * 数据源（MAIN_CONTENT_SOURCE）：
+ * - "local"（默认）：本地 config 快照 —— 开发默认与内容备份；
+ * - "cms"：构建期拉取 DigitalScope Admin 的 Main CMS 已发布快照。
+ *   CMS 不可用/为空时回退 local config（告警），保证静态站始终可构建、
+ *   已发布版本持续在线 —— 不允许 CMS 故障阻断发布链。
  */
 
+let cmsContent: CmsContent | null = null
+let cmsLoadAttempted = false
+
+async function resolveCmsContent(): Promise<CmsContent | null> {
+  if (process.env.MAIN_CONTENT_SOURCE !== 'cms') return null
+  cmsLoadAttempted = true
+  try {
+    cmsContent ??= await loadCmsContent()
+  } catch (error) {
+    // 回退本地 config：CMS 短暂不可用不能阻断构建（ADR-22 Phase 4）
+    console.warn(
+      `[cms-provider] 回退本地内容源：${error instanceof Error ? error.message : String(error)}`,
+    )
+  }
+  return cmsContent
+}
+
 export async function getServices(): Promise<readonly ServiceItem[]> {
-  return services
+  const cms = await resolveCmsContent()
+  return cms?.services ?? services
 }
 
 export async function getServiceById(id: string): Promise<ServiceItem | undefined> {
-  return services.find((service) => service.id === id)
+  const list = await getServices()
+  return list.find((service) => service.id === id)
 }
 
 export async function getTools(): Promise<readonly ToolItem[]> {
-  return tools
+  const cms = await resolveCmsContent()
+  return cms?.tools ?? tools
 }
 
 export async function getToolGroups(): Promise<readonly ToolGroup[]> {
-  return toolGroups
+  const cms = await resolveCmsContent()
+  return cms?.toolGroups ?? toolGroups
 }
 
 export async function getUpdates(): Promise<readonly UpdateEntry[]> {
-  return updates
+  const cms = await resolveCmsContent()
+  return cms?.updates ?? updates
+}
+
+/** 诊断：当前构建实际使用的内容源（供构建日志与测试断言） */
+export function activeContentSource(): 'local' | 'cms' | 'cms-fallback-local' {
+  if (process.env.MAIN_CONTENT_SOURCE !== 'cms') return 'local'
+  if (cmsContent !== null || !cmsLoadAttempted) return 'cms'
+  return 'cms-fallback-local'
 }
