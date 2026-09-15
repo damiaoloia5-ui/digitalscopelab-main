@@ -162,7 +162,7 @@ export const zhCN = {
     directions: [
       { label: 'Diagram', desc: '从测试版走向生产可用的软件工程制图平台。' },
       { label: 'Blog', desc: '长文出版——为十年后的读者排版。' },
-      { label: 'Intelligence', desc: '完成判断层接线，让全球科技情报真正可用于决策。' },
+      { label: 'Intelligence', desc: '核心管线已完成，下一步公开上线与持续运营。' },
       { label: 'Tools', desc: '首批 SQL / JSON / 编解码工具落地，全部本地运行。' },
     ],
     contactEyebrow: '联系',

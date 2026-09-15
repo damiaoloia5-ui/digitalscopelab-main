@@ -89,7 +89,7 @@ export interface UpdateEntry {
   type: UpdateType
   title: LocalizedText
   summary: LocalizedText
-  /** references ecosystem entry id（历史条目可引用已收编的内部工具，如 devprompt） */
+  /** references ecosystem entry id */
   serviceId?: string
   version?: string
   /** external reference (blog post, release page) — only when real */

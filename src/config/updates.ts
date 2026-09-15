@@ -7,6 +7,19 @@ import { productUrls } from '@/config/product-urls'
  */
 export const updates: readonly UpdateEntry[] = Object.freeze([
   {
+    id: 'u-2026-09-14-experience-refresh',
+    date: '2026-09-14',
+    type: 'release',
+    title: {
+      zhCN: '体验升级：图表编辑、后台登录与阅读体验',
+      enUS: 'Experience refresh: diagram editing, admin sign-in, and reading comfort',
+    },
+    summary: {
+      zhCN: '图表编辑器交互更可靠（点击选中、Chen 图切换自动适配）；管理后台改为手机号密码登录；博客双主题可读性整体提升；Diagram 产品页以多图种工作台呈现。',
+      enUS: 'The diagram editor interacts more reliably (click-to-select, automatic fitting when switching to Chen notation); the admin console now signs in with phone and password; the blog reads clearly in both themes; the Diagram product page presents the full multi-diagram workbench.',
+    },
+  },
+  {
     id: 'u-2026-09-04-devlog-007-chen-er',
     date: '2026-09-04',
     type: 'post',
@@ -92,20 +105,6 @@ export const updates: readonly UpdateEntry[] = Object.freeze([
       enUS: 'Eight tool groups confirmed — SQL, JSON, encoding, developer, AI, text, network, and image. Platform development has started.',
     },
     serviceId: 'tools',
-  },
-  {
-    id: 'u-2026-06-30-devprompt-alpha',
-    date: '2026-06-30',
-    type: 'release',
-    title: {
-      zhCN: 'DevPrompt 内部 Alpha',
-      enUS: 'DevPrompt internal alpha',
-    },
-    summary: {
-      zhCN: '开发者指令生成工具首个可试用版本，支持模板组合与变量注入。',
-      enUS: 'First usable build of the prompt toolkit, with template composition and variable injection.',
-    },
-    serviceId: 'devprompt',
   },
   {
     id: 'u-2026-06-02-portal-kickoff',

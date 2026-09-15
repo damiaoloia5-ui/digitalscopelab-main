@@ -10,13 +10,16 @@ describe('latestUpdates', () => {
     expect(latest).toHaveLength(3)
     const dates = latest.map((entry) => entry.date)
     expect(dates).toEqual([...dates].sort((a, b) => b.localeCompare(a)))
-    expect(latest[0]?.id).toBe('u-2026-09-04-devlog-007-chen-er')
+    // 期望值从数据本身推导，新增置顶条目不再需要同步改这里
+    const newest = [...updates].sort((a, b) => b.date.localeCompare(a.date))[0]
+    expect(latest[0]?.id).toBe(newest?.id)
   })
 
   it('sorts unsorted input defensively', () => {
     const input: UpdateEntry[] = [...updates].reverse()
     const latest = latestUpdates(input, 1)
-    expect(latest[0]?.date).toBe('2026-09-04')
+    const newest = [...updates].sort((a, b) => b.date.localeCompare(a.date))[0]
+    expect(latest[0]?.date).toBe(newest?.date)
   })
 
   it('handles take larger than the list', () => {

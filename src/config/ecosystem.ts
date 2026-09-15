@@ -200,8 +200,8 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
           enUS: 'AI cost and audit infrastructure in place (token budgets, call auditing)',
         },
         {
-          zhCN: '判断层（重要度/趋势/聚簇）接线中——如实标注',
-          enUS: 'Judgment layer (importance/trends/clustering) being wired in — stated honestly',
+          zhCN: '核心管线已完成 · 暂未公开上线',
+          enUS: 'Core pipeline complete · not yet publicly launched',
         },
       ],
     },

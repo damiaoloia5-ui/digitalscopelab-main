@@ -194,7 +194,7 @@ export const enUS = {
       { label: 'Blog', desc: 'Long-form publishing — typeset for readers ten years from now.' },
       {
         label: 'Intelligence',
-        desc: 'Finish the judgment layer and make global tech intelligence truly decision-usable.',
+        desc: 'Core pipeline complete; public launch and continuous operation come next.',
       },
       {
         label: 'Tools',

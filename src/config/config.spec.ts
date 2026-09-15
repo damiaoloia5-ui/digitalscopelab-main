@@ -7,9 +7,6 @@ import type { LocalizedText } from '@/types'
 
 const URL_PATTERN = /^https:\/\/[a-z0-9-]+\.digitalscopelab\.com\/?$/
 
-/** 历史动态可引用已收编的内部工具（Phase 6.2.5 services 模型删除后的豁免名单） */
-const LEGACY_UPDATE_SUBJECTS = ['devprompt'] as const
-
 function expectLocalized(text: LocalizedText, context: string): void {
   expect(text.zhCN.trim().length, `${context} zhCN`).toBeGreaterThan(0)
   expect(text.enUS.trim().length, `${context} enUS`).toBeGreaterThan(0)
@@ -59,8 +56,8 @@ describe('updates config invariants', () => {
     }
   })
 
-  it('references only ecosystem members or documented legacy subjects', () => {
-    const known = new Set<string>([...ecosystem.map((e) => e.id), ...LEGACY_UPDATE_SUBJECTS])
+  it('references only ecosystem members', () => {
+    const known = new Set<string>(ecosystem.map((e) => e.id))
     for (const entry of updates) {
       if (entry.serviceId === undefined) continue
       expect(known.has(entry.serviceId), `updates[${entry.id}].serviceId=${entry.serviceId}`).toBe(true)
