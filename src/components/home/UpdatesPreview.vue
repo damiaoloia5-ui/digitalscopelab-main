@@ -1,14 +1,25 @@
 <script setup lang="ts">
-import SectionHeader from '@/components/common/SectionHeader.vue'
+import { ArrowUpRight } from 'lucide-vue-next'
+import { computed } from 'vue'
+
 import BaseButton from '@/components/common/BaseButton.vue'
+import SectionHeader from '@/components/common/SectionHeader.vue'
 import { useI18n } from '@/locales'
 import type { UpdateEntry } from '@/types'
 
-defineProps<{
+/**
+ * 生态动态（Phase 6.2.2 S5）：总站汇总 × 博客沉淀的生态循环。
+ * 左侧=实验室时间线（发布/里程碑）；右侧=「来自博客的 Devlog」轨道，
+ * 汇聚长文（type post 且带真实 url），构成 Main → Blog → 开发日志 的闭环。
+ */
+const props = defineProps<{
   updates: readonly UpdateEntry[]
 }>()
 
 const { t, lp, lt, formatDate } = useI18n()
+
+const journal = computed(() => props.updates.filter((entry) => entry.type !== 'post'))
+const devlogs = computed(() => props.updates.filter((entry) => entry.type === 'post' && entry.url))
 </script>
 
 <template>
@@ -23,22 +34,50 @@ const { t, lp, lt, formatDate } = useI18n()
       </template>
     </SectionHeader>
 
-    <ol class="updates-preview__list">
-      <li v-for="entry in updates" :key="entry.id" class="updates-preview__item">
-        <span class="mono-label updates-preview__date">{{ formatDate(entry.date) }}</span>
-        <div class="updates-preview__body">
-          <p class="updates-preview__title">
-            <span class="mono-label updates-preview__type">{{ t.updateType[entry.type] }}</span>
-            {{ lt(entry.title) }}
-          </p>
-          <p class="updates-preview__summary">{{ lt(entry.summary) }}</p>
-        </div>
-      </li>
-    </ol>
+    <div class="updates-preview__grid">
+      <ol class="updates-preview__list">
+        <li v-for="entry in journal" :key="entry.id" class="updates-preview__item">
+          <span class="mono-label updates-preview__date">{{ formatDate(entry.date) }}</span>
+          <div class="updates-preview__body">
+            <p class="updates-preview__title">
+              <span class="mono-label updates-preview__type">{{ t.updateType[entry.type] }}</span>
+              {{ lt(entry.title) }}
+            </p>
+            <p class="updates-preview__summary">{{ lt(entry.summary) }}</p>
+          </div>
+        </li>
+      </ol>
+
+      <aside v-if="devlogs.length > 0" class="updates-preview__rail" :aria-label="t.home.updates.fromBlog">
+        <p class="mono-label updates-preview__rail-title">{{ t.home.updates.fromBlog }}</p>
+        <ul class="updates-preview__rail-list">
+          <li v-for="entry in devlogs" :key="entry.id">
+            <a
+              :href="entry.url"
+              class="updates-preview__rail-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="mono-label updates-preview__rail-date">{{ formatDate(entry.date) }}</span>
+              <span class="updates-preview__rail-name">{{ lt(entry.title) }}</span>
+              <ArrowUpRight :size="14" aria-hidden="true" class="updates-preview__rail-arrow" />
+            </a>
+          </li>
+        </ul>
+        <BaseButton variant="secondary" size="sm" href="https://blog.digitalscopelab.com">
+          {{ t.cta.readBlog }} ↗
+        </BaseButton>
+      </aside>
+    </div>
   </section>
 </template>
 
 <style scoped>
+.updates-preview__grid {
+  display: grid;
+  gap: var(--space-8);
+}
+
 .updates-preview__list {
   display: grid;
   gap: var(--space-2);
@@ -77,11 +116,65 @@ const { t, lp, lt, formatDate } = useI18n()
   overflow: hidden;
 }
 
+/* 博客 Devlog 轨道：左侧竖线 + 外链行（生态循环出口） */
+.updates-preview__rail {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--border);
+}
+
+.updates-preview__rail-title {
+  color: var(--accent);
+}
+
+.updates-preview__rail-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.updates-preview__rail-link {
+  display: grid;
+  gap: var(--space-1);
+  text-decoration: none;
+  color: inherit;
+}
+
+.updates-preview__rail-link:hover .updates-preview__rail-name {
+  color: var(--accent);
+}
+
+.updates-preview__rail-date {
+  color: var(--text-tertiary);
+}
+
+.updates-preview__rail-name {
+  font-weight: 550;
+  font-size: var(--fs-body-s);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.updates-preview__rail-arrow {
+  color: var(--text-tertiary);
+}
+
+.updates-preview__rail-link:hover .updates-preview__rail-arrow {
+  color: var(--accent);
+}
+
 @media (min-width: 768px) {
   .updates-preview__item {
     grid-template-columns: 140px 1fr;
     gap: var(--space-4);
     align-items: baseline;
+  }
+}
+
+@media (min-width: 1024px) {
+  .updates-preview__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: var(--space-12);
   }
 }
 </style>

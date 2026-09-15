@@ -2,20 +2,18 @@
 import { RouterLink } from 'vue-router'
 
 import LogoMark from '@/components/common/LogoMark.vue'
+import { ecosystem } from '@/config/ecosystem'
 import { navLinks, siteConfig, socials } from '@/config/site'
+import { computed } from 'vue'
 
 // Phase 8C：socials 为空时不渲染任何外链（不虚构占位）
 const socialEntries = Object.entries(socials).map(([label, url]) => ({ label, url }))
 import { useI18n } from '@/locales'
 
-// Ecosystem column switches to provider data in Phase 4/5 (config-driven).
-const ecosystem = [
-  { label: 'Diagram', href: 'https://diagram.digitalscopelab.com' },
-  { label: 'Blog', href: 'https://blog.digitalscopelab.com' },
-  { label: 'Navigation', href: 'https://nav.digitalscopelab.com' },
-] as const
-
+// Phase 6.2.2：生态列改由 ecosystem 数据驱动——有 url 出外链，
+// 未上线出静态名（不出假链接）；main 即本站（站点图列已有首页），不重复列出。
 const { t, lp } = useI18n()
+const ecosystemEntries = computed(() => ecosystem.filter((entry) => entry.id !== 'main'))
 const year = new Date().getFullYear()
 </script>
 
@@ -45,19 +43,20 @@ const year = new Date().getFullYear()
         <div class="app-footer__col">
           <p class="mono-label app-footer__heading">{{ t.footer.ecosystem }}</p>
           <ul>
-            <li v-for="item in ecosystem" :key="item.label">
+            <li v-for="item in ecosystemEntries" :key="item.id">
               <a
-                :href="item.href"
+                v-if="item.url"
+                :href="item.url"
                 class="app-footer__link"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {{ item.label }} ↗
+                {{ item.name }} ↗
               </a>
-            </li>
-            <li>
-              <!-- Planned platform — plain text only, no fake link (PRODUCT_PLAN §6.3) -->
-              <span class="app-footer__planned">{{ t.footer.planned }}</span>
+              <!-- 未上线成员：静态名 + 规划中标注，不出假链接（PRODUCT_PLAN §6.3） -->
+              <span v-else class="app-footer__planned">
+                {{ item.name }} · {{ t.ecosystemStatus[item.status] }}
+              </span>
             </li>
           </ul>
         </div>

@@ -17,7 +17,9 @@ async function main() {
   await mkdir(outDir, { recursive: true })
 
   const iconSvg = await readFile(path.join(brandDir, 'icon.svg'))
+  // Phase 6.2.3：OG 双语分图（head.ts 按 locale 路由 og-zh/og-en）
   const ogSvg = await readFile(path.join(brandDir, 'og.svg'))
+  const ogZhSvg = await readFile(path.join(brandDir, 'og.zh.svg'))
 
   const targets = [
     { file: 'favicon-16x16.png', size: 16 },
@@ -34,8 +36,14 @@ async function main() {
   await sharp(ogSvg)
     .resize(1200, 630)
     .png({ compressionLevel: 9 })
-    .toFile(path.join(outDir, 'og.png'))
-  console.log('✓ og.png (1200x630)')
+    .toFile(path.join(outDir, 'og-en.png'))
+  console.log('✓ og-en.png (1200×630)')
+
+  await sharp(ogZhSvg)
+    .resize(1200, 630)
+    .png({ compressionLevel: 9 })
+    .toFile(path.join(outDir, 'og-zh.png'))
+  console.log('✓ og-zh.png (1200×630)')
 
   await writeFile(path.join(outDir, 'favicon.svg'), iconSvg)
   console.log('✓ favicon.svg')

@@ -1,10 +1,26 @@
 import type { UpdateEntry } from '@/types'
+import { productUrls } from '@/config/product-urls'
 
 /**
  * Lab journal — newest first. Titles and summaries are localized; entries
  * reference services via serviceId; external urls only when real.
  */
 export const updates: readonly UpdateEntry[] = Object.freeze([
+  {
+    id: 'u-2026-09-04-devlog-007-chen-er',
+    date: '2026-09-04',
+    type: 'post',
+    title: {
+      zhCN: 'Devlog #07 · Chen ER 图支持',
+      enUS: 'Devlog #07 · Chen ER diagram support',
+    },
+    summary: {
+      zhCN: '陈氏表示法从解析到布局的完整支持：实体-属性-联系二部图布局与菱形中点回退策略的取舍实录。',
+      enUS: 'Full Chen-notation support from parsing to layout: trade-offs behind the entity-relationship bipartite layout and diamond midpoint fallback.',
+    },
+    serviceId: 'diagram',
+    url: `${productUrls.blog}/devlogs/devlog-007-chen-er-diagram`,
+  },
   {
     id: 'u-2026-09-02-diagram-090',
     date: '2026-09-02',
@@ -19,6 +35,21 @@ export const updates: readonly UpdateEntry[] = Object.freeze([
     },
     serviceId: 'diagram',
     version: 'v0.9.0',
+  },
+  {
+    id: 'u-2026-08-25-devlog-006-dirty-rect',
+    date: '2026-08-25',
+    type: 'post',
+    title: {
+      zhCN: 'Devlog #06 · Canvas 性能优化：脏矩形重绘',
+      enUS: 'Devlog #06 · Canvas performance: dirty-rectangle repainting',
+    },
+    summary: {
+      zhCN: '编辑器画布渲染引入脏矩形重绘，大规模图形的连续编辑帧率显著改善——问题定位与量测过程全记录。',
+      enUS: 'Dirty-rectangle repainting lands in the editor canvas, notably improving frame rates for continuous editing of large diagrams — full investigation and measurement notes.',
+    },
+    serviceId: 'diagram',
+    url: `${productUrls.blog}/devlogs/devlog-006-dirty-rect`,
   },
   {
     id: 'u-2026-08-21-chen-refactor',

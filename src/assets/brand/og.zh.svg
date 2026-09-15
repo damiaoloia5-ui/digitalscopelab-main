@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <!-- DigitalScopeLab OG image (zh) — 与 en 版同构：石墨底 / 细网格 / 取景环 -->
+  <rect width="1200" height="630" fill="#0C0D0F"/>
+
+  <g stroke="#FFFFFF" stroke-opacity="0.045">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
+    <path d="M100 0V630M200 0V630M300 0V630M400 0V630M500 0V630M600 0V630M700 0V630M800 0V630M900 0V630M1000 0V630M1100 0V630"/>
+  </g>
+
+  <g stroke="#3A3B42" stroke-width="2">
+    <path d="M28 52V28h24M1148 28h24v24M28 578v24h24M1172 602h-24"/>
+  </g>
+
+  <g transform="translate(930 315)">
+    <circle r="170" stroke="#3A3B42" stroke-width="2"/>
+    <circle r="112" stroke="#26272C" stroke-width="2" stroke-dasharray="5 8"/>
+    <path d="M0 -170V-130M0 170V130M-170 0h40M170 0h-40" stroke="#3A3B42" stroke-width="2"/>
+    <path d="M0 -150a150 150 0 0 1 106 44" stroke="#E8A33D" stroke-width="4" stroke-linecap="round"/>
+    <circle r="5" fill="#E8A33D"/>
+  </g>
+
+  <!-- 中文版：品牌名拉丁字 + 生态定位主张（Phase 6.2.3） -->
+  <text x="80" y="208" fill="#E8A33D" font-family="Consolas, 'Courier New', monospace" font-size="22" letter-spacing="8">独立软件实验室</text>
+  <text x="76" y="316" fill="#F2F3F5" font-family="'Segoe UI', Arial, 'Microsoft YaHei', sans-serif" font-size="84" font-weight="700" letter-spacing="-2">DigitalScopeLab</text>
+  <text x="80" y="384" fill="#E8A33D" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="34" letter-spacing="4">独立构建，长期演进的技术生态</text>
+  <text x="80" y="560" fill="#6E6F76" font-family="'Microsoft YaHei', 'PingFang SC', sans-serif" font-size="20" letter-spacing="6">制图 · 写作 · 情报 · digitalscopelab.com</text>
+</svg>

@@ -1,7 +1,6 @@
-import { services } from '@/config/services'
 import { toolGroups, tools } from '@/config/tools'
 import { updates } from '@/config/updates'
-import type { ServiceItem, ToolGroup, ToolItem, UpdateEntry } from '@/types'
+import type { ToolGroup, ToolItem, UpdateEntry } from '@/types'
 
 /** Phase 8C：公开端只暴露 PUBLIC 产品（HIDDEN/INTERNAL 仅存在于后台/数据层） */
 function isPublic(item: { visibility?: string }): boolean {
@@ -31,23 +30,14 @@ async function resolveCmsContent(): Promise<CmsContent | null> {
   try {
     cmsContent ??= await loadCmsContent()
   } catch (error) {
-    // 回退本地 config：CMS 短暂不可用不能阻断构建（ADR-22 Phase 4）
+    // 回退本地 config：CMS 短暂不可用不能阻断构建（ADR-22 Phase 4）。
+    // 本模块仅在 SSG 构建期执行（Node 上下文），console 是构建日志通道。
+    // eslint-disable-next-line no-console
     console.warn(
       `[cms-provider] 回退本地内容源：${error instanceof Error ? error.message : String(error)}`,
     )
   }
   return cmsContent
-}
-
-export async function getServices(): Promise<readonly ServiceItem[]> {
-  const cms = await resolveCmsContent()
-  const list = cms?.services ?? services
-  return Object.freeze(list.filter(isPublic))
-}
-
-export async function getServiceById(id: string): Promise<ServiceItem | undefined> {
-  const list = await getServices()
-  return list.find((service) => service.id === id)
 }
 
 export async function getTools(): Promise<readonly ToolItem[]> {
@@ -59,6 +49,21 @@ export async function getTools(): Promise<readonly ToolItem[]> {
 export async function getToolGroups(): Promise<readonly ToolGroup[]> {
   const cms = await resolveCmsContent()
   return cms?.toolGroups ?? toolGroups
+}
+
+/**
+ * Tools 路线图数据（Phase 6.2.4）：不做 PUBLIC 过滤——公开的是「已登记的
+ * 计划」（规划中工具 + 分组方向），不是可用入口；页面必须以规划态呈现。
+ */
+export async function getToolRoadmap(): Promise<{
+  groups: readonly ToolGroup[]
+  tools: readonly ToolItem[]
+}> {
+  const cms = await resolveCmsContent()
+  return Object.freeze({
+    groups: cms?.toolGroups ?? toolGroups,
+    tools: Object.freeze([...(cms?.tools ?? tools)]),
+  })
 }
 
 export async function getUpdates(): Promise<readonly UpdateEntry[]> {

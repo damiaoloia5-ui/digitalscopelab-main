@@ -1,110 +1,210 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/common/SectionHeader.vue'
-import StatusBadge from '@/components/common/StatusBadge.vue'
-import ToolCard from '@/components/tools/ToolCard.vue'
+import EcoStatusBadge from '@/components/common/EcoStatusBadge.vue'
+import { ecosystem } from '@/config/ecosystem'
 import { useI18n } from '@/locales'
-import { getToolGroups, getTools } from '@/services/provider'
+import { getToolRoadmap } from '@/services/provider'
 
-const [allGroups, tools] = await Promise.all([getToolGroups(), getTools()])
+/**
+ * Tools · 规划中（Phase 6.2.4）：Coming Soon / Roadmap 页——公开已登记的
+ * 工具方向与清单，但全部以「规划中」呈现，不制造任何可用入口。
+ * 数据：ecosystem tools 条目（状态/描述）+ provider 路线图（分组 + 已登记
+ * 工具，含 HIDDEN——公开的是计划而非能力）。
+ */
+const roadmap = await getToolRoadmap()
 
 const { t, lt } = useI18n()
 
-const toolsByGroup = (groupId: string) => tools.filter((tool) => tool.group === groupId)
-// Phase 8C：仅展示仍有公开工具的分组；全部隐藏时进入空态（不虚构内容）
-const groups = allGroups.filter((group) => toolsByGroup(group.id).length > 0)
+const toolsEntry = ecosystem.find((entry) => entry.id === 'tools')
+
+/** 首批口径 = ecosystem tools.description 登记值：SQL / JSON / 编码转换 */
+const FIRST_BATCH = new Set(['sql', 'json', 'encoding'])
+
+const groups = roadmap.groups.map((group) => ({
+  group,
+  tools: roadmap.tools.filter((tool) => tool.group === group.id),
+}))
 </script>
 
 <template>
-  <div class="tools">
-    <section class="section tools__intro">
-      <SectionHeader
-        :eyebrow="t.toolsPage.eyebrow"
-        :title="t.toolsPage.title"
-        :description="t.toolsPage.desc"
-        :level="1"
-      >
+  <div class="tools-page">
+    <section class="section tools-page__hero">
+      <SectionHeader :eyebrow="t.toolsPage.eyebrow" :title="t.toolsPage.title" :level="1">
         <template #action>
-          <StatusBadge status="development" />
+          <EcoStatusBadge v-if="toolsEntry" :status="toolsEntry.status" />
         </template>
       </SectionHeader>
-
-      <nav v-if="groups.length > 0" class="tools__nav" :aria-label="t.toolsPage.groupsNav">
-        <a v-for="group in groups" :key="group.id" :href="`#${group.id}`" class="tools__nav-link">
-          {{ lt(group.label) }}
-          <span class="mono-label">{{ toolsByGroup(group.id).length }}</span>
-        </a>
-      </nav>
+      <p class="tools-page__desc">{{ t.toolsPage.desc }}</p>
     </section>
 
-    <section v-if="groups.length === 0" class="section tools__empty">
-      <p>{{ t.toolsPage.empty }}</p>
+    <section class="section tools-page__principles" :aria-label="t.toolsPage.principlesTitle">
+      <p class="mono-label">{{ t.toolsPage.principlesTitle }}</p>
+      <ul class="tools-page__principle-list">
+        <li v-for="principle in t.toolsPage.principles" :key="principle.label">
+          <span class="tools-page__principle-label">{{ principle.label }}</span>
+          <span class="tools-page__principle-desc">{{ principle.desc }}</span>
+        </li>
+      </ul>
     </section>
 
-    <section
-      v-for="group in groups"
-      :id="group.id"
-      :key="group.id"
-      class="section tools__group"
-      :aria-label="lt(group.label)"
-    >
+    <section class="section tools-page__roadmap" :aria-label="t.toolsPage.roadmapTitle">
       <SectionHeader
-        :eyebrow="t.toolsPage.groupEyebrow"
-        :title="lt(group.label)"
-        :description="lt(group.description)"
+        :eyebrow="t.toolsPage.roadmapEyebrow"
+        :title="t.toolsPage.roadmapTitle"
+        :description="t.toolsPage.roadmapDesc"
       />
-      <div class="tools__grid">
-        <ToolCard v-for="tool in toolsByGroup(group.id)" :key="tool.id" :tool="tool" />
+      <div class="tools-page__groups">
+        <section
+          v-for="entry in groups"
+          :id="entry.group.id"
+          :key="entry.group.id"
+          class="tools-page__group"
+          :aria-label="lt(entry.group.label)"
+        >
+          <header class="tools-page__group-head">
+            <h3 class="tools-page__group-title">{{ lt(entry.group.label) }}</h3>
+            <span v-if="FIRST_BATCH.has(entry.group.id)" class="tools-page__batch">
+              {{ t.toolsPage.firstBatch }}
+            </span>
+            <span class="mono-label tools-page__count">{{ entry.tools.length }}</span>
+          </header>
+          <p class="tools-page__group-desc">{{ lt(entry.group.description) }}</p>
+          <ul class="tools-page__tools">
+            <li v-for="tool in entry.tools" :key="tool.id" class="tools-page__tool">
+              <span class="tools-page__tool-name">{{ tool.name }}</span>
+              <span class="tools-page__tool-tagline">{{ lt(tool.tagline) }}</span>
+              <span class="tools-page__planned mono-label">{{ t.toolsPage.plannedTag }}</span>
+            </li>
+          </ul>
+        </section>
       </div>
+      <p class="mono-label tools-page__note">{{ t.toolsPage.note }}</p>
     </section>
   </div>
 </template>
 
 <style scoped>
-.tools__nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+.tools-page__desc {
+  max-width: 68ch;
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-relaxed);
+  color: var(--text-primary);
 }
 
-.tools__nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-full);
-  font-size: var(--fs-body-s);
-  color: var(--text-secondary);
-  transition:
-    border-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
+.tools-page__principles {
+  border-top: 1px solid var(--border);
 }
 
-.tools__nav-link:hover {
-  border-color: var(--accent);
+.tools-page__principle-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.tools-page__principle-list li {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.tools-page__principle-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
   color: var(--accent);
 }
 
-.tools__group {
-  padding-block: var(--space-12);
-  scroll-margin-top: 96px;
+.tools-page__principle-desc {
+  color: var(--text-secondary);
+  font-size: var(--fs-body-s);
 }
 
-.tools__grid {
+.tools-page__groups {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
+  gap: var(--space-8);
 }
 
-@media (min-width: 640px) {
-  .tools__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.tools-page__group {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
 }
 
-@media (min-width: 1024px) {
-  .tools__grid {
-    grid-template-columns: repeat(4, 1fr);
+.tools-page__group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.tools-page__group-title {
+  font-size: var(--fs-heading-3);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.tools-page__batch {
+  padding: 2px var(--space-3);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.tools-page__count {
+  margin-left: auto;
+  color: var(--text-tertiary);
+}
+
+.tools-page__group-desc {
+  color: var(--text-secondary);
+  font-size: var(--fs-body-s);
+}
+
+.tools-page__tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-2);
+}
+
+.tools-page__tool {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+}
+
+.tools-page__tool-name {
+  font-size: var(--fs-body-s);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tools-page__tool-tagline {
+  font-size: var(--fs-body-s);
+  color: var(--text-tertiary);
+}
+
+.tools-page__planned {
+  justify-self: start;
+  padding-top: 2px;
+  color: var(--text-tertiary);
+}
+
+.tools-page__note {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  color: var(--text-tertiary);
+}
+
+@media (max-width: 640px) {
+  .tools-page__principle-list li {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
   }
 }
 </style>

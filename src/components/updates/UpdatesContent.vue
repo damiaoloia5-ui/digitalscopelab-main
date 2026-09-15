@@ -1,18 +1,21 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/common/SectionHeader.vue'
 import UpdateItem from '@/components/updates/UpdateItem.vue'
+import { ecosystem } from '@/config/ecosystem'
 import { useI18n } from '@/locales'
-import { getServices, getUpdates } from '@/services/provider'
+import { getUpdates } from '@/services/provider'
 import { latestUpdates } from '@/utils/collection'
 
-const [updateList, serviceList] = await Promise.all([getUpdates(), getServices()])
+const updateList = await getUpdates()
 
 const { t } = useI18n()
 
 const entries = latestUpdates(updateList, updateList.length)
 
+// Phase 6.2.5：服务名映射切到 ecosystem（services 模型已收编）。
+// 历史条目可能引用非生态成员（如 devprompt 内部工具）——查不到则不显示标签。
 const nameOf = (serviceId?: string) =>
-  serviceList.find((service) => service.id === serviceId)?.shortName
+  ecosystem.find((entry) => entry.id === serviceId)?.shortName
 </script>
 
 <template>

@@ -1,0 +1,339 @@
+<script setup lang="ts">
+import { ArrowUpRight } from 'lucide-vue-next'
+import { computed } from 'vue'
+
+import EcoStatusBadge from '@/components/common/EcoStatusBadge.vue'
+import SectionHeader from '@/components/common/SectionHeader.vue'
+import { ecosystem } from '@/config/ecosystem'
+import { useI18n } from '@/locales'
+import type { EcosystemEntry } from '@/types'
+
+/**
+ * 生态总览（Phase 6.2.2 S2 / 6.6.3 去板块化）：
+ * 左轨贯穿连接五个成员，但打破完全同构——
+ * Blog / Diagram / Intelligence 为主成员（大字级 + 真实界面片段），
+ * Main / Tools 为辅助成员（单行轻文本，无描述无视觉）。
+ * 反卡片网格：以行、轨道、留白与内容层级组织信息；
+ * 状态/入口全部来自数据，未上线（url=null）只给「建设中」静态标注。
+ */
+const { t, lt } = useI18n()
+
+const isPrimary = (entry: EcosystemEntry) => entry.id === 'blog' || entry.id === 'diagram' || entry.id === 'intelligence'
+
+/** 主成员真实界面片段（phase66 实拍裁切，与 Hero/Story 使用不同区域） */
+const FRAGMENTS: Record<string, { src: string; width: number; height: number; altKey: 'overviewAltBlog' | 'overviewAltDiagram' | 'overviewAltIntelligence' }> = {
+  blog: {
+    src: '/brand/overview-blog.webp',
+    width: 520,
+    height: 174,
+    altKey: 'overviewAltBlog',
+  },
+  diagram: {
+    src: '/brand/overview-diagram.webp',
+    width: 420,
+    height: 260,
+    altKey: 'overviewAltDiagram',
+  },
+  intelligence: {
+    src: '/brand/overview-intel.webp',
+    width: 540,
+    height: 162,
+    altKey: 'overviewAltIntelligence',
+  },
+}
+
+const members = computed(() =>
+  ecosystem.map((entry, index) => ({
+    entry,
+    index,
+    primary: isPrimary(entry),
+    fragment: FRAGMENTS[entry.id] ?? null,
+  })),
+)
+</script>
+
+<template>
+  <section class="eco-overview reveal" :aria-label="t.home.ecosystem.title">
+    <SectionHeader
+      :eyebrow="t.home.ecosystem.eyebrow"
+      :title="t.home.ecosystem.title"
+      :description="t.home.ecosystem.desc"
+    />
+
+    <ol class="eco-overview__track">
+      <li
+        v-for="{ entry, index, primary, fragment } in members"
+        :key="entry.id"
+        class="eco-overview__node"
+        :class="primary ? 'eco-overview__node--primary' : 'eco-overview__node--supporting'"
+        :style="{ '--stagger-i': index }"
+      >
+        <span class="eco-overview__rail" :data-last="index === ecosystem.length - 1" aria-hidden="true">
+          <span class="eco-overview__dot" :data-status="entry.status" :data-primary="primary" />
+        </span>
+
+        <div class="eco-overview__main">
+          <!-- 主成员：编号 + 名称大字级 + tagline + 描述 + 真实片段 -->
+          <template v-if="primary">
+            <div class="eco-overview__head">
+              <span class="mono-label eco-overview__order">{{ String(index + 1).padStart(2, '0') }}</span>
+              <h3 class="eco-overview__name">{{ entry.name }}</h3>
+              <span class="eco-overview__tagline">{{ lt(entry.tagline) }}</span>
+            </div>
+            <div class="eco-overview__body">
+              <p class="eco-overview__desc">{{ lt(entry.description) }}</p>
+              <figure v-if="fragment" class="eco-overview__fragment">
+                <img
+                  :src="fragment.src"
+                  :alt="t.home.ecosystem[fragment.altKey]"
+                  :width="fragment.width"
+                  :height="fragment.height"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+          </template>
+
+          <!-- 辅助成员：单行轻量文本（门户/预留），不与主成员抢层级 -->
+          <template v-else>
+            <div class="eco-overview__head eco-overview__head--supporting">
+              <span class="mono-label eco-overview__order">{{ String(index + 1).padStart(2, '0') }}</span>
+              <h3 class="eco-overview__name eco-overview__name--supporting">{{ entry.name }}</h3>
+              <span class="eco-overview__tagline eco-overview__tagline--supporting">{{ lt(entry.tagline) }}</span>
+            </div>
+          </template>
+        </div>
+
+        <div class="eco-overview__side" :data-primary="primary">
+          <EcoStatusBadge :status="entry.status" />
+          <a
+            v-if="entry.url"
+            :href="entry.url"
+            class="eco-overview__enter"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ t.home.ecosystem.visit }}
+            <ArrowUpRight :size="14" aria-hidden="true" />
+          </a>
+          <span v-else class="eco-overview__enter eco-overview__enter--muted">
+            {{ t.home.ecosystem.noEntry }}
+          </span>
+        </div>
+      </li>
+    </ol>
+  </section>
+</template>
+
+<style scoped>
+.eco-overview__track {
+  display: grid;
+}
+
+.eco-overview__node {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: var(--space-3) var(--space-4);
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--border);
+  /* 轨道行级入场节奏（随 .reveal.is-revealed 的 transition 生效） */
+  transition-delay: calc(var(--stagger-i, 0) * 60ms);
+}
+
+.eco-overview__node:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+/* 辅助成员更紧凑，弱化存在感 */
+.eco-overview__node--supporting {
+  padding-block: var(--space-4);
+}
+
+.eco-overview__node--primary {
+  padding-block: var(--space-7);
+}
+
+/* 左侧轨道：点 + 贯穿线 */
+.eco-overview__rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-2);
+}
+
+.eco-overview__rail::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--space-2) + 10px);
+  bottom: calc(-1 * var(--space-5) - 1px);
+  width: 1px;
+  background: var(--border);
+}
+
+.eco-overview__node:last-child .eco-overview__rail::before {
+  display: none;
+}
+
+.eco-overview__dot {
+  position: relative;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--bg);
+  border: 2px solid var(--text-tertiary);
+}
+
+.eco-overview__dot[data-status='live'] {
+  border-color: var(--status-online);
+  background: var(--status-online);
+}
+
+.eco-overview__dot[data-status='beta'] {
+  border-color: var(--status-beta);
+}
+
+.eco-overview__dot[data-status='alpha'] {
+  border-color: var(--status-development);
+}
+
+/* 主成员节点稍大（视觉权重） */
+.eco-overview__dot[data-primary='true'] {
+  width: 12px;
+  height: 12px;
+}
+
+.eco-overview__main {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.eco-overview__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.eco-overview__order {
+  color: var(--text-tertiary);
+}
+
+/* 主成员名称：明显大字级 */
+.eco-overview__name {
+  font-size: var(--fs-heading-1);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.eco-overview__tagline {
+  color: var(--text-secondary);
+  font-weight: 550;
+  font-size: var(--fs-body-s);
+}
+
+.eco-overview__body {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.eco-overview__desc {
+  color: var(--text-secondary);
+  max-width: 58ch;
+  font-size: var(--fs-body-s);
+}
+
+/* 真实界面片段：无边框、轻投影，直接落在版面上（去卡片化）。
+   Phase 6.6.4：主成员行 hover 时片段轻微上浮（可感知的链接预反馈） */
+.eco-overview__fragment {
+  margin: 0;
+  max-width: 460px;
+}
+
+.eco-overview__fragment img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  filter: drop-shadow(0 8px 22px rgb(25 26 28 / 0.12));
+  transition: transform var(--dur-base) var(--ease);
+}
+
+.eco-overview__node--primary:hover .eco-overview__fragment img {
+  transform: translateY(-2px);
+}
+
+/* 辅助成员：名称回到正文级，颜色退后 */
+.eco-overview__name--supporting {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.eco-overview__tagline--supporting {
+  color: var(--text-tertiary);
+  font-weight: 450;
+}
+
+.eco-overview__side {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-1);
+}
+
+.eco-overview__enter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--fs-body-s);
+  font-weight: 550;
+  color: var(--accent);
+  text-decoration: none;
+  transition: gap var(--dur-fast) var(--ease);
+}
+
+.eco-overview__enter:hover {
+  gap: var(--space-2);
+}
+
+.eco-overview__enter--muted {
+  color: var(--text-tertiary);
+  cursor: default;
+}
+
+@media (min-width: 1024px) {
+  .eco-overview__node {
+    grid-template-columns: 24px minmax(0, 1fr) 260px;
+    gap: var(--space-4) var(--space-8);
+    padding-block: var(--space-7);
+  }
+
+  /* 主成员正文：描述与片段并排（描述左、片段右），开放分栏而非盒子 */
+  .eco-overview__node--primary .eco-overview__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .eco-overview__fragment {
+    max-width: 300px;
+    justify-self: end;
+  }
+
+  .eco-overview__side {
+    grid-column: 3;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-self: start;
+    padding-top: var(--space-1);
+  }
+
+  .eco-overview__rail::before {
+    bottom: calc(-1 * var(--space-7) - 1px);
+  }
+}
+</style>

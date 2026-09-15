@@ -1,204 +1,174 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-
 import AppContainer from '@/components/layout/AppContainer.vue'
 import SectionHeader from '@/components/common/SectionHeader.vue'
-import { getServices } from '@/services/provider'
 import { useI18n } from '@/locales'
 
 /**
- * Phase 8C：生态域名列表收编到数据层 —— 经 provider（local config / CMS
- * 双源）从 PUBLIC 服务派生；不再在视图里维护第二份产品清单。
+ * About DigitalScopeLab（Phase 6.2.4）：讲实验室本身——为什么创建、构建理念、
+ * 工程原则与长期方向。反虚构纪律：不出现公司规模/用户数/商业成绩；
+ * 全部事实（ADR 计数、测试基线、安全机制）与各仓现状同步维护。
  */
 const { t } = useI18n()
-
-interface EcosystemEntry {
-  domain: string
-  note: string | undefined
-}
-
-const ecosystem = ref<EcosystemEntry[]>([])
-
-onMounted(async () => {
-  const services = await getServices()
-  const entries: EcosystemEntry[] = [
-    { domain: 'digitalscopelab.com', note: t.value.about.domainNotes.apex },
-  ]
-  for (const service of services) {
-    if (service.url === undefined) continue
-    const domain = new URL(service.url).hostname
-    const note = t.value.about.domainNotes[service.id]
-    if (note !== undefined) entries.push({ domain, note })
-  }
-  ecosystem.value = entries
-})
 </script>
 
 <template>
   <AppContainer>
     <section class="section about">
       <SectionHeader :eyebrow="t.about.eyebrow" :title="t.about.title" :level="1" />
+      <p class="about__intro">{{ t.about.intro }}</p>
+    </section>
 
-      <div class="about__grid">
-        <div class="about__block">
-          <h3>{{ t.about.whatTitle }}</h3>
-          <p>{{ t.about.whatP1 }}</p>
-          <p>{{ t.about.whatP2 }}</p>
-        </div>
-
-        <div class="about__block">
-          <h3>{{ t.about.principlesTitle }}</h3>
-          <ul class="about__principles">
-            <li v-for="principle in t.about.principles" :key="principle.label">
-              <span class="mono-label">{{ principle.label }}</span>
-              {{ principle.desc }}
-            </li>
-          </ul>
-        </div>
-
-        <div class="about__block">
-          <h3>{{ t.about.stackTitle }}</h3>
-          <ul class="about__stack">
-            <li v-for="item in t.about.stack" :key="item">
-              <span class="mono-label">+</span>
-              {{ item }}
-            </li>
-          </ul>
-        </div>
+    <section class="section about__block" :aria-label="t.about.whyTitle">
+      <SectionHeader :eyebrow="t.about.whyEyebrow" :title="t.about.whyTitle" />
+      <div class="about__prose">
+        <p>{{ t.about.whyP1 }}</p>
+        <p>{{ t.about.whyP2 }}</p>
       </div>
     </section>
 
-    <section class="section about__eco" aria-label="Ecosystem">
+    <section class="section about__block" :aria-label="t.about.philosophyTitle">
       <SectionHeader
-        :eyebrow="t.about.ecoEyebrow"
-        :title="t.about.ecoTitle"
-        :description="t.about.ecoDesc"
+        :eyebrow="t.about.philosophyEyebrow"
+        :title="t.about.philosophyTitle"
       />
-      <ul class="about__domains">
-        <li v-for="item in ecosystem" :key="item.domain" class="about__domain">
-          <span class="mono-label about__domain-name">{{ item.domain }}</span>
-          <span class="about__domain-note">{{ item.note }}</span>
+      <ul class="about__principles">
+        <li v-for="item in t.about.philosophy" :key="item.label">
+          <span class="mono-label about__principle-label">{{ item.label }}</span>
+          <p>{{ item.desc }}</p>
         </li>
       </ul>
     </section>
 
-    <section class="section about__contact" aria-label="Contact">
+    <section class="section about__block" :aria-label="t.about.engineeringTitle">
+      <SectionHeader
+        :eyebrow="t.about.engineeringEyebrow"
+        :title="t.about.engineeringTitle"
+      />
+      <ul class="about__principles">
+        <li v-for="item in t.about.engineering" :key="item.label">
+          <span class="mono-label about__principle-label">{{ item.label }}</span>
+          <p>{{ item.desc }}</p>
+        </li>
+      </ul>
+      <p class="mono-label about__stack-note">{{ t.about.stackNote }}</p>
+    </section>
+
+    <section class="section about__block" :aria-label="t.about.directionTitle">
+      <SectionHeader
+        :eyebrow="t.about.directionEyebrow"
+        :title="t.about.directionTitle"
+        :description="t.about.directionDesc"
+      />
+      <ol class="about__directions">
+        <li v-for="item in t.about.directions" :key="item.label">
+          <span class="about__direction-label">{{ item.label }}</span>
+          <p>{{ item.desc }}</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section about__block" :aria-label="t.about.contactTitle">
       <SectionHeader
         :eyebrow="t.about.contactEyebrow"
         :title="t.about.contactTitle"
         :description="t.about.contactDesc"
       />
-      <!-- Phase 8C：真实 GitHub org 尚未建立 —— 不虚构链接；建立后经 site.ts socials 登记 -->
+      <!-- 真实 GitHub org 尚未建立 —— 不虚构链接；建立后经 site.ts socials 登记 -->
       <p class="about__contact-pending mono-label">{{ t.about.contactPending }}</p>
     </section>
   </AppContainer>
 </template>
 
 <style scoped>
-.about__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
+.about__intro {
+  max-width: 68ch;
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-relaxed);
+  color: var(--text-primary);
 }
 
 .about__block {
-  display: grid;
-  gap: var(--space-3);
-  align-content: start;
+  border-top: 1px solid var(--border);
 }
 
-.about__block p {
+.about__prose {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 68ch;
+}
+
+.about__prose p {
   color: var(--text-secondary);
-  font-size: var(--fs-body-s);
 }
 
 .about__principles {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-5);
 }
 
 .about__principles li {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  font-size: var(--fs-body-s);
-  color: var(--text-secondary);
-}
-
-.about__principles .mono-label {
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.about__stack {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
-.about__stack li {
-  display: flex;
-  gap: var(--space-2);
-  font-size: var(--fs-body-s);
-  color: var(--text-secondary);
-}
-
-.about__stack .mono-label {
+.about__principle-label {
   color: var(--accent);
 }
 
-.about__domains {
+.about__principles p {
+  max-width: 64ch;
+  color: var(--text-secondary);
+  font-size: var(--fs-body-s);
+}
+
+.about__stack-note {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--border);
+  color: var(--text-tertiary);
+}
+
+.about__directions {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-2);
+  gap: var(--space-4);
 }
 
-.about__domain {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+.about__directions li {
+  display: grid;
+  grid-template-columns: 160px 1fr;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-elevated);
+  align-items: baseline;
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--border);
 }
 
-.about__domain-name {
-  color: var(--accent);
-}
-
-.about__domain-note {
-  font-size: var(--fs-body-s);
-  color: var(--text-secondary);
-}
-
-.about__github {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md);
+.about__direction-label {
   font-family: var(--font-mono);
-  font-size: var(--fs-body-s);
+  font-size: var(--fs-label);
+  letter-spacing: 0.06em;
   color: var(--text-primary);
-  transition:
-    border-color var(--dur-fast) var(--ease),
-    color var(--dur-fast) var(--ease);
 }
 
-.about__github:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+.about__directions p {
+  color: var(--text-secondary);
+  font-size: var(--fs-body-s);
+}
+
+.about__contact-pending {
+  color: var(--text-tertiary);
 }
 
 @media (min-width: 1024px) {
-  .about__grid {
-    grid-template-columns: repeat(3, 1fr);
+  .about__principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8);
   }
+}
 
-  .about__domains {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 640px) {
+  .about__directions li {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
   }
 }
 </style>

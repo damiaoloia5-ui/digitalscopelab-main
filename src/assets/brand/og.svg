@@ -24,6 +24,6 @@
   <!-- wordmark -->
   <text x="80" y="208" fill="#E8A33D" font-family="Consolas, 'Courier New', monospace" font-size="22" letter-spacing="8">INDEPENDENT SOFTWARE LAB</text>
   <text x="76" y="316" fill="#F2F3F5" font-family="'Segoe UI', Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-2">DigitalScopeLab</text>
-  <text x="80" y="384" fill="#E8A33D" font-family="Consolas, 'Courier New', monospace" font-size="30" letter-spacing="2">See clearly. Build precisely.</text>
-  <text x="80" y="560" fill="#6E6F76" font-family="Consolas, 'Courier New', monospace" font-size="20" letter-spacing="3">PRODUCTS · TOOLS · UPDATES · digitalscopelab.com</text>
+  <text x="80" y="384" fill="#E8A33D" font-family="Consolas, 'Courier New', monospace" font-size="28" letter-spacing="1">Built independently. Evolving for the long run.</text>
+  <text x="80" y="560" fill="#6E6F76" font-family="Consolas, 'Courier New', monospace" font-size="20" letter-spacing="3">DIAGRAM · BLOG · INTELLIGENCE · digitalscopelab.com</text>
 </svg>

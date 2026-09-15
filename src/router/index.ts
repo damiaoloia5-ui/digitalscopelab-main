@@ -37,10 +37,12 @@ const PAGES: readonly PageDefinition[] = [
     zhPath: '/products',
     enPath: '/en/products',
     component: () => import('@/views/ProductsView.vue'),
-    title: { zhCN: '产品与服务', enUS: 'Products & Services' },
+    title: { zhCN: '产品目录', enUS: 'Product Catalog' },
     description: {
-      zhCN: 'DigitalScopeLab 产品与服务矩阵：DigitalScope Diagram、DevPrompt、博客、导航与文档服务。',
-      enUS: 'The DigitalScopeLab product and service matrix: DigitalScope Diagram, DevPrompt, blog, navigation, and docs.',
+      zhCN:
+        'DigitalScopeLab 产品生态目录：Diagram、Blog、Intelligence 与 Tools——定位、核心能力与入口状态一页纵览，未上线不出链接。',
+      enUS:
+        'The DigitalScopeLab product catalog: Diagram, Blog, Intelligence, and Tools — positioning, capabilities, and honest entry status on one page. Nothing unreleased gets a link.',
     },
   },
   {
@@ -48,10 +50,12 @@ const PAGES: readonly PageDefinition[] = [
     zhPath: '/tools',
     enPath: '/en/tools',
     component: () => import('@/views/ToolsView.vue'),
-    title: { zhCN: '工具', enUS: 'Tools' },
+    title: { zhCN: '工具 · 规划中', enUS: 'Tools · Planned' },
     description: {
-      zhCN: '开发者在线工具矩阵：SQL、JSON、编码、网络、AI 等工具持续构建中。',
-      enUS: 'A matrix of browser-based developer tools — SQL, JSON, encoding, network, AI, and more, under construction.',
+      zhCN:
+        'DigitalScope Tools 规划与路线图：SQL、JSON、编码转换与开发者效率工具，全部本地运行、无后端、数据不出本机。',
+      enUS:
+        'The DigitalScope Tools roadmap: SQL, JSON, encoding, and developer utilities — all planned to run locally with no backend and no data leaving your machine.',
     },
   },
   {
@@ -72,8 +76,10 @@ const PAGES: readonly PageDefinition[] = [
     component: () => import('@/views/AboutView.vue'),
     title: { zhCN: '关于', enUS: 'About' },
     description: {
-      zhCN: '关于 DigitalScopeLab：独立软件实验室的定位、原则与技术栈。',
-      enUS: 'About DigitalScopeLab: the positioning, principles, and tech stack of an independent software lab.',
+      zhCN:
+        '关于 DigitalScopeLab：一间独立软件实验室——为什么自建生态、构建理念、工程原则与长期方向。',
+      enUS:
+        'About DigitalScopeLab: an independent software lab — why the ecosystem is self-built, how it is built, its engineering principles, and its long-term direction.',
     },
   },
 ]
@@ -87,6 +93,10 @@ function toRecords(page: PageDefinition): RouteRecordRaw[] {
 }
 
 const NOT_FOUND_TITLE: LocalizedText = { zhCN: '页面未找到', enUS: 'Page Not Found' }
+const NOT_FOUND_DESC: LocalizedText = {
+  zhCN: '这个页面不存在或已被移动——返回首页、浏览产品或阅读博客。',
+  enUS: 'This page does not exist or has been moved — head home, browse products, or read the blog.',
+}
 
 export const routes: RouteRecordRaw[] = [
   ...PAGES.flatMap(toRecords),
@@ -95,12 +105,12 @@ export const routes: RouteRecordRaw[] = [
     path: '/404',
     name: 'not-found-page',
     component: () => import('@/views/NotFoundView.vue'),
-    meta: { title: NOT_FOUND_TITLE },
+    meta: { title: NOT_FOUND_TITLE, description: NOT_FOUND_DESC },
   },
   {
     path: '/:pathMatch(.*)*',
     name: 'not-found',
     component: () => import('@/views/NotFoundView.vue'),
-    meta: { title: NOT_FOUND_TITLE },
+    meta: { title: NOT_FOUND_TITLE, description: NOT_FOUND_DESC },
   },
 ]

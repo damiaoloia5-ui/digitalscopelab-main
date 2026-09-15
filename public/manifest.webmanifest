@@ -1,14 +1,26 @@
 {
   "name": "DigitalScopeLab",
   "short_name": "DigitalScopeLab",
-  "description": "Independent Software Lab & Digital Workspace",
+  "description": "独立构建、长期演进的技术生态：专业制图、深度写作与全球科技情报。",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fcfcfa",
-  "theme_color": "#0c0d0f",
+  "theme_color": "#fcfcfa",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

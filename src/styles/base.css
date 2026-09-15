@@ -30,6 +30,13 @@ body {
     color var(--dur-base) var(--ease);
 }
 
+/* Phase 6.2.2 排版提档：桌面正文 15 → 16px（品牌门户阅读舒适度；移动端维持 15） */
+@media (min-width: 768px) {
+  body {
+    font-size: 1rem;
+  }
+}
+
 img,
 picture,
 svg,

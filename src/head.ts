@@ -32,6 +32,15 @@ export function useSiteHead(): void {
   const enUrl = computed(() => `${SITE_URL}${alternatePath(route.path, 'en-US')}`)
   const ogLocale = computed(() => (locale.value === 'en-US' ? 'en_US' : 'zh_CN'))
   const ogLocaleAlt = computed(() => (locale.value === 'en-US' ? 'zh_CN' : 'en_US'))
+  // Phase 6.2.3：OG 分语种分享图（1200×630，由 assets:brand 生成）
+  const ogImage = computed(() =>
+    locale.value === 'en-US' ? `${SITE_URL}/og-en.png` : `${SITE_URL}/og-zh.png`,
+  )
+  const ogImageAlt = computed(() =>
+    locale.value === 'en-US'
+      ? 'DigitalScopeLab — Built independently. Evolving for the long run.'
+      : 'DigitalScopeLab — 独立构建，长期演进的技术生态',
+  )
 
   const jsonLd = JSON.stringify([
     {
@@ -62,13 +71,16 @@ export function useSiteHead(): void {
       { property: 'og:title', content: socialTitle },
       { property: 'og:description', content: description },
       { property: 'og:url', content: canonical },
-      { property: 'og:image', content: `${SITE_URL}/og.png` },
+      { property: 'og:image', content: ogImage },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: ogImageAlt },
       { property: 'og:locale', content: ogLocale },
       { property: 'og:locale:alternate', content: ogLocaleAlt },
       { name: 'twitter:card', content: 'summary_large_image' },
       { name: 'twitter:title', content: socialTitle },
       { name: 'twitter:description', content: description },
-      { name: 'twitter:image', content: `${SITE_URL}/og.png` },
+      { name: 'twitter:image', content: ogImage },
     ],
     link: [
       { rel: 'canonical', href: canonical },

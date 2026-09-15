@@ -35,20 +35,18 @@ describe('locale dictionaries', () => {
     }
   })
 
-  it('maps statuses to the agreed bilingual labels', () => {
-    expect(zhCN.status).toEqual({
-      online: '正常运行',
+  it('maps ecosystem statuses to the agreed bilingual labels (Phase 6.2.5 唯一口径)', () => {
+    expect(zhCN.ecosystemStatus).toEqual({
+      live: '已上线',
       beta: '测试版',
-      development: '开发中',
-      maintenance: '维护中',
-      offline: '已离线',
+      alpha: '内测版',
+      planned: '规划中',
     })
-    expect(enUS.status).toEqual({
-      online: 'Operational',
+    expect(enUS.ecosystemStatus).toEqual({
+      live: 'Live',
       beta: 'Beta',
-      development: 'In Development',
-      maintenance: 'Maintenance',
-      offline: 'Offline',
+      alpha: 'Alpha',
+      planned: 'Planned',
     })
   })
 })

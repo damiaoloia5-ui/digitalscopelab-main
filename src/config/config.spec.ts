@@ -1,59 +1,19 @@
 import { describe, expect, it } from 'vitest'
 
-import { services } from './services'
+import { ecosystem } from './ecosystem'
 import { toolGroups, tools } from './tools'
 import { updates } from './updates'
-import type { LocalizedText, ServiceStatus } from '@/types'
+import type { LocalizedText } from '@/types'
 
-const STATUSES: readonly ServiceStatus[] = [
-  'online',
-  'beta',
-  'development',
-  'maintenance',
-  'offline',
-]
 const URL_PATTERN = /^https:\/\/[a-z0-9-]+\.digitalscopelab\.com\/?$/
+
+/** 历史动态可引用已收编的内部工具（Phase 6.2.5 services 模型删除后的豁免名单） */
+const LEGACY_UPDATE_SUBJECTS = ['devprompt'] as const
 
 function expectLocalized(text: LocalizedText, context: string): void {
   expect(text.zhCN.trim().length, `${context} zhCN`).toBeGreaterThan(0)
   expect(text.enUS.trim().length, `${context} enUS`).toBeGreaterThan(0)
 }
-
-describe('services config invariants', () => {
-  it('has globally unique ids', () => {
-    const ids = services.map((s) => s.id)
-    expect(new Set(ids).size).toBe(ids.length)
-  })
-
-  it('uses only valid statuses', () => {
-    for (const service of services) {
-      expect(STATUSES).toContain(service.status)
-    }
-  })
-
-  it('carries https whitelisted urls — or no url at all', () => {
-    for (const service of services) {
-      if (service.url === undefined) continue
-      expect(service.url).toMatch(URL_PATTERN)
-    }
-  })
-
-  it('features between 1 and 3 services', () => {
-    const featured = services.filter((s) => s.featured)
-    expect(featured.length).toBeGreaterThanOrEqual(1)
-    expect(featured.length).toBeLessThanOrEqual(3)
-  })
-
-  it('localizes tagline and description in both languages', () => {
-    for (const service of services) {
-      expectLocalized(service.tagline, `services[${service.id}].tagline`)
-      expectLocalized(service.description, `services[${service.id}].description`)
-      for (const highlight of service.highlights ?? []) {
-        expectLocalized(highlight, `services[${service.id}].highlights`)
-      }
-    }
-  })
-})
 
 describe('tools config invariants', () => {
   it('has globally unique ids', () => {
@@ -99,11 +59,11 @@ describe('updates config invariants', () => {
     }
   })
 
-  it('references only existing services', () => {
-    const serviceIds = new Set(services.map((s) => s.id))
+  it('references only ecosystem members or documented legacy subjects', () => {
+    const known = new Set<string>([...ecosystem.map((e) => e.id), ...LEGACY_UPDATE_SUBJECTS])
     for (const entry of updates) {
       if (entry.serviceId === undefined) continue
-      expect(serviceIds.has(entry.serviceId)).toBe(true)
+      expect(known.has(entry.serviceId), `updates[${entry.id}].serviceId=${entry.serviceId}`).toBe(true)
     }
   })
 

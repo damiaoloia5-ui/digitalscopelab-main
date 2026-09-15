@@ -60,9 +60,10 @@ server {
         add_header X-Content-Type-Options "nosniff" always;
     }
 
-    # SSG: real .html files exist for every route; unknown paths -> 404.html
+    # SSG: vite-ssg renders /about -> about.html (file, not dir index);
+    # $uri.html fallback maps clean URLs to those files; unknown paths -> 404.html
     location / {
-        try_files $uri $uri/ =404;
+        try_files $uri $uri.html $uri/ =404;
     }
 
     error_page 404 /404.html;
