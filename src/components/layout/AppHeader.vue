@@ -113,6 +113,21 @@ function closeDrawer(): void {
   height: 64px;
 }
 
+/* QA-B4：375px 档头部溢出 3px（品牌 + 4 个 44px 操作件 + 24px gap 放不下）。
+ * 导航隐藏档（<1024px）收紧主轴 gap，保证汉堡按钮不超出视口；
+ * ≤380px 再收起品牌文字（保留 Logo），容纳 320px 档（iPhone SE 级）。 */
+@media (max-width: 1023px) {
+  .app-header__inner {
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 380px) {
+  .app-header__wordmark {
+    display: none;
+  }
+}
+
 .app-header__brand {
   display: inline-flex;
   align-items: center;
