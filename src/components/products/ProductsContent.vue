@@ -18,6 +18,12 @@ import type { EcosystemEntry, LocalizedText, ProductStory } from '@/types'
  */
 const { t, lt, locale } = useI18n()
 
+/** MAIN-CTA-LANG：按产品取具体动作 CTA（无专属动作者走 fallback） */
+function ctaOf(entry: EcosystemEntry): string {
+  const map = t.value.products.ctaByProduct as Record<string, string | undefined>
+  return map[entry.id] ?? t.value.products.ctaFallback
+}
+
 interface CatalogSection {
   entry: EcosystemEntry
   story: ProductStory | undefined
@@ -146,7 +152,8 @@ useHead({
           target="_blank"
           rel="noopener noreferrer"
         >
-          {{ t.products.visit }}
+          <!-- MAIN-CTA-LANG：按产品给具体动作文案 -->
+          {{ ctaOf(section.entry) }}
           <ArrowUpRight :size="14" aria-hidden="true" />
         </a>
         <span v-else class="catalog__noentry">{{ t.products.noEntry }}</span>

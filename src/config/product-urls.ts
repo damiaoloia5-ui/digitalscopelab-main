@@ -40,7 +40,7 @@ export function resolveProductUrls(env: ProductUrlEnv): Readonly<ProductUrls> {
   })
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+ 
 export const productUrls: Readonly<ProductUrls> = resolveProductUrls(
   import.meta.env as unknown as ProductUrlEnv,
 )

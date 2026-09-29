@@ -27,7 +27,9 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
       enUS: 'The entry point of DigitalScopeLab — the product matrix, build updates, and ecosystem navigation live here. The portal never imports product code; its knowledge of products comes solely from config contracts.',
     },
     status: 'live',
-    url: productUrls.main,
+    // MAIN-SELF-CTA-01（Plan C）：总站自引用外链已移除——首页生态区不再对
+    // digitalscopelab.com 自身渲染"进入"链接（用户已在此站）。入口统计如实计数。
+    url: null,
     category: 'portal',
     since: '2025-06',
     icon: 'globe',

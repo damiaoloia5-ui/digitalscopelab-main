@@ -20,6 +20,12 @@ const { t, lt } = useI18n()
 
 const isPrimary = (entry: EcosystemEntry) => entry.id === 'blog' || entry.id === 'diagram' || entry.id === 'intelligence'
 
+/** MAIN-CTA-LANG：按产品取具体动作 CTA（main/tools 等无专属动作者走 fallback） */
+function ctaOf(entry: EcosystemEntry): string {
+  const map = t.value.home.ecosystem.ctaByProduct as Record<string, string | undefined>
+  return map[entry.id] ?? t.value.home.ecosystem.ctaFallback
+}
+
 /** 主成员真实界面片段（phase66 实拍裁切，与 Hero/Story 使用不同区域） */
 const FRAGMENTS: Record<string, { src: string; width: number; height: number; altKey: 'overviewAltBlog' | 'overviewAltDiagram' | 'overviewAltIntelligence' }> = {
   blog: {
@@ -114,7 +120,8 @@ const members = computed(() =>
             target="_blank"
             rel="noopener noreferrer"
           >
-            {{ t.home.ecosystem.visit }}
+            <!-- MAIN-CTA-LANG：按产品给具体动作文案（单字「进入」已消灭） -->
+            {{ ctaOf(entry) }}
             <ArrowUpRight :size="14" aria-hidden="true" />
           </a>
           <span v-else class="eco-overview__enter eco-overview__enter--muted">

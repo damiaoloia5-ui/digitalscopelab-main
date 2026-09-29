@@ -66,16 +66,7 @@ const { t } = useI18n()
         </li>
       </ol>
     </section>
-
-    <section class="section about__block" :aria-label="t.about.contactTitle">
-      <SectionHeader
-        :eyebrow="t.about.contactEyebrow"
-        :title="t.about.contactTitle"
-        :description="t.about.contactDesc"
-      />
-      <!-- 真实 GitHub org 尚未建立 —— 不虚构链接；建立后经 site.ts socials 登记 -->
-      <p class="about__contact-pending mono-label">{{ t.about.contactPending }}</p>
-    </section>
+    <!-- D5（0.13）：无真实联系渠道——联系块整块省略。建立后经 site.ts socials 登记 + About 补回。 -->
   </AppContainer>
 </template>
 

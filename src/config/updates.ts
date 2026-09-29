@@ -43,8 +43,8 @@ export const updates: readonly UpdateEntry[] = Object.freeze([
       enUS: 'DigitalScope Diagram v0.9.0 released',
     },
     summary: {
-      zhCN: 'Chen ER 编辑器重构完成，新增关系属性标注与导出选项，正式进入测试版。',
-      enUS: 'Chen ER editor refactor completed; relationship attribute annotation and export options added. Now in beta.',
+      zhCN: 'Chen ER 编辑器重构完成，新增关系属性标注与导出选项；Diagram 进入公开测试阶段。',
+      enUS: 'Chen ER editor refactor completed; relationship attribute annotation and export options added. Diagram is now in public beta.',
     },
     serviceId: 'diagram',
     version: 'v0.9.0',

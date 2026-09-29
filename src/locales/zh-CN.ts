@@ -57,7 +57,14 @@ export const zhCN = {
       eyebrow: '生态',
       title: '一个生态，五个方向',
       desc: '从品牌门户到制图、出版与情报——每个成员独立部署、独立演进，总站负责发现与连接。',
-      visit: '进入',
+      // MAIN-CTA-LANG（0.13 §13）：单字「进入」已消灭——按产品给具体动作文案
+      ctaByProduct: {
+        blog: '阅读博客',
+        diagram: '打开工作台',
+        intelligence: '查看趋势',
+        tools: '使用工具',
+      },
+      ctaFallback: '了解产品',
       noEntry: '建设中',
       overviewAltBlog: 'Blog 文章排版与代码高亮片段（真实界面）',
       overviewAltDiagram: 'Diagram SQL 输入面板片段（真实界面）',
@@ -96,7 +103,14 @@ export const zhCN = {
     capabilitiesLabel: '核心能力',
     roadmapLabel: '规划方向',
     techNotesLabel: '技术注脚',
-    visit: '进入',
+    // MAIN-CTA-LANG：目录页同一矩阵——具体动作替代单字「进入」
+    ctaByProduct: {
+      blog: '阅读博客',
+      diagram: '打开工作台',
+      intelligence: '查看趋势',
+      tools: '使用工具',
+    },
+    ctaFallback: '了解产品',
     noEntry: '建设中',
     tocEyebrow: '目录',
     tocTitle: '四个方向，一页纵览',
@@ -165,10 +179,7 @@ export const zhCN = {
       { label: 'Intelligence', desc: '核心管线已完成，下一步公开上线与持续运营。' },
       { label: 'Tools', desc: '首批 SQL / JSON / 编解码工具落地，全部本地运行。' },
     ],
-    contactEyebrow: '联系',
-    contactTitle: '联系',
-    contactDesc: '外部主页与联系方式筹备中，上线后会在这里公布。',
-    contactPending: 'EXTERNAL PROFILES — PENDING',
+    // D5（0.13 §7）：无真实联系渠道——整块省略（不发明邮箱/社交/外链）
   },
   notFound: {
     code: '错误 404',
@@ -180,12 +191,8 @@ export const zhCN = {
     sitemap: '站点地图',
     ecosystem: '生态',
     connect: '联系',
-    connectPending: '外部主页筹备中',
     planned: 'Status 平台 · 规划中',
     copyright: '独立软件实验室',
-  },
-  common: {
-    comingSoon: '即将上线',
   },
 }
 

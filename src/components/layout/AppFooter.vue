@@ -61,9 +61,10 @@ const year = new Date().getFullYear()
           </ul>
         </div>
 
-        <div class="app-footer__col">
+        <!-- D5（0.13）：无真实联系渠道——联系列整块省略；socials 登记后恢复 -->
+        <div v-if="socialEntries.length > 0" class="app-footer__col">
           <p class="mono-label app-footer__heading">{{ t.footer.connect }}</p>
-          <ul v-if="socialEntries.length > 0">
+          <ul>
             <li v-for="entry in socialEntries" :key="entry.label">
               <a
                 :href="entry.url"
@@ -75,7 +76,6 @@ const year = new Date().getFullYear()
               </a>
             </li>
           </ul>
-          <p v-else class="app-footer__planned">{{ t.footer.connectPending }}</p>
         </div>
       </div>
 

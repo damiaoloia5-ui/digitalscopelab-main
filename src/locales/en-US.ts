@@ -61,7 +61,13 @@ export const enUS = {
       eyebrow: 'Ecosystem',
       title: 'One ecosystem, five directions',
       desc: 'From the brand portal to diagramming, publishing, and intelligence — each member deploys and evolves independently; the portal is about discovery and connection.',
-      visit: 'Enter',
+      ctaByProduct: {
+        blog: 'Read the Blog',
+        diagram: 'Open the Workbench',
+        intelligence: 'Explore Trends',
+        tools: 'Use the Tools',
+      },
+      ctaFallback: 'Learn more',
       noEntry: 'In development',
       overviewAltBlog: 'Blog article typography and code highlighting (live interface)',
       overviewAltDiagram: 'Diagram SQL input panel (live interface)',
@@ -101,7 +107,13 @@ export const enUS = {
     capabilitiesLabel: 'Capabilities',
     roadmapLabel: 'Planned directions',
     techNotesLabel: 'Tech notes',
-    visit: 'Enter',
+    ctaByProduct: {
+      blog: 'Read the Blog',
+      diagram: 'Open the Workbench',
+      intelligence: 'Explore Trends',
+      tools: 'Use the Tools',
+    },
+    ctaFallback: 'Learn more',
     noEntry: 'In development',
     tocEyebrow: 'Catalog',
     tocTitle: 'Four directions, one page',
@@ -201,10 +213,7 @@ export const enUS = {
         desc: 'Land the first batch of SQL / JSON / encoding utilities, all running locally.',
       },
     ],
-    contactEyebrow: 'Contact',
-    contactTitle: 'Contact',
-    contactDesc: 'External profiles and contact channels are being prepared; they will be announced here.',
-    contactPending: 'EXTERNAL PROFILES — PENDING',
+    // D5: contact block omitted — restored when a real channel exists
   },
   notFound: {
     code: 'Error 404',
@@ -216,11 +225,7 @@ export const enUS = {
     sitemap: 'Sitemap',
     ecosystem: 'Ecosystem',
     connect: 'Connect',
-    connectPending: 'External profiles coming later',
     planned: 'Status Platform · planned',
     copyright: 'Independent Software Lab',
-  },
-  common: {
-    comingSoon: 'Coming Soon',
   },
 } satisfies LocaleSchema
