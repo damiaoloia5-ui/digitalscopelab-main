@@ -1,17 +1,26 @@
 import { describe, expect, it } from 'vitest'
 
 import { ecosystem } from './ecosystem'
+import { toLocalEcoUrl } from './eco-local'
+import { PRODUCTION_PRODUCT_URLS } from './product-urls'
 import { journey } from './journey'
 import type { EcosystemStatus, LocalizedText } from '@/types'
 
 /**
  * Phase 6.2.1 Content Foundation 不变式：
  * 生态五条目诚实建模、Featured 三产品 Story 完整、Builder Story 事实结构完整。
+ * Round-2 起：URL 允许「生产登记值」或其「本地评审映射」（jsdom 运行于
+ * localhost，singleton 会被映射——生产行为由 product-urls.spec 显式覆盖）。
  */
 
 const STATUSES: readonly EcosystemStatus[] = ['live', 'beta', 'alpha', 'planned']
-/** apex 与子域均允许（DOMAIN_PLAN 登记值） */
-const URL_PATTERN = /^https:\/\/([a-z0-9-]+\.)?digitalscopelab\.com\/?$/
+/** 允许集合：生产登记值 ∪ 同值的 localhost 映射 */
+const ALLOWED_URLS = new Set<string>(
+  Object.values(PRODUCTION_PRODUCT_URLS).flatMap((url) => [
+    url,
+    toLocalEcoUrl(url, 'localhost'),
+  ]),
+)
 const EXPECTED_IDS = ['main', 'blog', 'diagram', 'intelligence', 'tools'] as const
 const FEATURED_WITH_STORY = ['diagram', 'blog', 'intelligence'] as const
 
@@ -32,7 +41,7 @@ describe('ecosystem config invariants（Phase 6.2.1）', () => {
         expect(entry.url, `${entry.id} 未上线不得有入口链接`).toBeNull()
       }
       if (entry.url !== null) {
-        expect(entry.url).toMatch(URL_PATTERN)
+        expect(ALLOWED_URLS.has(entry.url), `${entry.id} url=${entry.url}`).toBe(true)
       }
     }
   })

@@ -33,7 +33,11 @@ describe('EcosystemOverview', () => {
     const linkedNames = ecosystem.filter((entry) => entry.url !== null).map((entry) => entry.name)
     expect(links).toHaveLength(linkedNames.length)
     for (const link of links) {
-      expect(link.attributes('href')).toMatch(/^https:\/\/([a-z0-9-]+\.)?digitalscopelab\.com/)
+      // localhost(jsdom) 下为本地评审映射：http + 端口
+      // localhost(jsdom) 下为本地评审映射（http://localhost:端口）
+      expect(link.attributes('href')).toMatch(
+        /^(https:\/\/([a-z0-9-]+\.)?digitalscopelab\.com|http:\/\/localhost:\d+)$/,
+      )
     }
     const muted = wrapper.findAll('.eco-overview__enter--muted')
     expect(muted).toHaveLength(ecosystem.length - linkedNames.length)

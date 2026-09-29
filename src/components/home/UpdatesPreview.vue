@@ -4,6 +4,7 @@ import { computed } from 'vue'
 
 import BaseButton from '@/components/common/BaseButton.vue'
 import SectionHeader from '@/components/common/SectionHeader.vue'
+import { productUrls } from '@/config/product-urls'
 import { useI18n } from '@/locales'
 import type { UpdateEntry } from '@/types'
 
@@ -64,7 +65,7 @@ const devlogs = computed(() => props.updates.filter((entry) => entry.type === 'p
             </a>
           </li>
         </ul>
-        <BaseButton variant="secondary" size="sm" href="https://blog.digitalscopelab.com">
+        <BaseButton variant="secondary" size="sm" :href="productUrls.blog">
           {{ t.cta.readBlog }} ↗
         </BaseButton>
       </aside>

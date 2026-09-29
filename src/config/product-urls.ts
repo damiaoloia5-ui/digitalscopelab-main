@@ -5,8 +5,13 @@
  * （与 DOMAIN_PLAN 登记值一致）。Staging 构建注入 staging 域名即可让
  * 门户的「进入产品 / 开发日志」链接指向 staging 站点——零 staging 代码分支。
  *
+ * Round-2 本地评审：页面运行在 localhost 时未显式注入的产品 URL 自动映射
+ * 本地评审端口（eco-local.ts）——生态互链不发版即可全链路手测。
+ *
  * 纯函数（env 注入）便于测试；`productUrls` 为应用级冻结单例。
  */
+import { toLocalEcoUrl } from './eco-local'
+
 export interface ProductUrlEnv {
   VITE_SITE_URL?: string | undefined
   VITE_BLOG_URL?: string | undefined
@@ -32,15 +37,28 @@ function normalize(value: string | undefined, fallback: string): string {
   return trimmed.replace(/\/+$/, '')
 }
 
-export function resolveProductUrls(env: ProductUrlEnv): Readonly<ProductUrls> {
-  return Object.freeze({
+/**
+ * 解析产品 URL（单一来源：VITE_* → 生产缺省）。
+ * Round-2 本地评审：页面运行在 localhost 时，未显式注入的产品 URL 自动映射
+ * 到本地评审端口（eco-local.ts）——生态互链不发版即可全链路手测；
+ * 生产/显式注入值不受影响。
+ */
+export function resolveProductUrls(
+  env: ProductUrlEnv,
+  hostname: string = typeof window !== 'undefined' ? window.location.hostname : '',
+): Readonly<ProductUrls> {
+  const resolved = Object.freeze({
     main: normalize(env.VITE_SITE_URL, PRODUCTION_PRODUCT_URLS.main),
     blog: normalize(env.VITE_BLOG_URL, PRODUCTION_PRODUCT_URLS.blog),
     diagram: normalize(env.VITE_DIAGRAM_URL, PRODUCTION_PRODUCT_URLS.diagram),
   })
+  return Object.freeze({
+    main: toLocalEcoUrl(resolved.main, hostname),
+    blog: toLocalEcoUrl(resolved.blog, hostname),
+    diagram: toLocalEcoUrl(resolved.diagram, hostname),
+  })
 }
 
- 
 export const productUrls: Readonly<ProductUrls> = resolveProductUrls(
   import.meta.env as unknown as ProductUrlEnv,
 )

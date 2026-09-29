@@ -1,5 +1,8 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+
+import { toLocalEcoUrl } from '@/config/eco-local'
+import { PRODUCTION_PRODUCT_URLS } from '@/config/product-urls'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
 import NotFoundView from './NotFoundView.vue'
@@ -32,7 +35,8 @@ describe('NotFoundView', () => {
     const blog = wrapper.find('a.not-found__blog')
     expect(home?.attributes('href')).toBe('/')
     expect(products?.attributes('href')).toBe('/products')
-    expect(blog.attributes('href')).toBe('https://blog.digitalscopelab.com')
+    // jsdom 运行于 localhost：Blog 出口为生产登记值的本地评审映射
+    expect(blog.attributes('href')).toBe(toLocalEcoUrl(PRODUCTION_PRODUCT_URLS.blog, 'localhost'))
     expect(blog.attributes('rel')).toBe('noopener noreferrer')
   })
 
@@ -43,7 +47,7 @@ describe('NotFoundView', () => {
     const products = wrapper.findAll('a').find((a) => a.text().includes('Explore Products'))
     expect(products?.attributes('href')).toBe('/en/products')
     expect(wrapper.find('a.not-found__blog').attributes('href')).toBe(
-      'https://blog.digitalscopelab.com',
+      toLocalEcoUrl(PRODUCTION_PRODUCT_URLS.blog, 'localhost'),
     )
   })
 })

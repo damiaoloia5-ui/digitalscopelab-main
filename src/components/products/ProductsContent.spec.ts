@@ -47,7 +47,10 @@ describe('ProductsContent（产品生态目录）', () => {
     const linked = ecosystem.filter((e) => e.id !== 'main' && e.url !== null)
     expect(visits).toHaveLength(linked.length)
     for (const link of visits) {
-      expect(link.attributes('href')).toMatch(/^https:\/\/([a-z0-9-]+\.)?digitalscopelab\.com/)
+      // localhost(jsdom) 下为本地评审映射（http://localhost:端口）
+      expect(link.attributes('href')).toMatch(
+        /^(https:\/\/([a-z0-9-]+\.)?digitalscopelab\.com|http:\/\/localhost:\d+)/,
+      )
       expect(link.attributes('rel')).toBe('noopener noreferrer')
     }
     expect(wrapper.findAll('.catalog__noentry')).toHaveLength(

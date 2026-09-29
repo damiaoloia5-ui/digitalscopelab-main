@@ -9,6 +9,12 @@ import type {
   UpdateEntry,
   UpdateType,
 } from '@/types'
+import { toLocalEcoUrl } from '@/config/eco-local'
+
+/** 当前页面 hostname（SSR/构建期无 window → 空串=不重写） */
+function currentHostname(): string {
+  return typeof window !== 'undefined' ? window.location.hostname : ''
+}
 
 /**
  * CMS provider（Ecosystem v1 / Phase 4，ADR-22）：
@@ -130,7 +136,7 @@ function toService(entry: CmsService): ServiceItem {
     ...(entry.shortName !== null ? { shortName: entry.shortName } : {}),
     tagline: entry.tagline,
     description: entry.description,
-    ...(entry.url !== null ? { url: entry.url } : {}),
+    ...(entry.url !== null ? { url: toLocalEcoUrl(entry.url, currentHostname()) } : {}),
     category: entry.category as ServiceCategory,
     status: entry.status as ServiceStatus,
     ...(entry.version !== null ? { version: entry.version } : {}),
@@ -206,7 +212,7 @@ export async function loadCmsContent(): Promise<CmsContent> {
       summary: update.summary,
       ...(update.serviceId !== null ? { serviceId: update.serviceId } : {}),
       ...(update.version !== null ? { version: update.version } : {}),
-      ...(update.url !== null ? { url: update.url } : {}),
+      ...(update.url !== null ? { url: toLocalEcoUrl(update.url, currentHostname()) } : {}),
     })),
     publishedAt: bundle.publishedAt,
   }
