@@ -49,7 +49,11 @@ const devlogs = computed(() => props.updates.filter((entry) => entry.type === 'p
         </li>
       </ol>
 
-      <aside v-if="devlogs.length > 0" class="updates-preview__rail" :aria-label="t.home.updates.fromBlog">
+      <aside
+        v-if="devlogs.length > 0"
+        class="updates-preview__rail"
+        :aria-label="t.home.updates.fromBlog"
+      >
         <p class="mono-label updates-preview__rail-title">{{ t.home.updates.fromBlog }}</p>
         <ul class="updates-preview__rail-list">
           <li v-for="entry in devlogs" :key="entry.id">
@@ -59,7 +63,9 @@ const devlogs = computed(() => props.updates.filter((entry) => entry.type === 'p
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span class="mono-label updates-preview__rail-date">{{ formatDate(entry.date) }}</span>
+              <span class="mono-label updates-preview__rail-date">{{
+                formatDate(entry.date)
+              }}</span>
               <span class="updates-preview__rail-name">{{ lt(entry.title) }}</span>
               <ArrowUpRight :size="14" aria-hidden="true" class="updates-preview__rail-arrow" />
             </a>
@@ -179,3 +185,6 @@ const devlogs = computed(() => props.updates.filter((entry) => entry.type === 'p
   }
 }
 </style>
+
+/* 前台视觉轮：时间线项悬停提亮 */ html.js .updates-preview__item:hover { transform:
+translateX(3px); } .updates-preview__item { transition: transform 0.16s var(--ease, ease); }

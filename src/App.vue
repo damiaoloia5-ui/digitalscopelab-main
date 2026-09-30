@@ -12,7 +12,11 @@ const { t } = useI18n()
   <a class="skip-link" href="#main">{{ t.a11y.skipToContent }}</a>
   <AppHeader />
   <main id="main">
-    <RouterView />
+    <RouterView v-slot="{ Component }">
+      <Transition name="route" mode="out-in">
+        <component :is="Component" />
+      </Transition>
+    </RouterView>
   </main>
   <AppFooter />
 </template>

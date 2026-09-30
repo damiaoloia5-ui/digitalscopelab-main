@@ -1,10 +1,17 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+
 import BaseButton from '@/components/common/BaseButton.vue'
 import { ecosystem } from '@/config/ecosystem'
+import { usePointerGlow } from '@/composables/use-pointer-glow'
 import { useEcosystemSummary } from '@/composables/useEcosystemSummary'
 import { useI18n } from '@/locales'
 
 const { t, lp } = useI18n()
+
+/** 前台视觉轮：hero 光标聚光（仅样式变量；细粒度守卫见 composable） */
+const heroEl = ref<HTMLElement | null>(null)
+usePointerGlow({ target: heroEl })
 
 /** 双 CTA 之二：阅读博客（生态内真实域名，来自 ecosystem 数据） */
 const blogUrl = ecosystem.find((entry) => entry.id === 'blog')?.url ?? undefined
@@ -21,8 +28,10 @@ const FRAGMENTS = {
 </script>
 
 <template>
-  <section class="hero">
+  <section ref="heroEl" class="hero">
     <div class="hero__grid" aria-hidden="true" />
+    <!-- 光标聚光层：指针处点阵点亮 + 柔光（--mx/--my 由 usePointerGlow 驱动） -->
+    <div class="hero__spot" aria-hidden="true" />
 
     <div class="container hero__inner">
       <div class="hero__copy">
@@ -114,6 +123,11 @@ const FRAGMENTS = {
   padding-block: var(--space-32) var(--space-24);
 }
 
+.hero {
+  --mx: 50%;
+  --my: 32%;
+}
+
 .hero__grid {
   position: absolute;
   inset: 0;
@@ -122,6 +136,30 @@ const FRAGMENTS = {
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 75%);
+}
+
+/* 光标聚光层：指针周围点阵点亮 + 品牌柔光（--mx/--my 默认居中，SSG 安全） */
+.hero__spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      300px circle at var(--mx) var(--my),
+      var(--glow-brand, rgb(183 121 31 / 10%)),
+      transparent 72%
+    ),
+    radial-gradient(rgb(25 26 28 / 10%) 1px, transparent 1.4px);
+  background-size:
+    auto,
+    24px 24px;
+  -webkit-mask-image: radial-gradient(
+    340px circle at var(--mx) var(--my),
+    #000 0%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(340px circle at var(--mx) var(--my), #000 0%, transparent 100%);
+  transition: background-position 0.08s linear;
 }
 
 .hero__inner {

@@ -76,11 +76,7 @@ const visuals: Record<string, StoryVisual> = {
         <p class="story__tagline">{{ lt(entry.tagline) }}</p>
       </div>
 
-      <figure
-        v-if="visuals[entry.id]"
-        class="story__visual"
-        :class="`story__visual--${entry.id}`"
-      >
+      <figure v-if="visuals[entry.id]" class="story__visual" :class="`story__visual--${entry.id}`">
         <span class="mono-label story__visual-tag" aria-hidden="true">
           {{ visuals[entry.id]!.tag }}
         </span>
@@ -358,3 +354,6 @@ const visuals: Record<string, StoryVisual> = {
   }
 }
 </style>
+
+/* 前台视觉轮：叙事块悬停提升 */ html.js .story:hover { transform: translateY(-3px); } .story {
+transition: transform 0.18s var(--ease-spring, ease); }

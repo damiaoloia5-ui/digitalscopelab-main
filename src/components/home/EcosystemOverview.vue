@@ -18,7 +18,8 @@ import type { EcosystemEntry } from '@/types'
  */
 const { t, lt } = useI18n()
 
-const isPrimary = (entry: EcosystemEntry) => entry.id === 'blog' || entry.id === 'diagram' || entry.id === 'intelligence'
+const isPrimary = (entry: EcosystemEntry) =>
+  entry.id === 'blog' || entry.id === 'diagram' || entry.id === 'intelligence'
 
 /** MAIN-CTA-LANG：按产品取具体动作 CTA（main/tools 等无专属动作者走 fallback） */
 function ctaOf(entry: EcosystemEntry): string {
@@ -27,7 +28,15 @@ function ctaOf(entry: EcosystemEntry): string {
 }
 
 /** 主成员真实界面片段（phase66 实拍裁切，与 Hero/Story 使用不同区域） */
-const FRAGMENTS: Record<string, { src: string; width: number; height: number; altKey: 'overviewAltBlog' | 'overviewAltDiagram' | 'overviewAltIntelligence' }> = {
+const FRAGMENTS: Record<
+  string,
+  {
+    src: string
+    width: number
+    height: number
+    altKey: 'overviewAltBlog' | 'overviewAltDiagram' | 'overviewAltIntelligence'
+  }
+> = {
   blog: {
     src: '/brand/overview-blog.webp',
     width: 520,
@@ -74,7 +83,11 @@ const members = computed(() =>
         :class="primary ? 'eco-overview__node--primary' : 'eco-overview__node--supporting'"
         :style="{ '--stagger-i': index }"
       >
-        <span class="eco-overview__rail" :data-last="index === ecosystem.length - 1" aria-hidden="true">
+        <span
+          class="eco-overview__rail"
+          :data-last="index === ecosystem.length - 1"
+          aria-hidden="true"
+        >
           <span class="eco-overview__dot" :data-status="entry.status" :data-primary="primary" />
         </span>
 
@@ -82,7 +95,9 @@ const members = computed(() =>
           <!-- 主成员：编号 + 名称大字级 + tagline + 描述 + 真实片段 -->
           <template v-if="primary">
             <div class="eco-overview__head">
-              <span class="mono-label eco-overview__order">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="mono-label eco-overview__order">{{
+                String(index + 1).padStart(2, '0')
+              }}</span>
               <h3 class="eco-overview__name">{{ entry.name }}</h3>
               <span class="eco-overview__tagline">{{ lt(entry.tagline) }}</span>
             </div>
@@ -104,9 +119,13 @@ const members = computed(() =>
           <!-- 辅助成员：单行轻量文本（门户/预留），不与主成员抢层级 -->
           <template v-else>
             <div class="eco-overview__head eco-overview__head--supporting">
-              <span class="mono-label eco-overview__order">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="mono-label eco-overview__order">{{
+                String(index + 1).padStart(2, '0')
+              }}</span>
               <h3 class="eco-overview__name eco-overview__name--supporting">{{ entry.name }}</h3>
-              <span class="eco-overview__tagline eco-overview__tagline--supporting">{{ lt(entry.tagline) }}</span>
+              <span class="eco-overview__tagline eco-overview__tagline--supporting">{{
+                lt(entry.tagline)
+              }}</span>
             </div>
           </template>
         </div>
@@ -116,7 +135,7 @@ const members = computed(() =>
           <a
             v-if="entry.url"
             :href="entry.url"
-            class="eco-overview__enter"
+            class="eco-overview__enter lift"
             target="_blank"
             rel="noopener noreferrer"
           >
