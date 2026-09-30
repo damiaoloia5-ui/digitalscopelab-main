@@ -28,8 +28,11 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
     },
     status: 'live',
     // MAIN-SELF-CTA-01（Plan C）：总站自引用外链已移除——首页生态区不再对
-    // digitalscopelab.com 自身渲染"进入"链接（用户已在此站）。入口统计如实计数。
+    // digitalscopelab.com 自身渲染"进入"外链（用户已在此站）。入口统计如实计数。
+    // 上线前人工查验 #2：改为站内导航——生态区主站卡片给「查看产品矩阵」
+    // 站内锚点（非外链，不参与入口计数），不再显示「建设中」占位。
     url: null,
+    internalPath: '/products',
     category: 'portal',
     since: '2025-06',
     icon: 'globe',
@@ -46,7 +49,7 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
       zhCN: '个人技术出版平台——Markdown 一等公民、双源内容仓库、为十年后的读者排版。',
       enUS: 'A personal technical publishing platform — Markdown-first, dual-source content, typeset for readers ten years from now.',
     },
-    status: 'beta',
+    status: 'live',
     url: productUrls.blog,
     category: 'publication',
     since: '2025-08',
@@ -103,7 +106,7 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
       zhCN: '在线专业制图平台——SQL、Java 与脚本描述确定性生成 ER / UML / 流程等十种图，手绘精修与自动布局兼备。',
       enUS: 'An online diagramming platform — deterministic generation of ER, UML, flowcharts and more from SQL, Java, and script descriptions, with freehand refinement and auto-layout.',
     },
-    status: 'beta',
+    status: 'live',
     url: productUrls.diagram,
     category: 'product',
     since: '2025-06',
@@ -160,7 +163,7 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
       zhCN: 'AI 驱动的科技情报平台——多源采集、四步富化、人工洞察层与每日简报，不是新闻搬运。',
       enUS: 'An AI-driven intelligence platform — multi-source ingestion, four-stage enrichment, a human insight layer, and daily briefs. Not another news aggregator.',
     },
-    status: 'beta',
+    status: 'live',
     url: productUrls.intelligence,
     category: 'intelligence',
     since: '2026-08',

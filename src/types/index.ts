@@ -141,6 +141,12 @@ export interface EcosystemEntry {
   status: EcosystemStatus
   /** 入口（未上线一律 null——禁止假链接；域名为 DOMAIN_PLAN 登记值） */
   url: string | null
+  /**
+   * 站内入口（同源相对路径）。仅总站使用：生态区对 main 渲染指向
+   * 本站产品矩阵的站内导航（非自引用外链，不违背 MAIN-SELF-CTA-01 的
+   * 入口计数语义）；其余成员一律用 url 外链。
+   */
+  internalPath?: string
   category: EcosystemCategory
   /** 'YYYY-MM' 首次建设时间 */
   since: string

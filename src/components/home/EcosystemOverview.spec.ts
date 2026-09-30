@@ -27,35 +27,34 @@ describe('EcosystemOverview', () => {
     }
   })
 
-  it('url 规则：有 url 的成员渲染外链；未上线成员无链接、显示「建设中」', async () => {
+  it('入口规则：外链成员渲染外链；总站渲染站内产品矩阵锚点（非外链）', async () => {
     const wrapper = await mountAt('/')
     const links = wrapper.findAll('a.eco-overview__enter')
     const linkedNames = ecosystem.filter((entry) => entry.url !== null).map((entry) => entry.name)
-    expect(links).toHaveLength(linkedNames.length)
+    // 外链成员 + 总站站内锚点（上线前人工查验 #2：主站不再显示「建设中」）
+    expect(links).toHaveLength(linkedNames.length + 1)
     for (const link of links) {
-      // localhost(jsdom) 下为本地评审映射：http + 端口
-      // localhost(jsdom) 下为本地评审映射（http://localhost:端口）
+      // localhost(jsdom) 下为本地评审映射：http + 端口；总站为站内相对路径
       expect(link.attributes('href')).toMatch(
-        /^(https:\/\/([a-z0-9-]+\.)?digitalscopelab\.com|http:\/\/localhost:\d+)$/,
+        /^(https:\/\/([a-z0-9-]+\.)?digitalscopelab\.com|http:\/\/localhost:\d+|\/[a-z-]+)$/,
       )
     }
+    const internal = links.find((l) => l.attributes('href') === '/products')
+    expect(internal).toBeDefined()
+    expect(internal?.text()).toContain('查看产品矩阵')
     const muted = wrapper.findAll('.eco-overview__enter--muted')
-    expect(muted).toHaveLength(ecosystem.length - linkedNames.length)
-    expect(wrapper.text()).toContain('建设中')
+    expect(muted).toHaveLength(0)
   })
 
-  it('状态徽章来自数据：当前 live/beta 两态渲染中文标签', async () => {
+  it('状态徽章来自数据：上线态全员 live 渲染中文标签', async () => {
     const wrapper = await mountAt('/')
-    for (const label of ['已上线', '测试版']) {
-      expect(wrapper.text()).toContain(label)
-    }
+    expect(wrapper.text()).toContain('已上线')
+    expect(wrapper.text()).not.toContain('测试版')
   })
 
-  it('英文路由渲染英文界面（状态标签）', async () => {
+  it('英文路由渲染英文界面（状态标签与总站站内锚点）', async () => {
     const wrapper = await mountAt('/en')
-    for (const label of ['Live', 'Beta']) {
-      expect(wrapper.text()).toContain(label)
-    }
-    expect(wrapper.text()).toContain('In development')
+    expect(wrapper.text()).toContain('Live')
+    expect(wrapper.text()).toContain('Browse the matrix')
   })
 })

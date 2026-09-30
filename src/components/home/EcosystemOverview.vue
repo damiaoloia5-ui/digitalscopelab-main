@@ -30,7 +30,8 @@ function ctaOf(entry: EcosystemEntry): string {
   return map[entry.id] ?? t.value.home.ecosystem.ctaFallback
 }
 
-/** 主成员真实界面片段（phase66 实拍裁切，与 Hero/Story 使用不同区域） */
+/** 主成员真实界面片段（上线前精截轮换：1280×800 视口全页实拍，统一 16:10
+    比例——窄屏不再退化成细条，与 Hero/Story 使用不同页面区域） */
 const FRAGMENTS: Record<
   string,
   {
@@ -43,26 +44,26 @@ const FRAGMENTS: Record<
 > = {
   blog: {
     src: '/brand/overview-blog.webp',
-    width: 520,
-    height: 174,
+    width: 1080,
+    height: 675,
     altKey: 'overviewAltBlog',
   },
   diagram: {
     src: '/brand/overview-diagram.webp',
-    width: 420,
-    height: 260,
+    width: 1080,
+    height: 675,
     altKey: 'overviewAltDiagram',
   },
   intelligence: {
     src: '/brand/overview-intel.webp',
-    width: 540,
-    height: 162,
+    width: 1080,
+    height: 675,
     altKey: 'overviewAltIntelligence',
   },
   tools: {
-    src: '/brand/overview-tools.png',
-    width: 540,
-    height: 122,
+    src: '/brand/overview-tools.webp',
+    width: 1080,
+    height: 675,
     altKey: 'overviewAltTools',
   },
 }
@@ -126,7 +127,7 @@ const members = computed(() =>
             </div>
           </template>
 
-          <!-- 辅助成员：单行轻量文本（门户/预留），不与主成员抢层级 -->
+          <!-- 辅助成员：轻量两行（定位 + 简介），不与主成员抢层级但保留介绍 -->
           <template v-else>
             <div class="eco-overview__head eco-overview__head--supporting">
               <span class="mono-label eco-overview__order">{{
@@ -137,6 +138,9 @@ const members = computed(() =>
                 lt(entry.tagline)
               }}</span>
             </div>
+            <p class="eco-overview__desc eco-overview__desc--supporting">
+              {{ lt(entry.description) }}
+            </p>
           </template>
         </div>
 
@@ -152,6 +156,10 @@ const members = computed(() =>
             <!-- MAIN-CTA-LANG：按产品给具体动作文案（单字「进入」已消灭） -->
             {{ ctaOf(entry) }}
             <ArrowUpRight :size="14" aria-hidden="true" />
+          </a>
+          <!-- 总站：站内导航到产品矩阵（非自引用外链，MAIN-SELF-CTA-01 语义保持） -->
+          <a v-else-if="entry.internalPath" :href="entry.internalPath" class="eco-overview__enter">
+            {{ t.home.ecosystem.ctaMain }}
           </a>
           <span v-else class="eco-overview__enter eco-overview__enter--muted">
             {{ t.home.ecosystem.noEntry }}
@@ -280,6 +288,13 @@ const members = computed(() =>
   color: var(--text-secondary);
   max-width: 58ch;
   font-size: var(--fs-body-s);
+}
+
+/* 辅助成员简介：更小一号、弱化，但不缺席（上线前人工查验 #2） */
+.eco-overview__desc--supporting {
+  font-size: var(--fs-caption, 13px);
+  max-width: 64ch;
+  color: var(--text-tertiary);
 }
 
 /* 真实界面片段：无边框、轻投影，直接落在版面上（去卡片化）。

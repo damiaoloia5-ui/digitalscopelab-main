@@ -50,13 +50,13 @@ describe('useEcosystemSummary', () => {
     expect(ecosystem).toHaveLength(5)
   })
 
-  it('renders the zh summary line（5 个成员 · 四态计数）', async () => {
+  it('renders the zh summary line（5 个成员 · 上线态全员 live）', async () => {
     const wrapper = await mountAt('/')
-    expect(wrapper.find('.line').text()).toBe('5 个成员 · 2 已上线 · 3 测试版')
+    expect(wrapper.find('.line').text()).toBe('5 个成员 · 5 已上线')
   })
 
   it('renders the en summary line', async () => {
     const wrapper = await mountAt('/en')
-    expect(wrapper.find('.line').text()).toBe('5 members · 2 Live · 3 Beta')
+    expect(wrapper.find('.line').text()).toBe('5 members · 5 Live')
   })
 })

@@ -70,11 +70,10 @@ describe('ProductsContent（产品生态目录）', () => {
     expect(text).toContain(tools?.roadmap?.[0]?.zhCN ?? '')
   })
 
-  it('状态徽章来自数据：当前 live/beta 两态渲染', async () => {
+  it('状态徽章来自数据：上线态全员 live 渲染', async () => {
     const wrapper = await mountAt('/products')
-    for (const label of ['已上线', '测试版']) {
-      expect(wrapper.text()).toContain(label)
-    }
+    expect(wrapper.text()).toContain('已上线')
+    expect(wrapper.text()).not.toContain('测试版')
   })
 
   it('英文路由渲染英文目录（标签/无入口/规划方向）', async () => {
