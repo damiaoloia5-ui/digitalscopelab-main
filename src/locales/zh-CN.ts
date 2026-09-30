@@ -69,6 +69,7 @@ export const zhCN = {
       overviewAltBlog: 'Blog 文章排版与代码高亮片段（真实界面）',
       overviewAltDiagram: 'Diagram SQL 输入面板片段（真实界面）',
       overviewAltIntelligence: 'Intelligence 简报正文片段（真实界面）',
+      overviewAltTools: 'Tools 工具矩阵首页：搜索、分类与八件工具卡（真实界面）',
     },
     story: {
       eyebrow: '重点产品',

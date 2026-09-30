@@ -72,6 +72,7 @@ export const enUS = {
       overviewAltBlog: 'Blog article typography and code highlighting (live interface)',
       overviewAltDiagram: 'Diagram SQL input panel (live interface)',
       overviewAltIntelligence: 'Intelligence brief body (live interface)',
+      overviewAltTools: 'Tools home: search, categories, and eight tool cards (real UI)',
     },
     story: {
       eyebrow: 'Featured Products',
@@ -84,7 +85,8 @@ export const enUS = {
       storyAltBlog: 'Article typography from the live Blog: heading, prose, and list hierarchy',
       storyAltDiagram:
         'Output from the live Diagram app: ER entities generated from SQL (teachers / courses)',
-      storyAltIntelligence: 'Daily brief from the live Intelligence app: sections and judgment notes',
+      storyAltIntelligence:
+        'Daily brief from the live Intelligence app: sections and judgment notes',
     },
     journey: {
       eyebrow: 'The Build',
@@ -131,7 +133,8 @@ export const enUS = {
     ],
     roadmapEyebrow: 'Roadmap',
     roadmapTitle: 'Planned directions',
-    roadmapDesc: 'The registered tool directions and inventory below — all planned or in development, with no entries published before they ship.',
+    roadmapDesc:
+      'The registered tool directions and inventory below — all planned or in development, with no entries published before they ship.',
     firstBatch: 'First batch',
     plannedTag: 'Planned',
     note: 'The first batch focuses on SQL, JSON, and encoding utilities; release pace is announced on Updates and in blog devlogs.',

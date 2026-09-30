@@ -19,7 +19,10 @@ import type { EcosystemEntry } from '@/types'
 const { t, lt } = useI18n()
 
 const isPrimary = (entry: EcosystemEntry) =>
-  entry.id === 'blog' || entry.id === 'diagram' || entry.id === 'intelligence'
+  entry.id === 'blog' ||
+  entry.id === 'diagram' ||
+  entry.id === 'intelligence' ||
+  entry.id === 'tools'
 
 /** MAIN-CTA-LANG：按产品取具体动作 CTA（main/tools 等无专属动作者走 fallback） */
 function ctaOf(entry: EcosystemEntry): string {
@@ -34,7 +37,8 @@ const FRAGMENTS: Record<
     src: string
     width: number
     height: number
-    altKey: 'overviewAltBlog' | 'overviewAltDiagram' | 'overviewAltIntelligence'
+    altKey:
+      'overviewAltBlog' | 'overviewAltDiagram' | 'overviewAltIntelligence' | 'overviewAltTools'
   }
 > = {
   blog: {
@@ -54,6 +58,12 @@ const FRAGMENTS: Record<
     width: 540,
     height: 162,
     altKey: 'overviewAltIntelligence',
+  },
+  tools: {
+    src: '/brand/overview-tools.png',
+    width: 540,
+    height: 122,
+    altKey: 'overviewAltTools',
   },
 }
 
