@@ -41,7 +41,7 @@ describe('ProductsContent（产品生态目录）', () => {
     expect(hrefs).toEqual(CATALOG_IDS.map((id) => `#${id}`))
   })
 
-  it('入口规则：live/beta 出外链；alpha/planned 无链接、显示「建设中」', async () => {
+  it('入口规则：有 url 的成员出外链；无 url 显示「建设中」', async () => {
     const wrapper = await mountAt('/products')
     const visits = wrapper.findAll('a.catalog__visit')
     const linked = ecosystem.filter((e) => e.id !== 'main' && e.url !== null)
@@ -53,10 +53,7 @@ describe('ProductsContent（产品生态目录）', () => {
       )
       expect(link.attributes('rel')).toBe('noopener noreferrer')
     }
-    expect(wrapper.findAll('.catalog__noentry')).toHaveLength(
-      CATALOG_IDS.length - linked.length,
-    )
-    expect(wrapper.text()).toContain('建设中')
+    expect(wrapper.findAll('.catalog__noentry')).toHaveLength(CATALOG_IDS.length - linked.length)
   })
 
   it('Featured 产品渲染核心能力与技术注脚；tools 渲染规划方向', async () => {
@@ -73,9 +70,9 @@ describe('ProductsContent（产品生态目录）', () => {
     expect(text).toContain(tools?.roadmap?.[0]?.zhCN ?? '')
   })
 
-  it('状态徽章来自数据：四态标签全部渲染', async () => {
+  it('状态徽章来自数据：当前 live/beta 两态渲染', async () => {
     const wrapper = await mountAt('/products')
-    for (const label of ['已上线', '测试版', '内测版', '规划中']) {
+    for (const label of ['已上线', '测试版']) {
       expect(wrapper.text()).toContain(label)
     }
   })
@@ -83,7 +80,7 @@ describe('ProductsContent（产品生态目录）', () => {
   it('英文路由渲染英文目录（标签/无入口/规划方向）', async () => {
     const wrapper = await mountAt('/en/products')
     const text = wrapper.text()
-    for (const label of ['Capabilities', 'Tech notes', 'Planned directions', 'In development']) {
+    for (const label of ['Capabilities', 'Tech notes', 'Planned directions']) {
       expect(text).toContain(label)
     }
     expect(text).toContain('Product Catalog')

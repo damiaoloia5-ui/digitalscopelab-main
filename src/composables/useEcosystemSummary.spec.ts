@@ -52,11 +52,11 @@ describe('useEcosystemSummary', () => {
 
   it('renders the zh summary line（5 个成员 · 四态计数）', async () => {
     const wrapper = await mountAt('/')
-    expect(wrapper.find('.line').text()).toBe('5 个成员 · 1 已上线 · 2 测试版 · 1 内测版 · 1 规划中')
+    expect(wrapper.find('.line').text()).toBe('5 个成员 · 2 已上线 · 3 测试版')
   })
 
   it('renders the en summary line', async () => {
     const wrapper = await mountAt('/en')
-    expect(wrapper.find('.line').text()).toBe('5 members · 1 Live · 2 Beta · 1 Alpha · 1 Planned')
+    expect(wrapper.find('.line').text()).toBe('5 members · 2 Live · 3 Beta')
   })
 })

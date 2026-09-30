@@ -140,6 +140,7 @@ const visuals: Record<string, StoryVisual> = {
   display: grid;
   gap: var(--space-8);
   align-items: center;
+  position: relative;
 }
 
 .story__head,
@@ -356,4 +357,6 @@ const visuals: Record<string, StoryVisual> = {
 </style>
 
 /* 前台视觉轮：叙事块悬停提升 */ html.js .story:hover { transform: translateY(-3px); } .story {
-transition: transform 0.18s var(--ease-spring, ease); }
+transition: transform 0.18s var(--ease-spring, ease); } /* 前台体验：叙事块整卡可点（stretched
+link——入口按钮 ::after 铺满 .story） */ .story a.base-button { position: static; } .story
+a.base-button::after { content: ''; position: absolute; inset: 0; }

@@ -371,3 +371,7 @@ useHead({
   }
 }
 </style>
+
+/* 前台体验：目录条目整卡可点（stretched link——访问链接 ::after 铺满整个条目） */ .catalog__product
+{ position: relative; } .catalog__visit { position: static; } .catalog__visit::after { content: '';
+position: absolute; inset: 0; }

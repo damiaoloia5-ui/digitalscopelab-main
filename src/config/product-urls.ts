@@ -16,12 +16,16 @@ export interface ProductUrlEnv {
   VITE_SITE_URL?: string | undefined
   VITE_BLOG_URL?: string | undefined
   VITE_DIAGRAM_URL?: string | undefined
+  VITE_INTELLIGENCE_URL?: string | undefined
+  VITE_TOOLS_URL?: string | undefined
 }
 
 export interface ProductUrls {
   main: string
   blog: string
   diagram: string
+  intelligence: string
+  tools: string
 }
 
 /** 生产缺省（DOMAIN_PLAN 登记值；与 ecosystem/updates 原硬编码一致） */
@@ -29,6 +33,8 @@ export const PRODUCTION_PRODUCT_URLS: Readonly<ProductUrls> = Object.freeze({
   main: 'https://digitalscopelab.com',
   blog: 'https://blog.digitalscopelab.com',
   diagram: 'https://diagram.digitalscopelab.com',
+  intelligence: 'https://intelligence.digitalscopelab.com',
+  tools: 'https://tools.digitalscopelab.com',
 })
 
 function normalize(value: string | undefined, fallback: string): string {
@@ -51,11 +57,15 @@ export function resolveProductUrls(
     main: normalize(env.VITE_SITE_URL, PRODUCTION_PRODUCT_URLS.main),
     blog: normalize(env.VITE_BLOG_URL, PRODUCTION_PRODUCT_URLS.blog),
     diagram: normalize(env.VITE_DIAGRAM_URL, PRODUCTION_PRODUCT_URLS.diagram),
+    intelligence: normalize(env.VITE_INTELLIGENCE_URL, PRODUCTION_PRODUCT_URLS.intelligence),
+    tools: normalize(env.VITE_TOOLS_URL, PRODUCTION_PRODUCT_URLS.tools),
   })
   return Object.freeze({
     main: toLocalEcoUrl(resolved.main, hostname),
     blog: toLocalEcoUrl(resolved.blog, hostname),
     diagram: toLocalEcoUrl(resolved.diagram, hostname),
+    intelligence: toLocalEcoUrl(resolved.intelligence, hostname),
+    tools: toLocalEcoUrl(resolved.tools, hostname),
   })
 }
 

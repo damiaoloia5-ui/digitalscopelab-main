@@ -44,16 +44,16 @@ describe('EcosystemOverview', () => {
     expect(wrapper.text()).toContain('建设中')
   })
 
-  it('状态徽章来自数据：live/beta/alpha/planned 全部渲染中文标签', async () => {
+  it('状态徽章来自数据：当前 live/beta 两态渲染中文标签', async () => {
     const wrapper = await mountAt('/')
-    for (const label of ['已上线', '测试版', '内测版', '规划中']) {
+    for (const label of ['已上线', '测试版']) {
       expect(wrapper.text()).toContain(label)
     }
   })
 
   it('英文路由渲染英文界面（状态标签）', async () => {
     const wrapper = await mountAt('/en')
-    for (const label of ['Live', 'Beta', 'Alpha', 'Planned']) {
+    for (const label of ['Live', 'Beta']) {
       expect(wrapper.text()).toContain(label)
     }
     expect(wrapper.text()).toContain('In development')

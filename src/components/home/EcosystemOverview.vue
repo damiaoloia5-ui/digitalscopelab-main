@@ -158,6 +158,7 @@ const members = computed(() =>
 }
 
 .eco-overview__node {
+  position: relative;
   display: grid;
   grid-template-columns: 24px 1fr;
   gap: var(--space-3) var(--space-4);
@@ -309,6 +310,27 @@ const members = computed(() =>
   align-items: center;
   gap: var(--space-4);
   padding-top: var(--space-1);
+}
+
+/* 整行可点：CTA 链接的 ::after 铺满整行（stretched link——无嵌套锚点，
+   键盘焦点仍落在真实链接上）；有入口的行悬停给底色反馈 */
+.eco-overview__enter:not(.eco-overview__enter--muted) {
+  position: static;
+}
+
+.eco-overview__enter:not(.eco-overview__enter--muted)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.eco-overview__node:has(.eco-overview__enter:not(.eco-overview__enter--muted):hover) {
+  background-color: rgb(25 26 28 / 3%);
+}
+
+[data-theme='dark']
+  .eco-overview__node:has(.eco-overview__enter:not(.eco-overview__enter--muted):hover) {
+  background-color: rgb(255 255 255 / 4%);
 }
 
 .eco-overview__enter {

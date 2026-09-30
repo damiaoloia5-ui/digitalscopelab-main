@@ -44,13 +44,11 @@ describe('ProductStories', () => {
     }
   })
 
-  it('诚实 CTA：Intelligence（无 url）显示建设中且无外链按钮', async () => {
+  it('诚实 CTA：三个 Featured（Blog/Diagram/Intelligence）均有外链按钮', async () => {
     const wrapper = await mountAt('/')
     const buttons = wrapper.findAllComponents({ name: 'BaseButton' })
     const external = buttons.filter((button) => button.props('href') !== undefined)
-    // Blog + Diagram 有入口；Intelligence 无
-    expect(external).toHaveLength(2)
-    expect(wrapper.text()).toContain('建设中')
+    expect(external).toHaveLength(3)
   })
 
   /** Phase 6.6.2：每个故事一张真实产品界面视觉 + 本地化 alt + 来源标注 */
