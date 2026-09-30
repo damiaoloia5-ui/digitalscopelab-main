@@ -25,6 +25,12 @@ let cmsContent: CmsContent | null = null
 let cmsLoadAttempted = false
 
 async function resolveCmsContent(): Promise<CmsContent | null> {
+  // DEV-BLANK 修复：浏览器（dev 模式）无 `process` 全局——此前直接访问
+  // process.env.MAIN_CONTENT_SOURCE 抛 ReferenceError，async setup 无兜底拒绝，
+  // Suspense 永久停在空 fallback（首页/产品页全空白）。构建产物不受影响
+  // （esbuild 将 process.env.X 静态替换为 {}.X）；CMS 拉取本就仅限构建期
+  // Node 上下文，客户端一律走本地内容源。
+  if (typeof window !== 'undefined') return null
   if (process.env.MAIN_CONTENT_SOURCE !== 'cms') return null
   cmsLoadAttempted = true
   try {
