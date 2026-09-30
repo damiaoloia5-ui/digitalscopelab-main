@@ -159,7 +159,9 @@ const FRAGMENTS = {
     transparent 100%
   );
   mask-image: radial-gradient(340px circle at var(--mx) var(--my), #000 0%, transparent 100%);
-  transition: background-position 0.08s linear;
+  /* 指针进入亮起、离开淡出（--spot-o 由 use-pointer-glow 驱动；缺省 0） */
+  opacity: var(--spot-o, 0);
+  transition: opacity 0.45s var(--ease);
 }
 
 .hero__inner {
