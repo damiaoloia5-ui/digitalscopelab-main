@@ -32,12 +32,16 @@ const FRAGMENTS = {
     <div class="hero__grid" aria-hidden="true" />
     <!-- 光标聚光层：指针处点阵点亮 + 柔光（--mx/--my 由 usePointerGlow 驱动） -->
     <div class="hero__spot" aria-hidden="true" />
+    <!-- 常驻环境光晕：慢速漂浮，让首屏持续有生命感（reduced-motion 全局降级） -->
+    <div class="hero__orb ambient-drift" aria-hidden="true" />
 
     <div class="container hero__inner">
       <div class="hero__copy">
         <p class="mono-label hero__eyebrow">{{ t.hero.eyebrow }}</p>
-        <h1 class="hero__title">{{ t.hero.titleA }}<br />{{ t.hero.titleB }}</h1>
-        <p class="hero__sub">{{ t.hero.sub }}</p>
+        <h1 class="hero__title reveal" data-reveal="blur">
+          {{ t.hero.titleA }}<br />{{ t.hero.titleB }}
+        </h1>
+        <p class="hero__sub reveal">{{ t.hero.sub }}</p>
         <div class="hero__cta">
           <BaseButton variant="primary" size="lg" :to="lp('/products')">
             {{ t.cta.exploreProducts }}
@@ -47,7 +51,7 @@ const FRAGMENTS = {
           </BaseButton>
         </div>
         <p class="mono-label hero__status">
-          <span class="hero__status-dot" aria-hidden="true" />
+          <span class="hero__status-dot dot-breathe" aria-hidden="true" />
           {{ statusLine }}
         </p>
       </div>
@@ -162,6 +166,21 @@ const FRAGMENTS = {
   /* 指针进入亮起、离开淡出（--spot-o 由 use-pointer-glow 驱动；缺省 0） */
   opacity: var(--spot-o, 0);
   transition: opacity 0.45s var(--ease);
+}
+
+/* 常驻环境光晕（.ambient-drift 驱动 14s 漂浮）：品牌色柔光团，
+   位于视觉区后上方，z 序低于内容 */
+.hero__orb {
+  position: absolute;
+  top: 8%;
+  right: 12%;
+  width: clamp(220px, 30vw, 380px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--glow-brand, rgb(183 121 31 / 14%)) 0%, transparent 68%);
+  filter: blur(6px);
+  will-change: transform;
 }
 
 .hero__inner {

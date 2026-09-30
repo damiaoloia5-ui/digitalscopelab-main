@@ -66,6 +66,7 @@ const visuals: Record<string, StoryVisual> = {
       :key="entry.id"
       class="story reveal"
       :class="[index % 2 === 1 ? 'story--flip' : undefined, `story--${entry.id}`]"
+      :data-reveal="index % 2 === 1 ? 'right' : 'left'"
       :aria-label="entry.name"
     >
       <div class="story__head">
@@ -76,7 +77,12 @@ const visuals: Record<string, StoryVisual> = {
         <p class="story__tagline">{{ lt(entry.tagline) }}</p>
       </div>
 
-      <figure v-if="visuals[entry.id]" class="story__visual" :class="`story__visual--${entry.id}`">
+      <figure
+        v-if="visuals[entry.id]"
+        class="story__visual reveal"
+        :class="`story__visual--${entry.id}`"
+        data-reveal="scale"
+      >
         <span class="mono-label story__visual-tag" aria-hidden="true">
           {{ visuals[entry.id]!.tag }}
         </span>

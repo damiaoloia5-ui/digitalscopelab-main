@@ -50,6 +50,97 @@ html.js .reveal.is-revealed {
   transition-delay: 0;
 }
 
+/* ---- 入场变体（上线前人工查验 #3：动效多元化，非清一色上浮淡入） ---- */
+
+html.js .reveal[data-reveal='left'] {
+  transform: translateX(-32px);
+}
+html.js .reveal[data-reveal='right'] {
+  transform: translateX(32px);
+}
+html.js .reveal[data-reveal='scale'] {
+  transform: scale(0.92) translateY(8px);
+}
+html.js .reveal[data-reveal='blur'] {
+  transform: none;
+  filter: blur(12px);
+}
+html.js .reveal[data-reveal='blur'].is-revealed {
+  filter: blur(0);
+  transition:
+    opacity var(--dur-slow) var(--ease),
+    filter calc(var(--dur-slow) * 1.4) var(--ease);
+}
+
+/* ---- 常驻环境动效（持续微动，让页面保持"活着"）----
+   全部低幅度低频次；prefers-reduced-motion 由 base.css 全局降级兜底 */
+
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-12px, 10px, 0) scale(0.97);
+  }
+}
+
+@keyframes dot-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--pulse-ring, rgb(22 163 74 / 35%));
+  }
+  60% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+@keyframes sheen-sweep {
+  0%,
+  55% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+/** 装饰光晕漂浮（14s 往返，配 alternate 更像呼吸） */
+.ambient-drift {
+  animation: ambient-drift 14s ease-in-out infinite alternate;
+}
+
+/** 状态点呼吸涟漪（live 徽标/轨道点） */
+.dot-breathe {
+  animation: dot-breathe 2.6s ease-out infinite;
+}
+
+/** 光泽扫过（featured 视觉的 ::after 用；容器需 overflow hidden +相对定位） */
+.sheen-host {
+  position: relative;
+  overflow: hidden;
+}
+.sheen-host::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgb(255 255 255 / 7%) 45%,
+    rgb(255 255 255 / 12%) 50%,
+    rgb(255 255 255 / 7%) 55%,
+    transparent 100%
+  );
+  animation: sheen-sweep 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
 /* below-fold rendering hint */
 .cv-auto {
   content-visibility: auto;

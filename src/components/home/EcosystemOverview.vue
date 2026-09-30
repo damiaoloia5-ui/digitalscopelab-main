@@ -90,8 +90,9 @@ const members = computed(() =>
       <li
         v-for="{ entry, index, primary, fragment } in members"
         :key="entry.id"
-        class="eco-overview__node"
+        class="eco-overview__node reveal"
         :class="primary ? 'eco-overview__node--primary' : 'eco-overview__node--supporting'"
+        :data-reveal="index % 2 === 0 ? 'left' : 'right'"
         :style="{ '--stagger-i': index }"
       >
         <span
@@ -99,7 +100,12 @@ const members = computed(() =>
           :data-last="index === ecosystem.length - 1"
           aria-hidden="true"
         >
-          <span class="eco-overview__dot" :data-status="entry.status" :data-primary="primary" />
+          <span
+            class="eco-overview__dot"
+            :class="{ 'dot-breathe': entry.status === 'live' }"
+            :data-status="entry.status"
+            :data-primary="primary"
+          />
         </span>
 
         <div class="eco-overview__main">
