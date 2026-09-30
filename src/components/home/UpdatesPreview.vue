@@ -184,7 +184,17 @@ const devlogs = computed(() => props.updates.filter((entry) => entry.type === 'p
     gap: var(--space-12);
   }
 }
-</style>
 
-/* 前台视觉轮：时间线项悬停提亮 */ html.js .updates-preview__item:hover { transform:
-translateX(3px); } .updates-preview__item { transition: transform 0.16s var(--ease, ease); }
+/* 悬停反馈用背景提亮（自体位移在边缘会引发 hover↔unhover 抖动循环） */
+.updates-preview__item {
+  transition: background-color 0.16s var(--ease, ease);
+}
+
+html.js .updates-preview__item:hover {
+  background-color: rgb(25 26 28 / 3%);
+}
+
+html.js [data-theme='dark'] .updates-preview__item:hover {
+  background-color: rgb(255 255 255 / 4%);
+}
+</style>

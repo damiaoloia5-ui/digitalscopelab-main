@@ -354,9 +354,25 @@ const visuals: Record<string, StoryVisual> = {
     gap: var(--space-1);
   }
 }
-</style>
 
-/* 前台视觉轮：叙事块悬停提升 */ html.js .story:hover { transform: translateY(-3px); } .story {
-transition: transform 0.18s var(--ease-spring, ease); } /* 前台体验：叙事块整卡可点（stretched
-link——入口按钮 ::after 铺满 .story） */ .story a.base-button { position: static; } .story
-a.base-button::after { content: ''; position: absolute; inset: 0; }
+/* 悬停提升作用于子元素（.story 自身边界不动——自体 transform 在边缘
+   会引发 hover↔unhover 抖动循环） */
+html.js .story > * {
+  transition: transform 0.18s var(--ease-spring, ease);
+}
+
+html.js .story:hover > * {
+  transform: translateY(-2px);
+}
+
+/* 前台体验：叙事块整卡可点（stretched link——入口按钮 ::after 铺满 .story） */
+.story a.base-button {
+  position: static;
+}
+
+.story a.base-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+</style>

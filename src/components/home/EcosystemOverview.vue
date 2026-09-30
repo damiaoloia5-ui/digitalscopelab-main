@@ -135,7 +135,7 @@ const members = computed(() =>
           <a
             v-if="entry.url"
             :href="entry.url"
-            class="eco-overview__enter lift"
+            class="eco-overview__enter"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -341,11 +341,15 @@ const members = computed(() =>
   font-weight: 550;
   color: var(--accent);
   text-decoration: none;
-  transition: gap var(--dur-fast) var(--ease);
 }
 
-.eco-overview__enter:hover {
-  gap: var(--space-2);
+/* 悬停反馈只动箭头（transform 不改布局，杜绝边缘抖动循环） */
+.eco-overview__enter:hover :deep(svg) {
+  transform: translateX(2px);
+}
+
+.eco-overview__enter :deep(svg) {
+  transition: transform var(--dur-fast) var(--ease);
 }
 
 .eco-overview__enter--muted {
