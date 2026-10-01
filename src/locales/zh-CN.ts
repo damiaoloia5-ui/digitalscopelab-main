@@ -77,17 +77,12 @@ export const zhCN = {
       problemLabel: '问题',
       solutionLabel: '方案',
       capabilitiesLabel: '核心能力',
-      techNotesLabel: '技术注脚',
+      techNotesLabel: '细节与保障',
       readStory: '了解产品',
       shotLabel: '真实产品界面',
       storyAltBlog: 'Blog 长文排版实录：文章标题、正文与列表层次',
       storyAltDiagram: 'Diagram 输出实录：SQL 生成的 ER 实体关系图（teachers / courses）',
       storyAltIntelligence: 'Intelligence 每日简报实录：标题段落与判断要点',
-    },
-    journey: {
-      eyebrow: '建设历程',
-      title: '一个人，四条线索',
-      desc: '不追热点、不堆功能——架构、AI 工程、开发者工具与开放构建，四条线索并行推进。',
     },
     updates: {
       eyebrow: '最新动态',
@@ -104,7 +99,7 @@ export const zhCN = {
     positionLabel: '定位',
     capabilitiesLabel: '核心能力',
     roadmapLabel: '规划方向',
-    techNotesLabel: '技术注脚',
+    techNotesLabel: '细节与保障',
     // MAIN-CTA-LANG：目录页同一矩阵——具体动作替代单字「进入」
     ctaByProduct: {
       blog: '阅读博客',
@@ -120,9 +115,9 @@ export const zhCN = {
   },
   toolsPage: {
     eyebrow: '开发者工具',
-    title: 'Tools · 规划中',
-    desc: 'DigitalScope Tools 是规划中的开发者实用工具集：全部在浏览器本地运行，无后端依赖，数据不出本机。此页公开建设路线——首批工具上线后，这里将变成可直接使用的工具矩阵。',
-    principlesTitle: '建设原则',
+    title: 'Tools · 开发者工具箱',
+    desc: '八个常用开发者工具：JSON、JWT、Base64、UUID、正则、Markdown、时间戳与 Cron。全部在浏览器本地运行，打开即用，输入内容不离开你的设备。',
+    principlesTitle: '使用原则',
     principles: [
       { label: '本地运行', desc: '所有计算在浏览器内完成，打开即用。' },
       { label: '无后端', desc: '不依赖服务端，不存在上传与服务中断。' },
@@ -145,43 +140,33 @@ export const zhCN = {
     eyebrow: '实验室',
     title: '关于 DigitalScopeLab',
     intro:
-      'DigitalScopeLab 是一间独立软件实验室：一个人与 AI 协作，长期构建并运营一组自主拥有的技术产品。这里不是公司主页——没有团队规模、用户数字或商业成绩可讲，只有正在建设的软件与它们背后的方法。',
+      'DigitalScopeLab 是一组独立运营的在线产品：制图、写作、科技情报与实用工具。这里不是公司主页——没有团队规模或商业成绩可讲，只有可以立即使用的产品，以及会一直认真维护它们的承诺。',
     whyEyebrow: '缘起',
     whyTitle: '为什么创建',
     whyP1:
       '它开始于一个朴素的需求：每天使用的工具应该归自己所有。制图要顺手、写作要有长期归属、信息流要有真正的重要度信号——把这些托付给随时会改规则的平台，不如自己构建。',
     whyP2:
-      '于是选择自建生态：每个产品独立仓库、独立部署、独立演进，产品之间只通过契约（HTTP 与内容格式）互联。慢，但每一步都踩在自己的地基上。',
+      '于是有了这组产品：每一个都有自己的专属地址、独立运行——任何一个的更新或故障，都不会波及其他产品。慢，但每一步都踩在自己的地基上。',
     philosophyEyebrow: '理念',
-    philosophyTitle: '构建理念',
+    philosophyTitle: '产品理念',
     philosophy: [
-      { label: '独立优先', desc: '每个产品自主部署在专属域名，独立升级、独立故障隔离。' },
-      { label: '契约互联', desc: '跨产品只走 HTTP 与内容契约，绝不跨仓引用代码。' },
-      { label: '静态优先', desc: '能纯静态就不引入后端；架构接缝先行，演进不留死路。' },
-      { label: '配置驱动', desc: '新增一个服务只需一条配置，数据与展示彻底分离。' },
+      { label: '独立运行', desc: '每个产品独立地址、独立运行，互不牵连，随时可用。' },
+      { label: '数据自主', desc: '工具全部在你自己的浏览器里运行；写作内容永久归属作者。' },
+      { label: '如实呈现', desc: '没上线的功能不出现、不夸大；中文英文各自完整成文。' },
+      { label: '长期维护', desc: '不追热点、不堆功能，做一件是一件，做了就持续维护。' },
     ],
-    engineeringEyebrow: '工程',
-    engineeringTitle: '工程原则',
-    engineering: [
-      { label: '决策留痕', desc: '重大架构调整先写 ADR——谱系 27 篇决策记录全部可查。' },
-      { label: '测试即规格', desc: '生态 797 项测试是发布基线，任何改动必须全绿。' },
-      {
-        label: '安全内建',
-        desc: 'Argon2id 口令散列、HMAC 签名发布链、信封加密与密钥轮换内建于架构。',
-      },
-      { label: '双语诚实', desc: '中英文完整对应；不做机器假翻译，不上占位假链接。' },
-    ],
-    stackNote: '主站栈：Vue 3 · TypeScript strict · vite-ssg · 原生 CSS 设计系统 · Nginx 纯静态',
     directionEyebrow: '方向',
     directionTitle: '长期方向',
     directionDesc: '不为规模构建，为长期演进构建。',
     directions: [
-      { label: 'Diagram', desc: '从测试版走向生产可用的软件工程制图平台。' },
+      { label: 'Diagram', desc: '让软件工程制图像写文档一样自然。' },
       { label: 'Blog', desc: '长文出版——为十年后的读者排版。' },
-      { label: 'Intelligence', desc: '核心管线已完成，下一步公开上线与持续运营。' },
-      { label: 'Tools', desc: '首批 SQL / JSON / 编解码工具落地，全部本地运行。' },
+      { label: 'Intelligence', desc: '每天读一份值得信任的科技简报。' },
+      { label: 'Tools', desc: '常用小工具顺手就能用，全部本地运行。' },
     ],
     // D5（0.13 §7）：无真实联系渠道——整块省略（不发明邮箱/社交/外链）
+    // 用户边界审查（2026-09-30）：原「工程原则」与技术栈注脚（ADR/测试计数/
+    // Argon2id/Vue·vite-ssg 等）为开发者内容，已按面向用户原则移除。
   },
   notFound: {
     code: '错误 404',

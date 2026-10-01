@@ -161,22 +161,6 @@ export interface EcosystemEntry {
   icon?: string
 }
 
-/** Builder Story 建设线索（首页 S4；只登记真实事实） */
-export interface JourneyFact {
-  /** 计数/短值（如 '27'、'五仓'）——不本地化数字，标签本地化 */
-  value: string
-  label: LocalizedText
-}
-
-export interface JourneyTrack {
-  id: 'architecture' | 'ai' | 'devtools' | 'openbuild'
-  title: LocalizedText
-  description: LocalizedText
-  /** 真实计数（社会证明；与各仓事实同步维护） */
-  facts: JourneyFact[]
-  icon?: string
-}
-
 declare module 'vue-router' {
   interface RouteMeta {
     title?: LocalizedText

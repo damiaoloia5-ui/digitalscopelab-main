@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 
-import BuilderJourney from '@/components/home/BuilderJourney.vue'
 import EcosystemOverview from '@/components/home/EcosystemOverview.vue'
 import HeroSection from '@/components/home/HeroSection.vue'
 import ProductStories from '@/components/home/ProductStories.vue'
@@ -12,12 +11,11 @@ import { getUpdates } from '@/services/provider'
 import { latestUpdates } from '@/utils/collection'
 
 /**
- * 首页（Phase 6.2.2 六段结构）：
- * S1 Hero（生态定位+双 CTA）→ S2 Ecosystem Overview（产品轨道）→
- * S3 Product Stories（三 Featured 叙事）→ S4 Builder Story（建设线索）→
- * S5 Updates（生态动态+博客 Devlog 循环）→ S6 Footer。
- * ecosystem/journey 为本地事实数据（Phase 6.2.1），暂直读；
- * services/updates 走 provider 边界（CMS 双源不变）。
+ * 首页五段结构：S1 Hero（生态定位+双 CTA）→ S2 Ecosystem Overview（产品轨道）→
+ * S3 Product Stories（三 Featured 叙事）→ S4 Updates（生态动态）→ S5 Footer。
+ * 原「建设历程」段（ADR 计数/测试基线等开发者内容）已按面向用户原则移除
+ * （用户边界审查 2026-09-30）；ecosystem 为本地事实数据，services/updates
+ * 走 provider 边界（CMS 双源不变）。
  */
 
 // Async setup + Suspense: vite-ssg awaits these during prerendering, so the
@@ -45,10 +43,6 @@ useScrollReveal(root)
 
       <section class="section home-section cv-auto" :aria-label="t.home.story.eyebrow">
         <ProductStories />
-      </section>
-
-      <section class="section home-section cv-auto" :aria-label="t.home.journey.title">
-        <BuilderJourney />
       </section>
 
       <section class="section home-section cv-auto" :aria-label="t.home.updates.title">

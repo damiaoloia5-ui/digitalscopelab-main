@@ -23,8 +23,8 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
       enUS: 'The brand portal: discover and enter every product.',
     },
     description: {
-      zhCN: 'DigitalScopeLab 的入口门户——产品矩阵、建设动态与生态导航均在此汇聚。总站不引用子项目代码，对子产品的认知只来自配置契约。',
-      enUS: 'The entry point of DigitalScopeLab — the product matrix, build updates, and ecosystem navigation live here. The portal never imports product code; its knowledge of products comes solely from config contracts.',
+      zhCN: 'DigitalScopeLab 的入口门户——在这里一眼看全所有产品，产品矩阵、建设动态与各产品入口都汇聚于此。',
+      enUS: 'The entry point of DigitalScopeLab — see every product at a glance; the product matrix, build updates, and every product entrance live here.',
     },
     status: 'live',
     // MAIN-SELF-CTA-01（Plan C）：总站自引用外链已移除——首页生态区不再对
@@ -46,8 +46,8 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
       enUS: 'Independent tech publishing: long-term ownership of your writing.',
     },
     description: {
-      zhCN: '个人技术出版平台——Markdown 一等公民、双源内容仓库、为十年后的读者排版。',
-      enUS: 'A personal technical publishing platform — Markdown-first, dual-source content, typeset for readers ten years from now.',
+      zhCN: '深度技术长文与开发日志——排版讲究、内容长期归属，为认真的读者而写。',
+      enUS: 'In-depth technical articles and dev journals — careful typography, long-term ownership, written for serious readers.',
     },
     status: 'live',
     url: productUrls.blog,
@@ -60,36 +60,39 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
         enUS: 'Deep technical writing needs long-term ownership that no platform can take away — and typography worthy of the content.',
       },
       solution: {
-        zhCN: '自建出版平台：Markdown 一等公民 + Git/MySQL 双源内容仓库，发布链密码学签名。',
-        enUS: 'A self-built publishing platform: Markdown-first with a dual-source Git/MySQL content repository and a cryptographically signed publish pipeline.',
+        zhCN: '自己的出版平台：内容永久归属作者，全文随时可读，历史版本可回看，发布内容经完整性校验。',
+        enUS: 'A publishing platform of its own: your content stays yours forever, every article is always readable, past versions remain reviewable, and published content is integrity-checked.',
       },
       capabilities: [
         {
-          zhCN: 'Shiki 双主题代码块：行号、区间高亮、一键复制',
-          enUS: 'Shiki dual-theme code blocks: line numbers, range highlights, one-click copy',
+          zhCN: '双主题代码高亮：行号、区间高亮、一键复制',
+          enUS: 'Dual-theme code highlighting: line numbers, range highlights, one-click copy',
         },
         {
-          zhCN: 'Mermaid 图表与 KaTeX 数学公式原生渲染',
-          enUS: 'Native Mermaid diagrams and KaTeX math rendering',
+          zhCN: '图表与数学公式原生渲染，文章可连载成系列',
+          enUS: 'Native diagrams and math rendering, with serialized article series',
         },
         {
-          zhCN: '系列化连载、修订历史与草稿→发布状态机',
-          enUS: 'Serialized series, revision history, and a draft→publish state machine',
+          zhCN: '修订历史完整保留，从草稿到发布全程可回溯',
+          enUS: 'Full revision history — every step from draft to publish stays traceable',
         },
         {
-          zhCN: '双语站点框架：内容级独立、诚实空态、不机器假翻译',
-          enUS: 'Bilingual framework: locale-honest content and empty states, never machine-faked translations',
+          zhCN: '中文英文双语并行：各自完整成文，不做机器假翻译',
+          enUS: 'Truly bilingual: complete Chinese and English editions, never machine-faked translations',
         },
       ],
       techNotes: [
-        { zhCN: 'Next.js 16 纯静态生成（SSG）', enUS: 'Next.js 16 fully static (SSG)' },
         {
-          zhCN: '发布链 HMAC-SHA256 签名 + 时间戳防重放',
-          enUS: 'HMAC-SHA256 signed publish pipeline with replay protection',
+          zhCN: '全站静态化，打开即读、秒开加载',
+          enUS: 'Fully static pages — instant loads everywhere',
         },
         {
-          zhCN: 'Authoring v1.1 · 已有 9 篇真实长文',
-          enUS: 'Authoring v1.1 · 9 real long-form posts published',
+          zhCN: '发布内容带完整性签名，可验证未被篡改',
+          enUS: 'Published content carries integrity signatures — verifiably unaltered',
+        },
+        {
+          zhCN: '已发布 9 篇长文，持续更新中',
+          enUS: '9 long-form articles published and counting',
         },
       ],
     },
@@ -117,8 +120,8 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
         enUS: 'Structural and behavioral diagrams are placed by hand — slow and inconsistent; generic whiteboard tools do not understand software engineering semantics.',
       },
       solution: {
-        zhCN: '确定性解析引擎：输入 SQL / Java / 领域脚本，一键生成语义正确的图，再以避障布局与手绘编辑器精修。',
-        enUS: 'A deterministic parsing engine: feed in SQL, Java, or domain scripts to generate semantically correct diagrams, then refine with obstacle-aware layout and a hand-editing canvas.',
+        zhCN: '输入 SQL、Java 或领域脚本，一键生成正确的图；自动排好版后，仍可用手绘级编辑器自由精修。',
+        enUS: 'Feed in SQL, Java, or domain scripts and generate correct diagrams in one click; after auto-layout, refine freely on a hand-editing canvas.',
       },
       capabilities: [
         {
@@ -126,27 +129,27 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
           enUS: "10 diagram types: ER (crow's foot + Chen notation), UML class/sequence/use-case/activity, DFD, architecture, flowchart, functional structure",
         },
         {
-          zhCN: '确定性生成而非 AI 黑盒——同样输入永远同样输出',
-          enUS: 'Deterministic generation, not an AI black box — same input, same output, every time',
+          zhCN: '生成结果稳定可靠——同样的输入永远得到同样的图，可放心用于文档与交付',
+          enUS: 'Reliable, reproducible output — the same input always produces the same diagram, safe for docs and deliverables',
         },
         {
-          zhCN: '避障正交路由 + ELK 自动布局，含零重叠几何断言测试',
-          enUS: 'Obstacle-aware orthogonal routing + ELK auto-layout, backed by zero-overlap geometric tests',
+          zhCN: '一键自动排版：连线不交叉、图形不重叠，之后仍可自由拖拽调整',
+          enUS: 'One-click auto layout: no crossing lines, no overlapping shapes — then adjust freely by hand',
         },
         {
-          zhCN: '本地草稿优先（IndexedDB），登录后可选云端保存；导出 SVG / PNG / JSON',
-          enUS: 'Local-first drafts (IndexedDB) with optional cloud sync; export to SVG / PNG / JSON',
+          zhCN: '草稿自动保存在本机，不怕误关；登录后可云端同步；支持导出 SVG / PNG 图片',
+          enUS: 'Drafts auto-save on your device; optional cloud sync after sign-in; export as SVG / PNG images',
         },
       ],
       techNotes: [
-        { zhCN: 'v0.12.1 · 自 2025-06 持续演进', enUS: 'v0.12.1 · evolving since 2025-06' },
+        { zhCN: '自 2025 年 6 月起持续更新', enUS: 'Continuously updated since June 2025' },
         {
-          zhCN: '221 项领域测试（解析/布局/导出全链）',
-          enUS: '221 domain tests across parsing, layout, and export',
+          zhCN: '解析、排版与导出经过数百个真实用例验证',
+          enUS: 'Parsing, layout, and export verified against hundreds of real-world cases',
         },
         {
-          zhCN: '三级校验（错误/警告/信息）内建于编辑器',
-          enUS: 'Three-level validation (error/warning/info) built into the editor',
+          zhCN: '输入即时校验，问题当场提示，不把错误留到导出后',
+          enUS: 'Instant input validation — issues are flagged on the spot, not after export',
         },
       ],
     },
@@ -197,16 +200,16 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
       ],
       techNotes: [
         {
-          zhCN: 'M0–M6 里程碑完成 · MVP+ 已达成',
-          enUS: 'Milestones M0–M6 complete · MVP+ achieved',
+          zhCN: '已上线 · 每日自动更新情报与简报',
+          enUS: 'Live · intelligence and briefs update automatically every day',
         },
         {
-          zhCN: 'AI 成本与审计基建就绪（Token 预算/调用审计）',
-          enUS: 'AI cost and audit infrastructure in place (token budgets, call auditing)',
+          zhCN: 'AI 与人工内容明确分层，来源可信度透明标注',
+          enUS: 'AI and human content clearly separated, source credibility labeled openly',
         },
         {
-          zhCN: '核心管线已完成 · 暂未公开上线',
-          enUS: 'Core pipeline complete · not yet publicly launched',
+          zhCN: '正在公开上线中，欢迎体验',
+          enUS: 'Rolling out publicly now — welcome to try it',
         },
       ],
     },

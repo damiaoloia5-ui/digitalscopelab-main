@@ -4,9 +4,9 @@ import SectionHeader from '@/components/common/SectionHeader.vue'
 import { useI18n } from '@/locales'
 
 /**
- * About DigitalScopeLab（Phase 6.2.4）：讲实验室本身——为什么创建、构建理念、
- * 工程原则与长期方向。反虚构纪律：不出现公司规模/用户数/商业成绩；
- * 全部事实（ADR 计数、测试基线、安全机制）与各仓现状同步维护。
+ * About DigitalScopeLab：讲给用户听——为什么创建、产品理念与长期方向。
+ * 用户边界审查（2026-09-30）：工程原则/技术栈注脚等开发者内容已移除；
+ * 反虚构纪律保持：不出现公司规模/用户数/商业成绩。
  */
 const { t } = useI18n()
 </script>
@@ -27,30 +27,13 @@ const { t } = useI18n()
     </section>
 
     <section class="section about__block" :aria-label="t.about.philosophyTitle">
-      <SectionHeader
-        :eyebrow="t.about.philosophyEyebrow"
-        :title="t.about.philosophyTitle"
-      />
+      <SectionHeader :eyebrow="t.about.philosophyEyebrow" :title="t.about.philosophyTitle" />
       <ul class="about__principles">
         <li v-for="item in t.about.philosophy" :key="item.label">
           <span class="mono-label about__principle-label">{{ item.label }}</span>
           <p>{{ item.desc }}</p>
         </li>
       </ul>
-    </section>
-
-    <section class="section about__block" :aria-label="t.about.engineeringTitle">
-      <SectionHeader
-        :eyebrow="t.about.engineeringEyebrow"
-        :title="t.about.engineeringTitle"
-      />
-      <ul class="about__principles">
-        <li v-for="item in t.about.engineering" :key="item.label">
-          <span class="mono-label about__principle-label">{{ item.label }}</span>
-          <p>{{ item.desc }}</p>
-        </li>
-      </ul>
-      <p class="mono-label about__stack-note">{{ t.about.stackNote }}</p>
     </section>
 
     <section class="section about__block" :aria-label="t.about.directionTitle">
@@ -110,13 +93,6 @@ const { t } = useI18n()
   max-width: 64ch;
   color: var(--text-secondary);
   font-size: var(--fs-body-s);
-}
-
-.about__stack-note {
-  margin-top: var(--space-6);
-  padding-top: var(--space-4);
-  border-top: 1px dashed var(--border);
-  color: var(--text-tertiary);
 }
 
 .about__directions {

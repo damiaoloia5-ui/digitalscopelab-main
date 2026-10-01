@@ -80,7 +80,7 @@ export const enUS = {
       problemLabel: 'Problem',
       solutionLabel: 'Solution',
       capabilitiesLabel: 'Capabilities',
-      techNotesLabel: 'Tech Notes',
+      techNotesLabel: 'Details & assurances',
       readStory: 'Explore',
       shotLabel: 'Captured from the live product',
       storyAltBlog: 'Article typography from the live Blog: heading, prose, and list hierarchy',
@@ -88,11 +88,6 @@ export const enUS = {
         'Output from the live Diagram app: ER entities generated from SQL (teachers / courses)',
       storyAltIntelligence:
         'Daily brief from the live Intelligence app: sections and judgment notes',
-    },
-    journey: {
-      eyebrow: 'The Build',
-      title: 'One builder, four threads',
-      desc: 'No hype-chasing, no feature-stuffing — architecture, AI engineering, developer tools, and open building advance in parallel.',
     },
     updates: {
       eyebrow: 'Latest Updates',
@@ -109,7 +104,7 @@ export const enUS = {
     positionLabel: 'Position',
     capabilitiesLabel: 'Capabilities',
     roadmapLabel: 'Planned directions',
-    techNotesLabel: 'Tech notes',
+    techNotesLabel: 'Details & assurances',
     ctaByProduct: {
       blog: 'Read the Blog',
       diagram: 'Open the Workbench',
@@ -124,8 +119,8 @@ export const enUS = {
   },
   toolsPage: {
     eyebrow: 'Developer Tools',
-    title: 'Tools · Planned',
-    desc: 'DigitalScope Tools is a planned collection of practical developer utilities: everything runs locally in your browser — no backend, and your data never leaves your machine. This page publishes the roadmap; once the first tools ship, it becomes the live tool matrix.',
+    title: 'Tools · Developer Toolbox',
+    desc: 'Eight everyday developer tools: JSON, JWT, Base64, UUID, Regex, Markdown, Timestamp, and Cron. Everything runs locally in your browser — open and use, your input never leaves your device.',
     principlesTitle: 'Principles',
     principles: [
       { label: 'Runs locally', desc: 'All computation happens in the browser — open and use.' },
@@ -150,74 +145,55 @@ export const enUS = {
     eyebrow: 'The Lab',
     title: 'About DigitalScopeLab',
     intro:
-      'DigitalScopeLab is an independent software lab: one person working with AI, building and operating a family of self-owned technical products for the long run. This is not a company page — there are no team-size, user-count, or business numbers to boast, only software being built and the methods behind it.',
+      'DigitalScopeLab is a family of independently operated online products: diagramming, writing, technology intelligence, and practical utilities. This is not a company page — no team sizes or business numbers to boast, only products you can use right now, and a promise to keep maintaining them seriously for the long run.',
     whyEyebrow: 'Origin',
     whyTitle: 'Why it exists',
     whyP1:
       'It started with a simple need: the tools you use every day should be yours. Diagramming that feels right, writing with long-term ownership, an information feed with real signals — rather than entrusting all of it to platforms whose rules can change, build it yourself.',
     whyP2:
-      'So the choice was to build an ecosystem: every product in its own repository, deployed and evolving independently, connected only through contracts (HTTP and content formats). Slower — but every step stands on its own foundation.',
+      'So here they are: every product has its own address and runs on its own — an update or outage in one never spills into another. Slower — but every step stands on its own foundation.',
     philosophyEyebrow: 'Philosophy',
-    philosophyTitle: 'How we build',
+    philosophyTitle: 'Product principles',
     philosophy: [
       {
-        label: 'Independence first',
-        desc: 'Every product deploys on its own domain with independent upgrades and failure isolation.',
+        label: 'Runs on its own',
+        desc: 'Every product lives at its own address, runs independently, and is always available.',
       },
       {
-        label: 'Connected by contracts',
-        desc: 'Products talk over HTTP and content contracts — never by importing each other\u2019s code.',
+        label: 'Your data stays yours',
+        desc: 'Utilities run entirely in your browser; your writing belongs to you, permanently.',
       },
       {
-        label: 'Static first',
-        desc: 'Stay fully static unless a backend is truly needed; architect the seams before you need them.',
+        label: 'Nothing fake',
+        desc: 'Features that are not live simply do not appear; Chinese and English are each complete in their own right.',
       },
       {
-        label: 'Configuration driven',
-        desc: 'One config entry per service; data and presentation stay separate.',
+        label: 'Maintained for the long run',
+        desc: 'No hype-chasing, no feature-stuffing — build it well, then keep maintaining it.',
       },
     ],
-    engineeringEyebrow: 'Engineering',
-    engineeringTitle: 'Engineering principles',
-    engineering: [
-      {
-        label: 'Decisions on record',
-        desc: 'Major architecture changes start with an ADR — 27 decision records in the lineage, all readable.',
-      },
-      {
-        label: 'Tests as spec',
-        desc: '797 ecosystem tests form the release baseline; every change must pass green.',
-      },
-      {
-        label: 'Security built in',
-        desc: 'Argon2id password hashing, HMAC-signed publish pipelines, envelope encryption, and key rotation are part of the architecture.',
-      },
-      {
-        label: 'Bilingual honesty',
-        desc: 'Chinese and English fully correspond — no machine-faked translations, no placeholder links.',
-      },
-    ],
-    stackNote:
-      'Portal stack: Vue 3 · TypeScript strict · vite-ssg · native CSS design system · Nginx, fully static',
     directionEyebrow: 'Direction',
     directionTitle: 'Long-term direction',
     directionDesc: 'Built for long-run evolution, not for scale.',
     directions: [
       {
         label: 'Diagram',
-        desc: 'From beta toward a production-ready software engineering diagramming platform.',
+        desc: 'Make software-engineering diagramming as natural as writing a document.',
       },
       { label: 'Blog', desc: 'Long-form publishing — typeset for readers ten years from now.' },
       {
         label: 'Intelligence',
-        desc: 'Core pipeline complete; public launch and continuous operation come next.',
+        desc: 'One tech brief worth trusting, every single day.',
       },
       {
         label: 'Tools',
-        desc: 'Land the first batch of SQL / JSON / encoding utilities, all running locally.',
+        desc: 'Handy utilities that just work — all running locally.',
       },
     ],
     // D5: contact block omitted — restored when a real channel exists
+    // User-boundary review (2026-09-30): the former "Engineering principles" block and
+    // the stack note (ADRs / test counts / Argon2id / Vue · vite-ssg) were developer
+    // content and have been removed per the user-facing principle.
   },
   notFound: {
     code: 'Error 404',

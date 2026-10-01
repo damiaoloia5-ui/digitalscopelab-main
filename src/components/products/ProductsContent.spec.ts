@@ -60,7 +60,7 @@ describe('ProductsContent（产品生态目录）', () => {
     const wrapper = await mountAt('/products')
     const text = wrapper.text()
     expect(text).toContain('核心能力')
-    expect(text).toContain('技术注脚')
+    expect(text).toContain('细节与保障')
     expect(text).toContain('规划方向')
     // story 能力条目真实来自配置（抽 diagram 首条）
     const diagram = ecosystem.find((e) => e.id === 'diagram')
@@ -79,7 +79,7 @@ describe('ProductsContent（产品生态目录）', () => {
   it('英文路由渲染英文目录（标签/无入口/规划方向）', async () => {
     const wrapper = await mountAt('/en/products')
     const text = wrapper.text()
-    for (const label of ['Capabilities', 'Tech notes', 'Planned directions']) {
+    for (const label of ['Capabilities', 'Details & assurances', 'Planned directions']) {
       expect(text).toContain(label)
     }
     expect(text).toContain('Product Catalog')

@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest'
 import { ecosystem } from './ecosystem'
 import { toLocalEcoUrl } from './eco-local'
 import { PRODUCTION_PRODUCT_URLS } from './product-urls'
-import { journey } from './journey'
 import type { EcosystemStatus, LocalizedText } from '@/types'
 
 /**
@@ -16,10 +15,7 @@ import type { EcosystemStatus, LocalizedText } from '@/types'
 const STATUSES: readonly EcosystemStatus[] = ['live', 'beta', 'alpha', 'planned']
 /** 允许集合：生产登记值 ∪ 同值的 localhost 映射 */
 const ALLOWED_URLS = new Set<string>(
-  Object.values(PRODUCTION_PRODUCT_URLS).flatMap((url) => [
-    url,
-    toLocalEcoUrl(url, 'localhost'),
-  ]),
+  Object.values(PRODUCTION_PRODUCT_URLS).flatMap((url) => [url, toLocalEcoUrl(url, 'localhost')]),
 )
 const EXPECTED_IDS = ['main', 'blog', 'diagram', 'intelligence', 'tools'] as const
 const FEATURED_WITH_STORY = ['diagram', 'blog', 'intelligence'] as const
@@ -97,30 +93,6 @@ describe('ecosystem config invariants（Phase 6.2.1）', () => {
     for (const entry of ecosystem) {
       expect(entry.since).toMatch(/^\d{4}-\d{2}$/)
       expect(entry.since <= now).toBe(true)
-    }
-  })
-})
-
-describe('journey config invariants（Phase 6.2.1）', () => {
-  it('四条线索固定且唯一', () => {
-    expect(journey.map((track) => track.id)).toEqual([
-      'architecture',
-      'ai',
-      'devtools',
-      'openbuild',
-    ])
-  })
-
-  it('每条线索双语完整并携带真实计数', () => {
-    for (const track of journey) {
-      expectLocalized(track.title, `journey[${track.id}].title`)
-      expectLocalized(track.description, `journey[${track.id}].description`)
-      expect(track.facts.length).toBeGreaterThanOrEqual(2)
-      expect(track.facts.length).toBeLessThanOrEqual(4)
-      for (const fact of track.facts) {
-        expect(fact.value.trim().length).toBeGreaterThan(0)
-        expectLocalized(fact.label, `journey[${track.id}].facts`)
-      }
     }
   })
 })
