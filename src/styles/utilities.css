@@ -170,9 +170,10 @@ html.js .reveal[data-reveal='blur'].is-revealed {
   --shadow-lift: 0 2px 6px rgb(25 26 28 / 6%), 0 18px 40px -16px rgb(25 26 28 / 18%);
 }
 
-/* 路由切换：轻微上移淡入 */
-.route-enter-active,
-.route-leave-active {
+/* 路由切换：轻微上移淡入。
+   白屏锁死修复（人工查验）：仅进场相位——无离场过渡即无 out-in 等待链，
+   旧页瞬时卸载、新页 180ms 上移淡入（与后台 admin-theme.css 同方案） */
+.route-enter-active {
   transition:
     opacity 0.18s var(--ease),
     transform 0.18s var(--ease);
@@ -181,10 +182,6 @@ html.js .reveal[data-reveal='blur'].is-revealed {
 .route-enter-from {
   opacity: 0;
   transform: translate3d(0, 6px, 0);
-}
-
-.route-leave-to {
-  opacity: 0;
 }
 
 /* 卡片悬停提升（组件卡片类上叠加阴影与浮起） */
