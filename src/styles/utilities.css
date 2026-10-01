@@ -50,18 +50,20 @@ html.js .reveal.is-revealed {
   transition-delay: 0;
 }
 
-/* ---- 入场变体（上线前人工查验 #3：动效多元化，非清一色上浮淡入） ---- */
-
-html.js .reveal[data-reveal='left'] {
+/* ---- 入场变体（上线前人工查验 #3：动效多元化，非清一色上浮淡入） ----
+   变体只定义「入场前」状态：一律 :not(.is-revealed) 限定——与 .is-revealed
+   的 transform:none 复位避免特异度平手（查验 #1 复盘：曾因平手后写获胜，
+   行永久卡在 ±32px 偏移造成错位/越界）。 */
+html.js .reveal:not(.is-revealed)[data-reveal='left'] {
   transform: translateX(-32px);
 }
-html.js .reveal[data-reveal='right'] {
+html.js .reveal:not(.is-revealed)[data-reveal='right'] {
   transform: translateX(32px);
 }
-html.js .reveal[data-reveal='scale'] {
+html.js .reveal:not(.is-revealed)[data-reveal='scale'] {
   transform: scale(0.92) translateY(8px);
 }
-html.js .reveal[data-reveal='blur'] {
+html.js .reveal:not(.is-revealed)[data-reveal='blur'] {
   transform: none;
   filter: blur(12px);
 }

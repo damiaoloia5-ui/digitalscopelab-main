@@ -307,7 +307,7 @@ const members = computed(() =>
    Phase 6.6.4：主成员行 hover 时片段轻微上浮（可感知的链接预反馈） */
 .eco-overview__fragment {
   margin: 0;
-  max-width: 460px;
+  max-width: min(100%, 480px);
 }
 
 .eco-overview__fragment img {
@@ -389,21 +389,23 @@ const members = computed(() =>
 }
 
 @media (min-width: 1024px) {
+  /* 查验 #1：侧栏与片段不再写死像素区间——clamp 随视口伸缩，
+     任何窗口宽度下不越界、不挤压正文 */
   .eco-overview__node {
-    grid-template-columns: 24px minmax(0, 1fr) 260px;
+    grid-template-columns: 24px minmax(0, 1fr) clamp(200px, 22vw, 280px);
     gap: var(--space-4) var(--space-8);
     padding-block: var(--space-7);
   }
 
   /* 主成员正文：描述与片段并排（描述左、片段右），开放分栏而非盒子 */
   .eco-overview__node--primary .eco-overview__body {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    grid-template-columns: minmax(0, 1fr) clamp(220px, 26vw, 340px);
     gap: var(--space-8);
     align-items: start;
   }
 
   .eco-overview__fragment {
-    max-width: 300px;
+    max-width: 100%;
     justify-self: end;
   }
 

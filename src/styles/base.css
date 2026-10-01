@@ -24,6 +24,8 @@ body {
   line-height: var(--lh-relaxed);
   color: var(--text-primary);
   background: var(--bg);
+  /* 入场位移变体（±32px 滑入）在揭示前不产生横向滚动条 */
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   transition:
     background-color var(--dur-base) var(--ease),
