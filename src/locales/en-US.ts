@@ -102,7 +102,7 @@ export const enUS = {
   products: {
     eyebrow: 'Product Ecosystem',
     title: 'Product Catalog',
-    desc: 'The four product directions of DigitalScopeLab — diagramming, publishing, intelligence, and tools. Each product deploys and evolves independently; entry status is labeled honestly, and nothing unreleased gets a link.',
+    desc: 'The five product directions of DigitalScopeLab — diagramming, publishing, intelligence, tools, and exam training. Each product deploys and evolves independently; entry status is labeled honestly, and nothing unreleased gets a link.',
     memberUnit: 'members',
     positionLabel: 'Position',
     capabilitiesLabel: 'Capabilities',
@@ -117,7 +117,7 @@ export const enUS = {
     ctaFallback: 'Learn more',
     noEntry: 'In development',
     tocEyebrow: 'Catalog',
-    tocTitle: 'Four directions, one page',
+    tocTitle: 'Five directions, one page',
     tocDesc: 'Jump to any product section below.',
   },
   toolsPage: {

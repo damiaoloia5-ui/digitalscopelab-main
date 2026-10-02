@@ -127,10 +127,10 @@ export interface ProductStory {
   techNotes: LocalizedText[]
 }
 
-/** Ecosystem Overview 条目（首页 S2 五产品一图流的数据源） */
+/** Ecosystem Overview 条目（首页 S2 生态一图流的数据源） */
 export interface EcosystemEntry {
-  /** kebab-case 唯一，与生态事实对应：main/blog/diagram/intelligence/tools */
-  id: 'main' | 'blog' | 'diagram' | 'intelligence' | 'tools'
+  /** kebab-case 唯一，与生态事实对应：main/blog/diagram/intelligence/tools/yanxi */
+  id: 'main' | 'blog' | 'diagram' | 'intelligence' | 'tools' | 'yanxi'
   /** 品牌名（不本地化） */
   name: string
   shortName: string

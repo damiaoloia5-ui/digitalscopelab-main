@@ -4,9 +4,9 @@ import { productUrls } from '@/config/product-urls'
 /**
  * Ecosystem Overview 数据（Phase 6.2.1 Content Foundation）。
  *
- * 首页 S2「五产品一图流」与 S3「Featured Products」的单一数据源。
+ * 首页 S2「生态一图流」与 S3「Featured Products」的单一数据源。
  * 纪律（ecosystem.spec.ts 强制）：
- * - 五条目固定覆盖 main/blog/diagram/intelligence/tools；
+ * - 条目固定覆盖 main/blog/diagram/intelligence/tools/yanxi；
  * - url 未上线一律 null（禁止假链接；域名为 DOMAIN_PLAN 登记值）；
  * - status 诚实反映研发成熟度（live=可访问门户自身 / beta=功能完整迭代中 /
  *   alpha=MVP 达成 / planned=规划中）；
@@ -250,5 +250,24 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
         enUS: 'Regex, timestamp, cron, and other daily engineering utilities',
       },
     ],
+  },
+  {
+    id: 'yanxi',
+    name: '研析 YanXi',
+    shortName: 'YanXi',
+    tagline: {
+      zhCN: '考研真题智能训练：把真题练成实力。',
+      enUS: 'Smart training on real exam papers for postgraduate candidates.',
+    },
+    description: {
+      zhCN: '以历年考研真题为核心资产的智能训练平台——真题题库、专项训练、随机组卷、错题复习与能力画像，配 AI 解析与人工审核的批改管线。建设中，尚未上线。',
+      enUS: 'An intelligent training platform built on real past papers — a question bank, targeted drills, randomized mock assembly, wrong-question review, and ability profiling, with an AI-assisted, human-reviewed grading pipeline. In build; not yet launched.',
+    },
+    // 功能完备（staging 就绪）但未部署上线 → beta + url null（上线时切换 url 并转 live）
+    status: 'beta',
+    url: null,
+    category: 'product',
+    since: '2026-09',
+    icon: 'graduation-cap',
   },
 ])

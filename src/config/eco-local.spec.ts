@@ -13,6 +13,10 @@ describe('eco-local（本地评审生态 URL 重写）', () => {
     expect(toLocalEcoUrl('https://tools.digitalscopelab.com', 'localhost')).toBe(
       `http://localhost:${LOCAL_ECO_PORTS.tools}`,
     )
+    // 研析本地实例 = staging 栈 Nginx 单入口（:80）
+    expect(toLocalEcoUrl('https://yanxi.digitalscopelab.com', 'localhost')).toBe(
+      `http://localhost:${LOCAL_ECO_PORTS.yanxi}`,
+    )
   })
 
   it('diagram 域名按路径分流：/editor/* → 3601，其余 → 3600（保留路径）', () => {

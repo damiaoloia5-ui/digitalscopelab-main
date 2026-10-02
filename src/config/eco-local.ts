@@ -19,6 +19,8 @@ export const LOCAL_ECO_PORTS = {
   tools: 5176,
   admin: 5180,
   api: 3010,
+  // 研析本地实例 = staging 栈 Nginx 单入口（scripts/staging-up.sh，:80）
+  yanxi: 80,
 } as const
 
 interface EcoHostMapping {
@@ -37,6 +39,7 @@ const HOST_MAP: Readonly<Record<string, EcoHostMapping>> = {
   },
   'intelligence.digitalscopelab.com': { port: LOCAL_ECO_PORTS.intelligence },
   'tools.digitalscopelab.com': { port: LOCAL_ECO_PORTS.tools },
+  'yanxi.digitalscopelab.com': { port: LOCAL_ECO_PORTS.yanxi },
   'admin.digitalscopelab.com': { port: LOCAL_ECO_PORTS.admin },
   'api.digitalscopelab.com': { port: LOCAL_ECO_PORTS.api },
 }

@@ -97,7 +97,7 @@ export const zhCN = {
   products: {
     eyebrow: '产品生态',
     title: '产品目录',
-    desc: 'DigitalScopeLab 的四个产品方向——制图、出版、情报与工具。每个产品独立部署、独立演进；入口状态如实标注，未上线不出链接。',
+    desc: 'DigitalScopeLab 的五个产品方向——制图、出版、情报、工具与真题训练。每个产品独立部署、独立演进；入口状态如实标注，未上线不出链接。',
     memberUnit: '个成员',
     positionLabel: '定位',
     capabilitiesLabel: '核心能力',
@@ -113,7 +113,7 @@ export const zhCN = {
     ctaFallback: '了解产品',
     noEntry: '建设中',
     tocEyebrow: '目录',
-    tocTitle: '四个方向，一页纵览',
+    tocTitle: '五个方向，一页纵览',
     tocDesc: '点击跳转到对应产品章节。',
   },
   toolsPage: {
