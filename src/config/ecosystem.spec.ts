@@ -8,7 +8,7 @@ import type { EcosystemStatus, LocalizedText } from '@/types'
 /**
  * Phase 6.2.1 Content Foundation 不变式：
  * 生态条目诚实建模（main/blog/diagram/intelligence/tools/yanxi）、
- * Featured 三产品 Story 完整、Builder Story 事实结构完整。
+ * Featured 四产品 Story 完整（YanXi 接入轮扩席）、Builder Story 事实结构完整。
  * Round-2 起：URL 允许「生产登记值」或其「本地评审映射」（jsdom 运行于
  * localhost，singleton 会被映射——生产行为由 product-urls.spec 显式覆盖）。
  */
@@ -19,7 +19,7 @@ const ALLOWED_URLS = new Set<string>(
   Object.values(PRODUCTION_PRODUCT_URLS).flatMap((url) => [url, toLocalEcoUrl(url, 'localhost')]),
 )
 const EXPECTED_IDS = ['main', 'blog', 'diagram', 'intelligence', 'tools', 'yanxi'] as const
-const FEATURED_WITH_STORY = ['diagram', 'blog', 'intelligence'] as const
+const FEATURED_WITH_STORY = ['diagram', 'blog', 'intelligence', 'yanxi'] as const
 
 function expectLocalized(text: LocalizedText, context: string): void {
   expect(text.zhCN.trim().length, `${context} zhCN`).toBeGreaterThan(0)
@@ -50,7 +50,7 @@ describe('ecosystem config invariants（Phase 6.2.1）', () => {
     }
   })
 
-  it('Featured 三产品必带完整 Story（问题/方案/能力/技术注脚）', () => {
+  it('Featured 四产品必带完整 Story（问题/方案/能力/技术注脚）', () => {
     for (const id of FEATURED_WITH_STORY) {
       const entry = ecosystem.find((e) => e.id === id)
       expect(entry, `缺少 ${id}`).toBeDefined()
@@ -71,16 +71,16 @@ describe('ecosystem config invariants（Phase 6.2.1）', () => {
     }
   })
 
-  it('非 Featured 成员不携带 story（叙事聚焦三产品）', () => {
+  it('非 Featured 成员不携带 story（叙事聚焦 Featured 产品）', () => {
     const nonFeatured = ecosystem.filter((e) => !FEATURED_WITH_STORY.includes(e.id as never))
     for (const entry of nonFeatured) {
       expect(entry.story).toBeUndefined()
     }
   })
 
-  it('roadmap 仅面向未上线成员且方向已登记（Phase 6.2.4）', () => {
+  it('roadmap 仅面向无 story 的成员且方向已登记（Phase 6.2.4）', () => {
     const withRoadmap = ecosystem.filter((e) => e.roadmap !== undefined)
-    // tools 是唯一无 story 的未上线成员，也是目录页规划方向的合法载体
+    // tools 是唯一无 story 的规划载体（YanXi 接入轮后 tools 已上线但仍无 story）
     expect(withRoadmap.map((e) => e.id)).toEqual(['tools'])
     const roadmap = withRoadmap[0]?.roadmap ?? []
     expect(roadmap.length).toBeGreaterThanOrEqual(3)

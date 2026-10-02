@@ -5,7 +5,8 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 import ProductStories from './ProductStories.vue'
 import { ecosystem } from '@/config/ecosystem'
 
-/** Phase 6.2.2 S3：产品故事渲染契约（三 Featured、叙事四段、诚实 CTA） */
+/** Phase 6.2.2 S3：产品故事渲染契约（四 Featured、叙事四段、诚实 CTA）
+    YanXi 接入轮（0.13）：Featured 从三个扩为四个 */
 
 const FEATURED = ecosystem.filter((entry) => entry.story !== undefined)
 
@@ -20,13 +21,14 @@ async function mountAt(path: string) {
 }
 
 describe('ProductStories', () => {
-  it('恰好三个 Featured 故事区块', async () => {
+  it('恰好四个 Featured 故事区块', async () => {
     const wrapper = await mountAt('/')
-    expect(wrapper.findAll('.story')).toHaveLength(3)
+    expect(wrapper.findAll('.story')).toHaveLength(4)
     expect(FEATURED.map((entry) => entry.name)).toEqual([
       'DigitalScope Blog',
       'DigitalScope Diagram',
       'DigitalScope Intelligence',
+      '研析 YanXi',
     ])
   })
 
@@ -44,18 +46,18 @@ describe('ProductStories', () => {
     }
   })
 
-  it('诚实 CTA：三个 Featured（Blog/Diagram/Intelligence）均有外链按钮', async () => {
+  it('诚实 CTA：四个 Featured 均有外链按钮', async () => {
     const wrapper = await mountAt('/')
     const buttons = wrapper.findAllComponents({ name: 'BaseButton' })
     const external = buttons.filter((button) => button.props('href') !== undefined)
-    expect(external).toHaveLength(3)
+    expect(external).toHaveLength(4)
   })
 
   /** Phase 6.6.2：每个故事一张真实产品界面视觉 + 本地化 alt + 来源标注 */
   it('每个故事渲染真实界面视觉（图片 + alt + 真实界面标注）', async () => {
     const wrapper = await mountAt('/')
     const images = wrapper.findAll('.story__visual img')
-    expect(images).toHaveLength(3)
+    expect(images).toHaveLength(4)
     for (const image of images) {
       expect(image.attributes('src')).toMatch(/^\/brand\/story-.+\.webp$/)
       expect(image.attributes('alt')).toBeTruthy()

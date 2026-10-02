@@ -70,11 +70,11 @@ describe('ProductsContent（产品生态目录）', () => {
     expect(text).toContain(tools?.roadmap?.[0]?.zhCN ?? '')
   })
 
-  it('状态徽章来自数据：live 成员「已上线」，未上线 yanxi「测试版」', async () => {
+  it('状态徽章来自数据：全员 live 渲染', async () => {
     const wrapper = await mountAt('/products')
     expect(wrapper.text()).toContain('已上线')
-    expect(wrapper.text()).toContain('测试版')
-    // 诚实枚举边界：当前没有内测版/规划中成员
+    // 诚实枚举边界：当前没有测试版/内测版/规划中成员
+    expect(wrapper.text()).not.toContain('测试版')
     expect(wrapper.text()).not.toContain('内测版')
     expect(wrapper.text()).not.toContain('规划中')
   })

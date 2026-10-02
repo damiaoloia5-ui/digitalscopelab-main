@@ -69,6 +69,7 @@ export const enUS = {
         diagram: 'Open the Workbench',
         intelligence: 'Explore Trends',
         tools: 'Use the Tools',
+        yanxi: 'Start Training',
       },
       ctaFallback: 'Learn more',
       ctaMain: 'Browse the matrix',
@@ -77,6 +78,7 @@ export const enUS = {
       overviewAltDiagram: 'Diagram workbench: ER model generated from SQL',
       overviewAltIntelligence: 'Intelligence dashboard',
       overviewAltTools: 'Tools home: eight developer utilities',
+      overviewAltYanxi: 'YanXi practice page: real exam question with answer card',
     },
     story: {
       eyebrow: 'Featured Products',
@@ -91,6 +93,7 @@ export const enUS = {
         'Output from the live Diagram app: ER entities generated from SQL (teachers / courses)',
       storyAltIntelligence:
         'Daily brief from the live Intelligence app: sections and judgment notes',
+      storyAltYanxi: 'Practice page from the live YanXi app: exam question with answer card',
     },
     updates: {
       eyebrow: 'Latest Updates',
@@ -113,6 +116,7 @@ export const enUS = {
       diagram: 'Open the Workbench',
       intelligence: 'Explore Trends',
       tools: 'Use the Tools',
+      yanxi: 'Start Training',
     },
     ctaFallback: 'Learn more',
     noEntry: 'In development',

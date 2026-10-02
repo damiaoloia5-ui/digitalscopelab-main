@@ -11,8 +11,8 @@ import type { EcosystemEntry } from '@/types'
 /**
  * 生态总览（Phase 6.2.2 S2 / 6.6.3 去板块化）：
  * 左轨贯穿连接五个成员，但打破完全同构——
- * Blog / Diagram / Intelligence 为主成员（大字级 + 真实界面片段），
- * Main / Tools 为辅助成员（单行轻文本，无描述无视觉）。
+ * Blog / Diagram / Intelligence / Tools / YanXi 为主成员（大字级 + 真实界面片段），
+ * Main 为辅助成员（单行轻文本，无描述无视觉）。
  * 反卡片网格：以行、轨道、留白与内容层级组织信息；
  * 状态/入口全部来自数据，未上线（url=null）只给「建设中」静态标注。
  */
@@ -22,7 +22,8 @@ const isPrimary = (entry: EcosystemEntry) =>
   entry.id === 'blog' ||
   entry.id === 'diagram' ||
   entry.id === 'intelligence' ||
-  entry.id === 'tools'
+  entry.id === 'tools' ||
+  entry.id === 'yanxi'
 
 /** MAIN-CTA-LANG：按产品取具体动作 CTA（main/tools 等无专属动作者走 fallback） */
 function ctaOf(entry: EcosystemEntry): string {
@@ -39,7 +40,11 @@ const FRAGMENTS: Record<
     width: number
     height: number
     altKey:
-      'overviewAltBlog' | 'overviewAltDiagram' | 'overviewAltIntelligence' | 'overviewAltTools'
+      | 'overviewAltBlog'
+      | 'overviewAltDiagram'
+      | 'overviewAltIntelligence'
+      | 'overviewAltTools'
+      | 'overviewAltYanxi'
   }
 > = {
   blog: {
@@ -65,6 +70,12 @@ const FRAGMENTS: Record<
     width: 1080,
     height: 675,
     altKey: 'overviewAltTools',
+  },
+  yanxi: {
+    src: '/brand/overview-yanxi.webp',
+    width: 1280,
+    height: 800,
+    altKey: 'overviewAltYanxi',
   },
 }
 

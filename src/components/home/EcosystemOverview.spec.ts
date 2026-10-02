@@ -42,17 +42,16 @@ describe('EcosystemOverview', () => {
     const internal = links.find((l) => l.attributes('href') === '/products')
     expect(internal).toBeDefined()
     expect(internal?.text()).toContain('查看产品矩阵')
-    // 未上线成员（yanxi beta，url=null）渲染「建设中」静默标注——反假链接纪律
+    // 全员上线（2026-10-02 研析正式公开）：无「建设中」静默标注
     const muted = wrapper.findAll('.eco-overview__enter--muted')
-    expect(muted).toHaveLength(1)
-    expect(muted[0]?.text()).toContain('建设中')
+    expect(muted).toHaveLength(0)
   })
 
-  it('状态徽章来自数据：live 成员渲染「已上线」，未上线 yanxi 渲染「测试版」', async () => {
+  it('状态徽章来自数据：上线态全员 live 渲染中文标签', async () => {
     const wrapper = await mountAt('/')
     expect(wrapper.text()).toContain('已上线')
-    expect(wrapper.text()).toContain('测试版')
-    // 诚实枚举边界：当前没有内测版/规划中成员
+    // 诚实枚举边界：当前没有测试版/内测版/规划中成员
+    expect(wrapper.text()).not.toContain('测试版')
     expect(wrapper.text()).not.toContain('内测版')
     expect(wrapper.text()).not.toContain('规划中')
   })

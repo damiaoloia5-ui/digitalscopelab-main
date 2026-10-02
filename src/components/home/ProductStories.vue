@@ -9,10 +9,10 @@ import { useI18n } from '@/locales'
 import type { EcosystemEntry, ProductStory } from '@/types'
 
 /**
- * 产品故事（Phase 6.2.2 S3 / 6.6.2 视觉升级）：三个 Featured 产品的
+ * 产品故事（Phase 6.2.2 S3 / 6.6.2 视觉升级）：四个 Featured 产品的
  * 纵向大区块叙事——问题 → 方案 → 能力 → 技术注脚，交替左右构图。
  * 每个故事配一张真实产品界面视觉（phase66 截图裁切），以同一版式系统
- * 呈现三种性格：Blog=纸面、Diagram=画布、Intelligence=终端。
+ * 呈现不同性格：Blog=纸面、Diagram=画布、Intelligence=终端、YanXi=答题卡。
  */
 const { t, lt } = useI18n()
 
@@ -22,15 +22,24 @@ const featured = computed(() =>
   ),
 )
 
-const ctaLabelFor = (entry: EcosystemEntry): string =>
-  entry.id === 'blog' ? t.value.cta.readBlog : t.value.home.story.readStory
+const ctaLabelFor = (entry: EcosystemEntry): string => {
+  if (entry.id === 'blog') return t.value.cta.readBlog
+  const ecoCta = (t.value.home.ecosystem.ctaByProduct as Record<string, string | undefined>)[
+    entry.id
+  ]
+  return ecoCta ?? t.value.home.story.readStory
+}
 
 /** 真实界面视觉：图片与性格化边框按产品映射（图片来源 phase66 实拍截取） */
 interface StoryVisual {
   src: string
   width: number
   height: number
-  altKey: 'storyAltBlog' | 'storyAltDiagram' | 'storyAltIntelligence'
+  altKey:
+    | 'storyAltBlog'
+    | 'storyAltDiagram'
+    | 'storyAltIntelligence'
+    | 'storyAltYanxi'
   tag: string
 }
 
@@ -55,6 +64,13 @@ const visuals: Record<string, StoryVisual> = {
     height: 555,
     altKey: 'storyAltIntelligence',
     tag: 'Signals · Terminal',
+  },
+  yanxi: {
+    src: '/brand/story-yanxi.webp',
+    width: 1000,
+    height: 527,
+    altKey: 'storyAltYanxi',
+    tag: 'Exam · Answer Card',
   },
 }
 </script>
@@ -335,6 +351,29 @@ const visuals: Record<string, StoryVisual> = {
 .story__visual--intelligence img {
   border-radius: var(--radius-sm) var(--radius-sm) 2px 2px;
   filter: drop-shadow(0 10px 26px rgb(25 26 28 / 0.13));
+}
+
+/* YanXi = 答题卡：纸面卡片，左侧竖规线 + 细边 + 轻投影（题目卷面感） */
+.story__visual--yanxi {
+  padding: 0;
+}
+
+.story__visual--yanxi::before {
+  content: '';
+  position: absolute;
+  top: var(--space-2);
+  bottom: var(--space-5);
+  left: calc(-1 * var(--space-4));
+  width: 3px;
+  border-radius: var(--radius-full);
+  background: var(--accent-fill);
+}
+
+.story__visual--yanxi img {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
 }
 
 @media (min-width: 1024px) {

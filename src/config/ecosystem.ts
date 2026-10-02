@@ -263,11 +263,53 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
       zhCN: '以历年考研真题为核心资产的智能训练平台——真题题库、专项训练、随机组卷、错题复习与能力画像，配 AI 解析与人工审核的批改管线。建设中，尚未上线。',
       enUS: 'An intelligent training platform built on real past papers — a question bank, targeted drills, randomized mock assembly, wrong-question review, and ability profiling, with an AI-assisted, human-reviewed grading pipeline. In build; not yet launched.',
     },
-    // 功能完备（staging 就绪）但未部署上线 → beta + url null（上线时切换 url 并转 live）
-    status: 'beta',
-    url: null,
+    // 已上线（2026-10-02 正式公开，ADR-029 上线闸门执行完毕）
+    status: 'live',
+    url: productUrls.yanxi,
     category: 'product',
     since: '2026-09',
     icon: 'graduation-cap',
+    story: {
+      problem: {
+        zhCN: '考研真题散落各处、版本质量参差；通用刷题工具不懂真题——没有原卷级题库、没有逐题批改，更没有基于错题的复习闭环。',
+        enUS: 'Past exam papers are scattered and inconsistent; generic drill tools do not understand real exams — no paper-grade question bank, no per-question grading, and no wrong-answer review loop.',
+      },
+      solution: {
+        zhCN: '以历年真题为核心资产的原卷级题库：自动采集与 OCR 入库、人工审核发布，配合专项训练、随机组卷、SM-2 错题复习与掌握度画像。',
+        enUS: 'A paper-grade question bank built on real past exams: automated ingestion with OCR, human-reviewed publishing, targeted drills, randomized assembly, SM-2 wrong-question review, and mastery profiling.',
+      },
+      capabilities: [
+        {
+          zhCN: '原卷级真题库：自动采集 → OCR 公式保真 → 人工审核发布',
+          enUS: 'Paper-grade question bank: automated ingestion → OCR with formula fidelity → human review',
+        },
+        {
+          zhCN: '专项训练：考试 → 学科 → 章节 → 知识点逐层击破',
+          enUS: 'Targeted drills: exam → subject → chapter → knowledge point, layer by layer',
+        },
+        {
+          zhCN: '随机组卷 + 反记忆洗牌：防背题、防手熟',
+          enUS: 'Randomized assembly with anti-memorization shuffling',
+        },
+        {
+          zhCN: '错题闭环：自动建档、错因标注、SM-2 间隔复习',
+          enUS: 'Wrong-question loop: auto-archiving, error tagging, SM-2 spaced review',
+        },
+      ],
+      techNotes: [
+        {
+          zhCN: 'AI 解析与批改管线可插拔，内容发布全程人工把关',
+          enUS: 'Pluggable AI explanation and grading pipeline; every release is human-reviewed',
+        },
+        {
+          zhCN: '四端同步：网页、管理台、移动 App 与桌面端',
+          enUS: 'Four clients in sync: web, admin console, mobile app, and desktop',
+        },
+        {
+          zhCN: '真题按卷归档溯源，答案与来源双重校验',
+          enUS: 'Papers archived with provenance; answers and sources dual-checked',
+        },
+      ],
+    },
   },
 ])

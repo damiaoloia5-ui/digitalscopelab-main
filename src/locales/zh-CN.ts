@@ -66,6 +66,7 @@ export const zhCN = {
         diagram: '打开工作台',
         intelligence: '查看趋势',
         tools: '使用工具',
+        yanxi: '开始训练',
       },
       ctaFallback: '了解产品',
       ctaMain: '查看产品矩阵',
@@ -74,6 +75,7 @@ export const zhCN = {
       overviewAltDiagram: 'Diagram 工作台实拍：SQL 生成五表 ER 图',
       overviewAltIntelligence: 'Intelligence 情报面板实拍',
       overviewAltTools: 'Tools 工具箱首页实拍：八件开发者工具',
+      overviewAltYanxi: '研析训练页实拍：真题作答与答题卡',
     },
     story: {
       eyebrow: '重点产品',
@@ -86,6 +88,7 @@ export const zhCN = {
       storyAltBlog: 'Blog 长文排版实录：文章标题、正文与列表层次',
       storyAltDiagram: 'Diagram 输出实录：SQL 生成的 ER 实体关系图（teachers / courses）',
       storyAltIntelligence: 'Intelligence 每日简报实录：标题段落与判断要点',
+      storyAltYanxi: '研析训练页实录：真题作答与答题卡',
     },
     updates: {
       eyebrow: '最新动态',
@@ -109,6 +112,7 @@ export const zhCN = {
       diagram: '打开工作台',
       intelligence: '查看趋势',
       tools: '使用工具',
+      yanxi: '开始训练',
     },
     ctaFallback: '了解产品',
     noEntry: '建设中',
