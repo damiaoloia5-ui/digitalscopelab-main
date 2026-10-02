@@ -3,6 +3,9 @@
  * 品牌名与行业术语保持原文（DigitalScopeLab、ER Diagram、Chen Notation、SQL…）。
  */
 export const zhCN = {
+  notice: {
+    close: '关闭公告',
+  },
   a11y: {
     skipToContent: '跳到主要内容',
     primaryNav: '主导航',

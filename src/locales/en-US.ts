@@ -5,6 +5,9 @@
 import type { LocaleSchema } from './zh-CN'
 
 export const enUS = {
+  notice: {
+    close: 'Dismiss notice',
+  },
   a11y: {
     skipToContent: 'Skip to content',
     primaryNav: 'Primary',
