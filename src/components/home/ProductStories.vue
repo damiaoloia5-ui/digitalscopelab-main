@@ -35,11 +35,7 @@ interface StoryVisual {
   src: string
   width: number
   height: number
-  altKey:
-    | 'storyAltBlog'
-    | 'storyAltDiagram'
-    | 'storyAltIntelligence'
-    | 'storyAltYanxi'
+  altKey: 'storyAltBlog' | 'storyAltDiagram' | 'storyAltIntelligence' | 'storyAltYanxi'
   tag: string
 }
 

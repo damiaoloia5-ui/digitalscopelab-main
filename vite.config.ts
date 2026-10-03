@@ -18,7 +18,8 @@ function fontPreload(): Plugin {
       handler(html, ctx) {
         if (ctx.bundle === undefined) return html
         const fontFile = Object.keys(ctx.bundle).find(
-          (name) => name.startsWith('assets/') && name.endsWith('.woff2') && name.includes('inter-latin'),
+          (name) =>
+            name.startsWith('assets/') && name.endsWith('.woff2') && name.includes('inter-latin'),
         )
         if (fontFile === undefined) return html
         return html.replace(

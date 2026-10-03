@@ -19,6 +19,7 @@ export interface ProductUrlEnv {
   VITE_INTELLIGENCE_URL?: string | undefined
   VITE_TOOLS_URL?: string | undefined
   VITE_YANXI_URL?: string | undefined
+  VITE_OPEN_URL?: string | undefined
 }
 
 export interface ProductUrls {
@@ -28,6 +29,7 @@ export interface ProductUrls {
   intelligence: string
   tools: string
   yanxi: string
+  open: string
 }
 
 /** 生产缺省（DOMAIN_PLAN 登记值；与 ecosystem/updates 原硬编码一致） */
@@ -38,6 +40,7 @@ export const PRODUCTION_PRODUCT_URLS: Readonly<ProductUrls> = Object.freeze({
   intelligence: 'https://intelligence.digitalscopelab.com',
   tools: 'https://tools.digitalscopelab.com',
   yanxi: 'https://yanxi.digitalscopelab.com',
+  open: 'https://open.digitalscopelab.com',
 })
 
 function normalize(value: string | undefined, fallback: string): string {
@@ -63,6 +66,7 @@ export function resolveProductUrls(
     intelligence: normalize(env.VITE_INTELLIGENCE_URL, PRODUCTION_PRODUCT_URLS.intelligence),
     tools: normalize(env.VITE_TOOLS_URL, PRODUCTION_PRODUCT_URLS.tools),
     yanxi: normalize(env.VITE_YANXI_URL, PRODUCTION_PRODUCT_URLS.yanxi),
+    open: normalize(env.VITE_OPEN_URL, PRODUCTION_PRODUCT_URLS.open),
   })
   return Object.freeze({
     main: toLocalEcoUrl(resolved.main, hostname),
@@ -71,6 +75,7 @@ export function resolveProductUrls(
     intelligence: toLocalEcoUrl(resolved.intelligence, hostname),
     tools: toLocalEcoUrl(resolved.tools, hostname),
     yanxi: toLocalEcoUrl(resolved.yanxi, hostname),
+    open: toLocalEcoUrl(resolved.open, hostname),
   })
 }
 

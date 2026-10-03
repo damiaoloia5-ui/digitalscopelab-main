@@ -13,10 +13,7 @@ describe('resolveProductUrls', () => {
   it('空 env + 生产页面 → 生产缺省（与 DOMAIN_PLAN 登记值一致）', () => {
     expect(resolveProductUrls({}, PROD_HOST)).toEqual(PRODUCTION_PRODUCT_URLS)
     expect(
-      resolveProductUrls(
-        { VITE_BLOG_URL: '   ', VITE_DIAGRAM_URL: undefined },
-        PROD_HOST,
-      ),
+      resolveProductUrls({ VITE_BLOG_URL: '   ', VITE_DIAGRAM_URL: undefined }, PROD_HOST),
     ).toEqual(PRODUCTION_PRODUCT_URLS)
   })
 

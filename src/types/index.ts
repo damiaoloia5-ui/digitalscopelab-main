@@ -110,7 +110,8 @@ export interface ServiceStatusInfo {
 export type EcosystemStatus = 'live' | 'beta' | 'alpha' | 'planned'
 
 /** 生态条目品类（比 ServiceCategory 更贴近叙事层） */
-export type EcosystemCategory = 'portal' | 'product' | 'publication' | 'intelligence' | 'tools'
+export type EcosystemCategory =
+  'portal' | 'product' | 'publication' | 'intelligence' | 'tools' | 'hub'
 
 /**
  * Product Story（首页 S3 / 产品页复用）：问题 → 解决方案 → 核心能力 → 技术注脚。
@@ -129,8 +130,8 @@ export interface ProductStory {
 
 /** Ecosystem Overview 条目（首页 S2 生态一图流的数据源） */
 export interface EcosystemEntry {
-  /** kebab-case 唯一，与生态事实对应：main/blog/diagram/intelligence/tools/yanxi */
-  id: 'main' | 'blog' | 'diagram' | 'intelligence' | 'tools' | 'yanxi'
+  /** kebab-case 唯一，与生态事实对应：main/blog/diagram/intelligence/tools/yanxi/open */
+  id: 'main' | 'blog' | 'diagram' | 'intelligence' | 'tools' | 'yanxi' | 'open'
   /** 品牌名（不本地化） */
   name: string
   shortName: string

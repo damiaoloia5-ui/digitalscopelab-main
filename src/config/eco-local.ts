@@ -17,6 +17,7 @@ export const LOCAL_ECO_PORTS = {
   diagramEditor: 3601,
   intelligence: 3300,
   tools: 5176,
+  open: 3700,
   admin: 5180,
   api: 3010,
   // 研析本地实例 = staging 栈 Nginx 单入口（scripts/staging-up.sh，:80）
@@ -40,6 +41,7 @@ const HOST_MAP: Readonly<Record<string, EcoHostMapping>> = {
   'intelligence.digitalscopelab.com': { port: LOCAL_ECO_PORTS.intelligence },
   'tools.digitalscopelab.com': { port: LOCAL_ECO_PORTS.tools },
   'yanxi.digitalscopelab.com': { port: LOCAL_ECO_PORTS.yanxi },
+  'open.digitalscopelab.com': { port: LOCAL_ECO_PORTS.open },
   'admin.digitalscopelab.com': { port: LOCAL_ECO_PORTS.admin },
   'api.digitalscopelab.com': { port: LOCAL_ECO_PORTS.api },
 }
@@ -64,9 +66,10 @@ export function toLocalEcoUrl(url: string, hostname: string): string {
   }
   const mapping = HOST_MAP[parsed.hostname]
   if (mapping === undefined) return url
-  const port = mapping.editorSplit === true && parsed.pathname.startsWith('/editor')
-    ? LOCAL_ECO_PORTS.diagramEditor
-    : mapping.port
+  const port =
+    mapping.editorSplit === true && parsed.pathname.startsWith('/editor')
+      ? LOCAL_ECO_PORTS.diagramEditor
+      : mapping.port
   // 本地评审地址 = localhost + 评审端口（保留原 hostname 会 DNS 到生产 IP）
   const origin = `http://localhost:${port}`
   if (parsed.pathname === '/' && parsed.search === '' && parsed.hash === '') return origin

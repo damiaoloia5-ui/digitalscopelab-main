@@ -7,6 +7,20 @@ import { productUrls } from '@/config/product-urls'
  */
 export const updates: readonly UpdateEntry[] = Object.freeze([
   {
+    id: 'u-2026-10-03-open-kickoff',
+    date: '2026-10-03',
+    type: 'announcement',
+    title: {
+      zhCN: '开源台 DigitalScope Open 启动开发',
+      enUS: 'DigitalScope Open development kicked off',
+    },
+    summary: {
+      zhCN: '个人开源发布台立项：自研小工具与实验项目的介绍、源码浏览与多版本安装包下载（附 sha256 校验），域名定为 open.digitalscopelab.com，后台并入统一 Admin。',
+      enUS: 'A personal release hub is underway: write-ups, browsable source, and versioned package downloads with sha256 checksums for my own tools and experiments. Domain set to open.digitalscopelab.com; management lands in the unified Admin.',
+    },
+    serviceId: 'open',
+  },
+  {
     id: 'u-2026-09-14-experience-refresh',
     date: '2026-09-14',
     type: 'release',

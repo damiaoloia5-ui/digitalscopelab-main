@@ -12,7 +12,7 @@ vi.mock('@unhead/vue', async (importOriginal) => {
   return { ...actual, useHead: vi.fn() }
 })
 
-const CATALOG_IDS = ['blog', 'diagram', 'intelligence', 'tools', 'yanxi'] as const
+const CATALOG_IDS = ['blog', 'diagram', 'intelligence', 'tools', 'yanxi', 'open'] as const
 
 async function mountAt(path: string) {
   const router = createRouter({
@@ -27,7 +27,7 @@ async function mountAt(path: string) {
 }
 
 describe('ProductsContent（产品生态目录）', () => {
-  it('渲染五个产品分区与目录索引；总站自身不列入', async () => {
+  it('渲染六个产品分区与目录索引；总站自身不列入', async () => {
     const wrapper = await mountAt('/products')
     const articles = wrapper.findAll('article.catalog__product')
     expect(articles.map((a) => a.attributes('id'))).toEqual([...CATALOG_IDS])
@@ -70,11 +70,11 @@ describe('ProductsContent（产品生态目录）', () => {
     expect(text).toContain(tools?.roadmap?.[0]?.zhCN ?? '')
   })
 
-  it('状态徽章来自数据：全员 live 渲染', async () => {
+  it('状态徽章来自数据：live 主标签 + open 的 beta 标签', async () => {
     const wrapper = await mountAt('/products')
     expect(wrapper.text()).toContain('已上线')
-    // 诚实枚举边界：当前没有测试版/内测版/规划中成员
-    expect(wrapper.text()).not.toContain('测试版')
+    // open（ADR-030）上线前为 beta：诚实渲染测试版；无内测版/规划中成员
+    expect(wrapper.text()).toContain('测试版')
     expect(wrapper.text()).not.toContain('内测版')
     expect(wrapper.text()).not.toContain('规划中')
   })

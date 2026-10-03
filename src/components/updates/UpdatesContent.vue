@@ -14,8 +14,7 @@ const entries = latestUpdates(updateList, updateList.length)
 
 // Phase 6.2.5：服务名映射切到 ecosystem（services 模型已收编）。
 // 历史条目可能引用非生态成员（如 devprompt 内部工具）——查不到则不显示标签。
-const nameOf = (serviceId?: string) =>
-  ecosystem.find((entry) => entry.id === serviceId)?.shortName
+const nameOf = (serviceId?: string) => ecosystem.find((entry) => entry.id === serviceId)?.shortName
 </script>
 
 <template>

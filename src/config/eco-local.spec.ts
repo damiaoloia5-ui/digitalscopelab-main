@@ -20,9 +20,9 @@ describe('eco-local（本地评审生态 URL 重写）', () => {
   })
 
   it('diagram 域名按路径分流：/editor/* → 3601，其余 → 3600（保留路径）', () => {
-    expect(toLocalEcoUrl('https://diagram.digitalscopelab.com/editor/diagram/flowchart', 'localhost')).toBe(
-      `http://localhost:${LOCAL_ECO_PORTS.diagramEditor}/editor/diagram/flowchart`,
-    )
+    expect(
+      toLocalEcoUrl('https://diagram.digitalscopelab.com/editor/diagram/flowchart', 'localhost'),
+    ).toBe(`http://localhost:${LOCAL_ECO_PORTS.diagramEditor}/editor/diagram/flowchart`)
     expect(toLocalEcoUrl('https://diagram.digitalscopelab.com/#modules', 'localhost')).toBe(
       `http://localhost:${LOCAL_ECO_PORTS.diagramLanding}/#modules`,
     )

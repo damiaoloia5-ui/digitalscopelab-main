@@ -18,7 +18,7 @@ async function mountAt(path: string) {
 }
 
 describe('EcosystemOverview', () => {
-  it('渲染全部六个生态成员（非卡片轨道行）', async () => {
+  it('渲染全部七个生态成员（非卡片轨道行）', async () => {
     const wrapper = await mountAt('/')
     const names = wrapper.findAll('.eco-overview__name')
     expect(names).toHaveLength(ecosystem.length)
@@ -42,16 +42,16 @@ describe('EcosystemOverview', () => {
     const internal = links.find((l) => l.attributes('href') === '/products')
     expect(internal).toBeDefined()
     expect(internal?.text()).toContain('查看产品矩阵')
-    // 全员上线（2026-10-02 研析正式公开）：无「建设中」静默标注
+    // open 未上线（ADR-030 上线闸门）：恰 1 个「建设中」静默标注
     const muted = wrapper.findAll('.eco-overview__enter--muted')
-    expect(muted).toHaveLength(0)
+    expect(muted).toHaveLength(1)
   })
 
-  it('状态徽章来自数据：上线态全员 live 渲染中文标签', async () => {
+  it('状态徽章来自数据：live 主标签 + open 的 beta 标签', async () => {
     const wrapper = await mountAt('/')
     expect(wrapper.text()).toContain('已上线')
-    // 诚实枚举边界：当前没有测试版/内测版/规划中成员
-    expect(wrapper.text()).not.toContain('测试版')
+    // open（ADR-030）上线前为 beta：诚实渲染测试版；无内测版/规划中成员
+    expect(wrapper.text()).toContain('测试版')
     expect(wrapper.text()).not.toContain('内测版')
     expect(wrapper.text()).not.toContain('规划中')
   })

@@ -22,7 +22,13 @@ const blogUrl = ecosystem.find((entry) => entry.id === 'blog')?.url ?? undefined
           {{ t.cta.exploreProducts }}
         </BaseButton>
       </div>
-      <a v-if="blogUrl" :href="blogUrl" class="not-found__blog" target="_blank" rel="noopener noreferrer">
+      <a
+        v-if="blogUrl"
+        :href="blogUrl"
+        class="not-found__blog"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {{ t.cta.readBlog }} ↗
       </a>
     </section>

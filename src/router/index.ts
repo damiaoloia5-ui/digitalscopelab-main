@@ -39,10 +39,8 @@ const PAGES: readonly PageDefinition[] = [
     component: () => import('@/views/ProductsView.vue'),
     title: { zhCN: '产品目录', enUS: 'Product Catalog' },
     description: {
-      zhCN:
-        'DigitalScopeLab 产品生态目录：Diagram、Blog、Intelligence 与 Tools——定位、核心能力与入口状态一页纵览，未上线不出链接。',
-      enUS:
-        'The DigitalScopeLab product catalog: Diagram, Blog, Intelligence, and Tools — positioning, capabilities, and honest entry status on one page. Nothing unreleased gets a link.',
+      zhCN: 'DigitalScopeLab 产品生态目录：Diagram、Blog、Intelligence 与 Tools——定位、核心能力与入口状态一页纵览，未上线不出链接。',
+      enUS: 'The DigitalScopeLab product catalog: Diagram, Blog, Intelligence, and Tools — positioning, capabilities, and honest entry status on one page. Nothing unreleased gets a link.',
     },
   },
   {
@@ -52,10 +50,8 @@ const PAGES: readonly PageDefinition[] = [
     component: () => import('@/views/ToolsView.vue'),
     title: { zhCN: '工具 · 规划中', enUS: 'Tools · Planned' },
     description: {
-      zhCN:
-        'DigitalScope Tools 规划与路线图：SQL、JSON、编码转换与开发者效率工具，全部本地运行、无后端、数据不出本机。',
-      enUS:
-        'The DigitalScope Tools roadmap: SQL, JSON, encoding, and developer utilities — all planned to run locally with no backend and no data leaving your machine.',
+      zhCN: 'DigitalScope Tools 规划与路线图：SQL、JSON、编码转换与开发者效率工具，全部本地运行、无后端、数据不出本机。',
+      enUS: 'The DigitalScope Tools roadmap: SQL, JSON, encoding, and developer utilities — all planned to run locally with no backend and no data leaving your machine.',
     },
   },
   {
@@ -76,10 +72,8 @@ const PAGES: readonly PageDefinition[] = [
     component: () => import('@/views/AboutView.vue'),
     title: { zhCN: '关于', enUS: 'About' },
     description: {
-      zhCN:
-        '关于 DigitalScopeLab：一间独立软件实验室——为什么自建生态、构建理念、工程原则与长期方向。',
-      enUS:
-        'About DigitalScopeLab: an independent software lab — why the ecosystem is self-built, how it is built, its engineering principles, and its long-term direction.',
+      zhCN: '关于 DigitalScopeLab：一间独立软件实验室——为什么自建生态、构建理念、工程原则与长期方向。',
+      enUS: 'About DigitalScopeLab: an independent software lab — why the ecosystem is self-built, how it is built, its engineering principles, and its long-term direction.',
     },
   },
 ]

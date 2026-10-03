@@ -60,7 +60,9 @@ describe('updates config invariants', () => {
     const known = new Set<string>(ecosystem.map((e) => e.id))
     for (const entry of updates) {
       if (entry.serviceId === undefined) continue
-      expect(known.has(entry.serviceId), `updates[${entry.id}].serviceId=${entry.serviceId}`).toBe(true)
+      expect(known.has(entry.serviceId), `updates[${entry.id}].serviceId=${entry.serviceId}`).toBe(
+        true,
+      )
     }
   })
 

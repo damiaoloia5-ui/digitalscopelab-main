@@ -6,7 +6,7 @@ import { productUrls } from '@/config/product-urls'
  *
  * 首页 S2「生态一图流」与 S3「Featured Products」的单一数据源。
  * 纪律（ecosystem.spec.ts 强制）：
- * - 条目固定覆盖 main/blog/diagram/intelligence/tools/yanxi；
+ * - 条目固定覆盖 main/blog/diagram/intelligence/tools/yanxi/open；
  * - url 未上线一律 null（禁止假链接；域名为 DOMAIN_PLAN 登记值）；
  * - status 诚实反映研发成熟度（live=可访问门户自身 / beta=功能完整迭代中 /
  *   alpha=MVP 达成 / planned=规划中）；
@@ -311,5 +311,24 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
         },
       ],
     },
+  },
+  {
+    id: 'open',
+    name: 'DigitalScope Open',
+    shortName: 'Open',
+    tagline: {
+      zhCN: '自研小项目的开源发布台：源码可读、哈希可验、下载即用。',
+      enUS: 'Release hub for my own projects: readable source, verifiable hashes, instant downloads.',
+    },
+    description: {
+      zhCN: '个人开源发布台——只发布作者本人编写的小工具与实验项目：双语介绍、源码在线浏览、多版本发行与安装包下载，每个文件附 sha256 校验值。建设中，尚未上线。',
+      enUS: 'A personal release hub — only the author\u2019s own tools and experiments: bilingual write-ups, browsable source, versioned releases with downloadable packages, each file carrying its sha256. In build; not yet launched.',
+    },
+    // ADR-030 上线闸门：部署完成后一行翻 url: productUrls.open + status 'live'
+    status: 'beta',
+    url: null,
+    category: 'hub',
+    since: '2026-10',
+    icon: 'package-open',
   },
 ])

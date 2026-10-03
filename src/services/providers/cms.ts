@@ -146,7 +146,9 @@ function toService(entry: CmsService): ServiceItem {
     featured: entry.featured,
     ...(entry.highlights !== null ? { highlights: entry.highlights } : {}),
     ...(entry.since !== null ? { since: entry.since } : {}),
-    ...(entry.visibility !== undefined ? { visibility: entry.visibility as ServiceItem['visibility'] } : {}),
+    ...(entry.visibility !== undefined
+      ? { visibility: entry.visibility as ServiceItem['visibility'] }
+      : {}),
     order: entry.order,
   }
 }
@@ -202,7 +204,9 @@ export async function loadCmsContent(): Promise<CmsContent> {
       group: tool.groupId as ToolGroupId,
       status: tool.status as ServiceStatus,
       tagline: tool.tagline,
-      ...(tool.visibility !== undefined ? { visibility: tool.visibility as ToolItem['visibility'] } : {}),
+      ...(tool.visibility !== undefined
+        ? { visibility: tool.visibility as ToolItem['visibility'] }
+        : {}),
     })),
     updates: bundle.updates.map((update) => ({
       id: update.id,

@@ -30,8 +30,12 @@ describe('resolveCmsEndpoint', () => {
   })
 
   it('拒绝 userinfo（https://user@...）', () => {
-    expect(() => resolveCmsEndpoint(`https://user@${'api.digitalscopelab.com'}`)).toThrow('userinfo')
-    expect(() => resolveCmsEndpoint('https://api.digitalscopelab.com:443@sneaky.example.com')).toThrow()
+    expect(() => resolveCmsEndpoint(`https://user@${'api.digitalscopelab.com'}`)).toThrow(
+      'userinfo',
+    )
+    expect(() =>
+      resolveCmsEndpoint('https://api.digitalscopelab.com:443@sneaky.example.com'),
+    ).toThrow()
   })
 
   it('拒绝 http 形式的生产 host（明文降级）', () => {
@@ -39,7 +43,12 @@ describe('resolveCmsEndpoint', () => {
   })
 
   it('拒绝非 http(s) scheme（file/data/javascript/ws）', () => {
-    for (const url of ['file:///etc/passwd', 'data:text/html,x', 'javascript:alert(1)', 'ws://x/y']) {
+    for (const url of [
+      'file:///etc/passwd',
+      'data:text/html,x',
+      'javascript:alert(1)',
+      'ws://x/y',
+    ]) {
       expect(() => resolveCmsEndpoint(url), url).toThrow()
     }
   })

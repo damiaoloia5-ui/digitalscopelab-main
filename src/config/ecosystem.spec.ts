@@ -7,7 +7,7 @@ import type { EcosystemStatus, LocalizedText } from '@/types'
 
 /**
  * Phase 6.2.1 Content Foundation 不变式：
- * 生态条目诚实建模（main/blog/diagram/intelligence/tools/yanxi）、
+ * 生态条目诚实建模（main/blog/diagram/intelligence/tools/yanxi/open）、
  * Featured 四产品 Story 完整（YanXi 接入轮扩席）、Builder Story 事实结构完整。
  * Round-2 起：URL 允许「生产登记值」或其「本地评审映射」（jsdom 运行于
  * localhost，singleton 会被映射——生产行为由 product-urls.spec 显式覆盖）。
@@ -18,7 +18,7 @@ const STATUSES: readonly EcosystemStatus[] = ['live', 'beta', 'alpha', 'planned'
 const ALLOWED_URLS = new Set<string>(
   Object.values(PRODUCTION_PRODUCT_URLS).flatMap((url) => [url, toLocalEcoUrl(url, 'localhost')]),
 )
-const EXPECTED_IDS = ['main', 'blog', 'diagram', 'intelligence', 'tools', 'yanxi'] as const
+const EXPECTED_IDS = ['main', 'blog', 'diagram', 'intelligence', 'tools', 'yanxi', 'open'] as const
 const FEATURED_WITH_STORY = ['diagram', 'blog', 'intelligence', 'yanxi'] as const
 
 function expectLocalized(text: LocalizedText, context: string): void {
@@ -27,7 +27,7 @@ function expectLocalized(text: LocalizedText, context: string): void {
 }
 
 describe('ecosystem config invariants（Phase 6.2.1）', () => {
-  it('覆盖且仅覆盖六个生态成员', () => {
+  it('覆盖且仅覆盖七个生态成员', () => {
     expect(ecosystem.map((entry) => entry.id)).toEqual([...EXPECTED_IDS])
   })
 
