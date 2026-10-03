@@ -17,7 +17,8 @@ export const LOCAL_ECO_PORTS = {
   diagramEditor: 3601,
   intelligence: 3300,
   tools: 5176,
-  open: 3700,
+  // open dev server（vite 5177；与 open-local-review.ps1 标准口一致——复查修复：曾登记 3700 与评审脚本脱节）
+  open: 5177,
   admin: 5180,
   api: 3010,
   // 研析本地实例 = staging 栈 Nginx 单入口（scripts/staging-up.sh，:80）
