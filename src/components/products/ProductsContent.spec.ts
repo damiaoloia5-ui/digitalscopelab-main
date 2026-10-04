@@ -70,11 +70,10 @@ describe('ProductsContent（产品生态目录）', () => {
     expect(text).toContain(tools?.roadmap?.[0]?.zhCN ?? '')
   })
 
-  it('状态徽章来自数据：live 主标签 + open 的 beta 标签', async () => {
+  it('状态徽章来自数据：七员全员 live（2026-10-04 open 翻转后）', async () => {
     const wrapper = await mountAt('/products')
     expect(wrapper.text()).toContain('已上线')
-    // open（ADR-030）上线前为 beta：诚实渲染测试版；无内测版/规划中成员
-    expect(wrapper.text()).toContain('测试版')
+    expect(wrapper.text()).not.toContain('测试版')
     expect(wrapper.text()).not.toContain('内测版')
     expect(wrapper.text()).not.toContain('规划中')
   })

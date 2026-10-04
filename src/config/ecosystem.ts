@@ -321,12 +321,12 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
       enUS: 'Release hub for my own projects: readable source, verifiable hashes, instant downloads.',
     },
     description: {
-      zhCN: '个人开源发布台——只发布作者本人编写的小工具与实验项目：双语介绍、源码在线浏览、多版本发行与安装包下载，每个文件附 sha256 校验值。建设中，尚未上线。',
-      enUS: 'A personal release hub — only the author\u2019s own tools and experiments: bilingual write-ups, browsable source, versioned releases with downloadable packages, each file carrying its sha256. In build; not yet launched.',
+      zhCN: '个人开源发布台——只发布作者本人编写的小工具与实验项目：双语介绍、源码在线浏览、多版本发行与安装包下载，每个文件附 sha256 校验值。项目内容持续上架中。',
+      enUS: 'A personal release hub — only the author\u2019s own tools and experiments: bilingual write-ups, browsable source, versioned releases with downloadable packages, each file carrying its sha256. Projects are being added over time.',
     },
-    // ADR-030 上线闸门：部署完成后一行翻 url: productUrls.open + status 'live'
-    status: 'beta',
-    url: null,
+    // ADR-030 上线闸门：2026-10-04 部署完成（HTTPS/下载链/webhook 全链路验证通过）
+    status: 'live',
+    url: productUrls.open,
     category: 'hub',
     since: '2026-10',
     icon: 'package-open',

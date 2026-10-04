@@ -42,16 +42,15 @@ describe('EcosystemOverview', () => {
     const internal = links.find((l) => l.attributes('href') === '/products')
     expect(internal).toBeDefined()
     expect(internal?.text()).toContain('查看产品矩阵')
-    // open 未上线（ADR-030 上线闸门）：恰 1 个「建设中」静默标注
+    // open 已上线（2026-10-04 翻转）：全员外链，无「建设中」静默标注
     const muted = wrapper.findAll('.eco-overview__enter--muted')
-    expect(muted).toHaveLength(1)
+    expect(muted).toHaveLength(0)
   })
 
-  it('状态徽章来自数据：live 主标签 + open 的 beta 标签', async () => {
+  it('状态徽章来自数据：七员全员 live（2026-10-04 open 翻转后）', async () => {
     const wrapper = await mountAt('/')
     expect(wrapper.text()).toContain('已上线')
-    // open（ADR-030）上线前为 beta：诚实渲染测试版；无内测版/规划中成员
-    expect(wrapper.text()).toContain('测试版')
+    expect(wrapper.text()).not.toContain('测试版')
     expect(wrapper.text()).not.toContain('内测版')
     expect(wrapper.text()).not.toContain('规划中')
   })
