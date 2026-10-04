@@ -20,6 +20,8 @@ const panel = ref<HTMLElement | null>(null)
 watch(
   () => props.open,
   async (open) => {
+    // SSG 预渲染每页都会以 immediate 触发一次本回调，Node 侧无 document
+    if (typeof document === 'undefined') return
     document.body.style.overflow = open ? 'hidden' : ''
     if (open) {
       await nextTick()

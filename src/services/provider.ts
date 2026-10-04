@@ -74,7 +74,17 @@ export async function getToolRoadmap(): Promise<{
 
 export async function getUpdates(): Promise<readonly UpdateEntry[]> {
   const cms = await resolveCmsContent()
-  return cms?.updates ?? updates
+  if (cms === null) return updates
+  // 纵深防御：服务端快照已过滤 HIDDEN 服务的动态；此处按同规则二次过滤，
+  // 保证未来任何一端疏漏都不会把未公开产品的更新渲染到公开时间线。
+  const publicServiceIds = new Set(
+    cms.services.filter(isPublic).map((service) => service.id),
+  )
+  return Object.freeze(
+    cms.updates.filter(
+      (update) => update.serviceId === undefined || publicServiceIds.has(update.serviceId),
+    ),
+  )
 }
 
 /** 诊断：当前构建实际使用的内容源（供构建日志与测试断言） */
