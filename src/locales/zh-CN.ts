@@ -58,8 +58,8 @@ export const zhCN = {
   home: {
     ecosystem: {
       eyebrow: '生态',
-      title: '一个生态，五个方向',
-      desc: '从品牌门户到制图、出版与情报——每个成员独立部署、独立演进，总站负责发现与连接。',
+      title: '一个生态，六个产品',
+      desc: '制图、出版、情报、工具、开源与真题训练——六件独立演进的产品，由一个总站发现与连接。',
       // MAIN-CTA-LANG（0.13 §13）：单字「进入」已消灭——按产品给具体动作文案
       ctaByProduct: {
         blog: '阅读博客',
@@ -67,14 +67,19 @@ export const zhCN = {
         intelligence: '查看趋势',
         tools: '使用工具',
         yanxi: '开始训练',
+        open: '浏览开源项目',
       },
       ctaFallback: '了解产品',
-      ctaMain: '查看产品矩阵',
       noEntry: '建设中',
+      // W1-C7 三分组标签与 Labs 诚实空态
+      groupProducts: '产品',
+      groupLearning: '学习',
+      groupLabs: '实验室',
+      labsEmpty: '实验项目筹备中——首批作品将通过 DigitalScope Open 发布，届时在此呈现。',
       overviewAltBlog: 'Blog 文章页实拍：正文排版与代码高亮',
       overviewAltDiagram: 'Diagram 工作台实拍：SQL 生成五表 ER 图',
       overviewAltIntelligence: 'Intelligence 情报面板实拍',
-      overviewAltTools: 'Tools 工具箱首页实拍：八件开发者工具',
+      overviewAltTools: 'Tools 工具箱首页实拍：开发者工具索引',
       overviewAltYanxi: '研析训练页实拍：真题作答与答题卡',
     },
     story: {
@@ -100,8 +105,8 @@ export const zhCN = {
   products: {
     eyebrow: '产品生态',
     title: '产品目录',
-    desc: 'DigitalScopeLab 的五个产品方向——制图、出版、情报、工具与真题训练。每个产品独立部署、独立演进；入口状态如实标注，未上线不出链接。',
-    memberUnit: '个成员',
+    desc: 'DigitalScopeLab 的六个产品——制图、出版、情报、工具、开源发布与真题训练。每个产品独立部署、独立演进；入口状态如实标注，未上线不出链接。',
+    memberUnit: '个产品',
     positionLabel: '定位',
     capabilitiesLabel: '核心能力',
     roadmapLabel: '规划方向',
@@ -117,13 +122,13 @@ export const zhCN = {
     ctaFallback: '了解产品',
     noEntry: '建设中',
     tocEyebrow: '目录',
-    tocTitle: '五个方向，一页纵览',
+    tocTitle: '六个产品，一页纵览',
     tocDesc: '点击跳转到对应产品章节。',
   },
   toolsPage: {
     eyebrow: '开发者工具',
     title: 'Tools · 开发者工具箱',
-    desc: '八个常用开发者工具：JSON、JWT、Base64、UUID、正则、Markdown、时间戳与 Cron。全部在浏览器本地运行，打开即用，输入内容不离开你的设备。',
+    desc: '十余个常用开发者工具：JSON、JWT、YAML、Base64、UUID、正则、哈希、Markdown、时间戳与 Cron 等。全部在浏览器本地运行，打开即用，输入内容不离开你的设备。',
     principlesTitle: '使用原则',
     principles: [
       { label: '本地运行', desc: '所有计算在浏览器内完成，打开即用。' },

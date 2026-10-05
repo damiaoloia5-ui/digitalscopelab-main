@@ -4,9 +4,11 @@ import { productUrls } from '@/config/product-urls'
 /**
  * Ecosystem Overview 数据（Phase 6.2.1 Content Foundation）。
  *
- * 首页 S2「生态一图流」与 S3「Featured Products」的单一数据源。
+ * 首页 S2「生态一图流」（W1-C7 起按 products/learning/labs 三分组渲染）
+ * 与 S3「Featured Products」的单一数据源。
  * 纪律（ecosystem.spec.ts 强制）：
- * - 条目固定覆盖 main/blog/diagram/intelligence/tools/yanxi/open；
+ * - 条目固定覆盖 blog/diagram/intelligence/tools/yanxi/open
+ *   （W1-C7：移除母品牌自引用条目 main——门户故事由 Hero 与区块导语承担）；
  * - url 未上线一律 null（禁止假链接；域名为 DOMAIN_PLAN 登记值）；
  * - status 诚实反映研发成熟度（live=可访问门户自身 / beta=功能完整迭代中 /
  *   alpha=MVP 达成 / planned=规划中）；
@@ -14,29 +16,6 @@ import { productUrls } from '@/config/product-urls'
  *   可被各仓既有事实支撑。
  */
 export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
-  {
-    id: 'main',
-    name: 'DigitalScopeLab',
-    shortName: 'Main',
-    tagline: {
-      zhCN: '生态品牌总站：发现与连接全部产品。',
-      enUS: 'The brand portal: discover and enter every product.',
-    },
-    description: {
-      zhCN: 'DigitalScopeLab 的入口门户——在这里一眼看全所有产品，产品矩阵、建设动态与各产品入口都汇聚于此。',
-      enUS: 'The entry point of DigitalScopeLab — see every product at a glance; the product matrix, build updates, and every product entrance live here.',
-    },
-    status: 'live',
-    // MAIN-SELF-CTA-01（Plan C）：总站自引用外链已移除——首页生态区不再对
-    // digitalscopelab.com 自身渲染"进入"外链（用户已在此站）。入口统计如实计数。
-    // 上线前人工查验 #2：改为站内导航——生态区主站卡片给「查看产品矩阵」
-    // 站内锚点（非外链，不参与入口计数），不再显示「建设中」占位。
-    url: null,
-    internalPath: '/products',
-    category: 'portal',
-    since: '2025-06',
-    icon: 'globe',
-  },
   {
     id: 'blog',
     name: 'DigitalScope Blog',
@@ -51,6 +30,7 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
     },
     status: 'live',
     url: productUrls.blog,
+    group: 'products',
     category: 'publication',
     since: '2025-08',
     icon: 'pen-line',
@@ -111,6 +91,7 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
     },
     status: 'live',
     url: productUrls.diagram,
+    group: 'products',
     category: 'product',
     since: '2025-06',
     icon: 'workflow',
@@ -168,6 +149,7 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
     },
     status: 'live',
     url: productUrls.intelligence,
+    group: 'products',
     category: 'intelligence',
     since: '2026-08',
     icon: 'radar',
@@ -218,16 +200,18 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
     id: 'tools',
     name: 'DigitalScope Tools',
     shortName: 'Tools',
+    // W1-C7 去数字化：数量词与实际漂移（八件→实际 11 件）——枚举+「十余类」永不漂移
     tagline: {
-      zhCN: '开发者实用工具集：八件工具，浏览器本地运行。',
-      enUS: 'Practical developer tools: eight utilities, running locally in your browser.',
+      zhCN: '开发者实用工具集，浏览器本地运行。',
+      enUS: 'Practical developer tools, running locally in your browser.',
     },
     description: {
-      zhCN: '面向开发者的在线实用工具：JSON、JWT、Base64、UUID、正则、Markdown、时间戳与 Cron——全部在浏览器本地执行，输入不上传，开箱即用。',
-      enUS: 'Online utilities for developers: JSON, JWT, Base64, UUID, Regex, Markdown, Timestamp, and Cron — all executed locally in your browser. Your input never leaves the page.',
+      zhCN: '面向开发者的在线实用工具：JSON、JWT、YAML、Base64、正则、哈希等十余类常用工具——全部在浏览器本地执行，输入不上传，开箱即用。',
+      enUS: 'Online utilities for developers: JSON, JWT, YAML, Base64, regex, hashing, and a dozen more — all executed locally in your browser. Your input never leaves the page.',
     },
     status: 'live',
     url: productUrls.tools,
+    group: 'products',
     category: 'tools',
     since: '2025-10',
     icon: 'wrench',
@@ -260,12 +244,13 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
       enUS: 'Smart training on real exam papers for postgraduate candidates.',
     },
     description: {
-      zhCN: '以历年考研真题为核心资产的智能训练平台——真题题库、专项训练、随机组卷、错题复习与能力画像，配 AI 解析与人工审核的批改管线。建设中，尚未上线。',
-      enUS: 'An intelligent training platform built on real past papers — a question bank, targeted drills, randomized mock assembly, wrong-question review, and ability profiling, with an AI-assisted, human-reviewed grading pipeline. In build; not yet launched.',
+      zhCN: '以历年考研真题为核心资产的智能训练平台——真题题库、专项训练、随机组卷、错题复习与能力画像，配 AI 解析与人工审核的批改管线。',
+      enUS: 'An intelligent training platform built on real past papers — a question bank, targeted drills, randomized mock assembly, wrong-question review, and ability profiling, with an AI-assisted, human-reviewed grading pipeline.',
     },
     // 已上线（2026-10-02 正式公开，ADR-029 上线闸门执行完毕）
     status: 'live',
     url: productUrls.yanxi,
+    group: 'learning',
     category: 'product',
     since: '2026-09',
     icon: 'graduation-cap',
@@ -327,6 +312,7 @@ export const ecosystem: readonly EcosystemEntry[] = Object.freeze([
     // ADR-030 上线闸门：2026-10-04 部署完成（HTTPS/下载链/webhook 全链路验证通过）
     status: 'live',
     url: productUrls.open,
+    group: 'products',
     category: 'hub',
     since: '2026-10',
     icon: 'package-open',

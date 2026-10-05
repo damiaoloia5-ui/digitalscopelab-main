@@ -114,6 +114,12 @@ export type EcosystemCategory =
   'portal' | 'product' | 'publication' | 'intelligence' | 'tools' | 'hub'
 
 /**
+ * 生态分组（W1-C7 三分组信息架构）：首页生态区按此分组渲染。
+ * products=工程生产力与发布台 / learning=学习产品 / labs=实验项目（Beta 准入后入列）。
+ */
+export type EcosystemGroup = 'products' | 'learning' | 'labs'
+
+/**
  * Product Story（首页 S3 / 产品页复用）：问题 → 解决方案 → 核心能力 → 技术注脚。
  * 全部字段必须可被既有事实支撑（反虚构纪律）。
  */
@@ -130,8 +136,9 @@ export interface ProductStory {
 
 /** Ecosystem Overview 条目（首页 S2 生态一图流的数据源） */
 export interface EcosystemEntry {
-  /** kebab-case 唯一，与生态事实对应：main/blog/diagram/intelligence/tools/yanxi/open */
-  id: 'main' | 'blog' | 'diagram' | 'intelligence' | 'tools' | 'yanxi' | 'open'
+  /** kebab-case 唯一，与生态事实对应：blog/diagram/intelligence/tools/yanxi/open
+   *  （W1-C7：移除母品牌自引用条目 main——门户自身的故事由 Hero 与区块导语承担） */
+  id: 'blog' | 'diagram' | 'intelligence' | 'tools' | 'yanxi' | 'open'
   /** 品牌名（不本地化） */
   name: string
   shortName: string
@@ -142,12 +149,8 @@ export interface EcosystemEntry {
   status: EcosystemStatus
   /** 入口（未上线一律 null——禁止假链接；域名为 DOMAIN_PLAN 登记值） */
   url: string | null
-  /**
-   * 站内入口（同源相对路径）。仅总站使用：生态区对 main 渲染指向
-   * 本站产品矩阵的站内导航（非自引用外链，不违背 MAIN-SELF-CTA-01 的
-   * 入口计数语义）；其余成员一律用 url 外链。
-   */
-  internalPath?: string
+  /** 首页三分组归属（W1-C7）；缺省按 products 处理 */
+  group?: EcosystemGroup
   category: EcosystemCategory
   /** 'YYYY-MM' 首次建设时间 */
   since: string

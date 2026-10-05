@@ -44,7 +44,7 @@ describe('ProductsContent（产品生态目录）', () => {
   it('入口规则：有 url 的成员出外链；无 url 显示「建设中」', async () => {
     const wrapper = await mountAt('/products')
     const visits = wrapper.findAll('a.catalog__visit')
-    const linked = ecosystem.filter((e) => e.id !== 'main' && e.url !== null)
+    const linked = ecosystem.filter((e) => e.url !== null)
     expect(visits).toHaveLength(linked.length)
     for (const link of visits) {
       // localhost(jsdom) 下为本地评审映射（http://localhost:端口）

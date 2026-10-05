@@ -10,11 +10,11 @@ import { useI18n } from '@/locales'
 import type { EcosystemEntry, LocalizedText, ProductStory } from '@/types'
 
 /**
- * 产品生态目录（Phase 6.2.4）：Hero → 目录索引 → 四产品分区（Diagram / Blog /
- * Intelligence / Tools）。数据单一来源 = ecosystem 配置：
+ * 产品生态目录（Phase 6.2.4）：Hero → 目录索引 → 产品分区（Diagram / Blog /
+ * Intelligence / Tools / YanXi / Open）。数据单一来源 = ecosystem 配置
+ * （W1-C7 起不含母品牌自引用条目 main——总站即本站，不列入目录）：
  * - live/beta 成员渲染外链入口；alpha/planned 只出「建设中」静态标注；
  * - Featured 产品展示 story 能力与技术注脚；tools 展示已登记的规划方向。
- * 总站（main）即本站，不列入目录。
  */
 const { t, lt, locale } = useI18n()
 
@@ -30,9 +30,11 @@ interface CatalogSection {
   roadmap: LocalizedText[] | undefined
 }
 
-const sections: CatalogSection[] = ecosystem
-  .filter((entry) => entry.id !== 'main')
-  .map((entry) => ({ entry, story: entry.story, roadmap: entry.roadmap }))
+const sections: CatalogSection[] = ecosystem.map((entry) => ({
+  entry,
+  story: entry.story,
+  roadmap: entry.roadmap,
+}))
 
 /** 生态状态汇总行（与首页 Hero 同一 composable，唯一口径） */
 const { line: summaryLine } = useEcosystemSummary()

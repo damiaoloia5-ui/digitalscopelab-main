@@ -10,10 +10,10 @@ import { computed } from 'vue'
 const socialEntries = Object.entries(socials).map(([label, url]) => ({ label, url }))
 import { useI18n } from '@/locales'
 
-// Phase 6.2.2：生态列改由 ecosystem 数据驱动——有 url 出外链，
-// 未上线出静态名（不出假链接）；main 即本站（站点图列已有首页），不重复列出。
+// Phase 6.2.2：生态列由 ecosystem 数据驱动——有 url 出外链，
+// 未上线出静态名（不出假链接）。W1-C7：main 自引用条目已从数据移除。
 const { t, lp } = useI18n()
-const ecosystemEntries = computed(() => ecosystem.filter((entry) => entry.id !== 'main'))
+const ecosystemEntries = computed(() => ecosystem)
 const year = new Date().getFullYear()
 </script>
 

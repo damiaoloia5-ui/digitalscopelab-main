@@ -47,16 +47,16 @@ describe('useEcosystemSummary', () => {
         }),
     )
     expect(actual).toEqual(Object.fromEntries(expected))
-    expect(ecosystem).toHaveLength(7)
+    expect(ecosystem).toHaveLength(6)
   })
 
-  it('renders the zh summary line（7 个成员 · 7 live，2026-10-04 open 翻转后）', async () => {
+  it('renders the zh summary line（6 个产品 · 6 live；W1-C7 移除母品牌自引用卡）', async () => {
     const wrapper = await mountAt('/')
-    expect(wrapper.find('.line').text()).toBe('7 个成员 · 7 已上线')
+    expect(wrapper.find('.line').text()).toBe('6 个产品 · 6 已上线')
   })
 
   it('renders the en summary line', async () => {
     const wrapper = await mountAt('/en')
-    expect(wrapper.find('.line').text()).toBe('7 members · 7 Live')
+    expect(wrapper.find('.line').text()).toBe('6 products · 6 Live')
   })
 })

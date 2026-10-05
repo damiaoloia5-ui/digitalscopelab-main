@@ -6,15 +6,15 @@ import EcoStatusBadge from '@/components/common/EcoStatusBadge.vue'
 import SectionHeader from '@/components/common/SectionHeader.vue'
 import { ecosystem } from '@/config/ecosystem'
 import { useI18n } from '@/locales'
-import type { EcosystemEntry } from '@/types'
+import type { EcosystemEntry, EcosystemGroup } from '@/types'
 
 /**
- * 生态总览（Phase 6.2.2 S2 / 6.6.3 去板块化）：
- * 左轨贯穿连接五个成员，但打破完全同构——
- * Blog / Diagram / Intelligence / Tools / YanXi 为主成员（大字级 + 真实界面片段），
- * Main 为辅助成员（单行轻文本，无描述无视觉）。
+ * 生态总览（Phase 6.2.2 S2 / 6.6.3 去板块化 / W1-C7 三分组）：
+ * 按 Products / Learning / Labs 三分组渲染（labs 为诚实空态——首批实验项目
+ * 经 DigitalScope Open 发布后入列）；左轨贯穿连接成员。
  * 反卡片网格：以行、轨道、留白与内容层级组织信息；
  * 状态/入口全部来自数据，未上线（url=null）只给「建设中」静态标注。
+ * W1-C7：母品牌自引用卡（main）已移除——门户自身的故事由 Hero 与区块导语承担。
  */
 const { t, lt } = useI18n()
 
@@ -25,7 +25,7 @@ const isPrimary = (entry: EcosystemEntry) =>
   entry.id === 'tools' ||
   entry.id === 'yanxi'
 
-/** MAIN-CTA-LANG：按产品取具体动作 CTA（main/tools 等无专属动作者走 fallback） */
+/** MAIN-CTA-LANG：按产品取具体动作 CTA（无专属动作者走 fallback） */
 function ctaOf(entry: EcosystemEntry): string {
   const map = t.value.home.ecosystem.ctaByProduct as Record<string, string | undefined>
   return map[entry.id] ?? t.value.home.ecosystem.ctaFallback
@@ -79,14 +79,33 @@ const FRAGMENTS: Record<
   },
 }
 
-const members = computed(() =>
-  ecosystem.map((entry, index) => ({
-    entry,
-    index,
-    primary: isPrimary(entry),
-    fragment: FRAGMENTS[entry.id] ?? null,
-  })),
-)
+const GROUP_ORDER: readonly EcosystemGroup[] = ['products', 'learning', 'labs']
+
+/** 三分组视图模型：products/learning/labs（labs 当前为空——诚实空态）；
+ *  序号跨组连续（01-06），未来 labs 条目入列自动延续编号 */
+const groups = computed(() => {
+  let order = 0
+  return GROUP_ORDER.map((group) => {
+    const members = ecosystem
+      .filter((entry) => (entry.group ?? 'products') === group)
+      .map((entry) => ({
+        entry,
+        index: order++,
+        primary: isPrimary(entry),
+        fragment: FRAGMENTS[entry.id] ?? null,
+      }))
+    const label =
+      group === 'products'
+        ? t.value.home.ecosystem.groupProducts
+        : group === 'learning'
+          ? t.value.home.ecosystem.groupLearning
+          : t.value.home.ecosystem.groupLabs
+    return { key: group, label, members }
+  })
+})
+
+/** Labs 空态的 Open 外链（诚实指引，非假入口） */
+const openEntry = computed(() => ecosystem.find((entry) => entry.id === 'open'))
 </script>
 
 <template>
@@ -97,97 +116,160 @@ const members = computed(() =>
       :description="t.home.ecosystem.desc"
     />
 
-    <ol class="eco-overview__track">
-      <li
-        v-for="{ entry, index, primary, fragment } in members"
-        :key="entry.id"
-        class="eco-overview__node reveal"
-        :class="primary ? 'eco-overview__node--primary' : 'eco-overview__node--supporting'"
-        :data-reveal="index % 2 === 0 ? 'left' : 'right'"
-        :style="{ '--stagger-i': index }"
-      >
-        <span
-          class="eco-overview__rail"
-          :data-last="index === ecosystem.length - 1"
-          aria-hidden="true"
+    <div v-for="group in groups" :key="group.key" class="eco-overview__group">
+      <p class="eco-overview__group-label mono-label" aria-hidden="true">{{ group.label }}</p>
+
+      <ol v-if="group.members.length > 0" class="eco-overview__track">
+        <li
+          v-for="{ entry, index, primary, fragment } in group.members"
+          :key="entry.id"
+          class="eco-overview__node reveal"
+          :class="primary ? 'eco-overview__node--primary' : 'eco-overview__node--supporting'"
+          :data-reveal="index % 2 === 0 ? 'left' : 'right'"
+          :style="{ '--stagger-i': index }"
         >
           <span
-            class="eco-overview__dot"
-            :class="{ 'dot-breathe': entry.status === 'live' }"
-            :data-status="entry.status"
-            :data-primary="primary"
-          />
-        </span>
-
-        <div class="eco-overview__main">
-          <!-- 主成员：编号 + 名称大字级 + tagline + 描述 + 真实片段 -->
-          <template v-if="primary">
-            <div class="eco-overview__head">
-              <span class="mono-label eco-overview__order">{{
-                String(index + 1).padStart(2, '0')
-              }}</span>
-              <h3 class="eco-overview__name">{{ entry.name }}</h3>
-              <span class="eco-overview__tagline">{{ lt(entry.tagline) }}</span>
-            </div>
-            <div class="eco-overview__body">
-              <p class="eco-overview__desc">{{ lt(entry.description) }}</p>
-              <figure v-if="fragment" class="eco-overview__fragment">
-                <img
-                  :src="fragment.src"
-                  :alt="t.home.ecosystem[fragment.altKey]"
-                  :width="fragment.width"
-                  :height="fragment.height"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-            </div>
-          </template>
-
-          <!-- 辅助成员：轻量两行（定位 + 简介），不与主成员抢层级但保留介绍 -->
-          <template v-else>
-            <div class="eco-overview__head eco-overview__head--supporting">
-              <span class="mono-label eco-overview__order">{{
-                String(index + 1).padStart(2, '0')
-              }}</span>
-              <h3 class="eco-overview__name eco-overview__name--supporting">{{ entry.name }}</h3>
-              <span class="eco-overview__tagline eco-overview__tagline--supporting">{{
-                lt(entry.tagline)
-              }}</span>
-            </div>
-            <p class="eco-overview__desc eco-overview__desc--supporting">
-              {{ lt(entry.description) }}
-            </p>
-          </template>
-        </div>
-
-        <div class="eco-overview__side" :data-primary="primary">
-          <EcoStatusBadge :status="entry.status" />
-          <a
-            v-if="entry.url"
-            :href="entry.url"
-            class="eco-overview__enter"
-            target="_blank"
-            rel="noopener noreferrer"
+            class="eco-overview__rail"
+            :data-last="index === ecosystem.length - 1"
+            aria-hidden="true"
           >
-            <!-- MAIN-CTA-LANG：按产品给具体动作文案（单字「进入」已消灭） -->
-            {{ ctaOf(entry) }}
-            <ArrowUpRight :size="14" aria-hidden="true" />
-          </a>
-          <!-- 总站：站内导航到产品矩阵（非自引用外链，MAIN-SELF-CTA-01 语义保持） -->
-          <a v-else-if="entry.internalPath" :href="entry.internalPath" class="eco-overview__enter">
-            {{ t.home.ecosystem.ctaMain }}
-          </a>
-          <span v-else class="eco-overview__enter eco-overview__enter--muted">
-            {{ t.home.ecosystem.noEntry }}
+            <span
+              class="eco-overview__dot"
+              :class="{ 'dot-breathe': entry.status === 'live' }"
+              :data-status="entry.status"
+              :data-primary="primary"
+            />
           </span>
-        </div>
-      </li>
-    </ol>
+
+          <div class="eco-overview__main">
+            <!-- 主成员：编号 + 名称大字级 + tagline + 描述 + 真实片段 -->
+            <template v-if="primary">
+              <div class="eco-overview__head">
+                <span class="mono-label eco-overview__order">{{
+                  String(index + 1).padStart(2, '0')
+                }}</span>
+                <h3 class="eco-overview__name">{{ entry.name }}</h3>
+                <span class="eco-overview__tagline">{{ lt(entry.tagline) }}</span>
+              </div>
+              <div class="eco-overview__body">
+                <p class="eco-overview__desc">{{ lt(entry.description) }}</p>
+                <figure v-if="fragment" class="eco-overview__fragment">
+                  <img
+                    :src="fragment.src"
+                    :alt="t.home.ecosystem[fragment.altKey]"
+                    :width="fragment.width"
+                    :height="fragment.height"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </div>
+            </template>
+
+            <!-- 辅助成员：轻量两行（定位 + 简介），不与主成员抢层级但保留介绍 -->
+            <template v-else>
+              <div class="eco-overview__head eco-overview__head--supporting">
+                <span class="mono-label eco-overview__order">{{
+                  String(index + 1).padStart(2, '0')
+                }}</span>
+                <h3 class="eco-overview__name eco-overview__name--supporting">{{ entry.name }}</h3>
+                <span class="eco-overview__tagline eco-overview__tagline--supporting">{{
+                  lt(entry.tagline)
+                }}</span>
+              </div>
+              <p class="eco-overview__desc eco-overview__desc--supporting">
+                {{ lt(entry.description) }}
+              </p>
+            </template>
+          </div>
+
+          <div class="eco-overview__side" :data-primary="primary">
+            <EcoStatusBadge :status="entry.status" />
+            <a
+              v-if="entry.url"
+              :href="entry.url"
+              class="eco-overview__enter"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <!-- MAIN-CTA-LANG：按产品给具体动作文案（单字「进入」已消灭） -->
+              {{ ctaOf(entry) }}
+              <ArrowUpRight :size="14" aria-hidden="true" />
+            </a>
+            <span v-else class="eco-overview__enter eco-overview__enter--muted">
+              {{ t.home.ecosystem.noEntry }}
+            </span>
+          </div>
+        </li>
+      </ol>
+
+      <!-- Labs 诚实空态：没有 Beta 准入项目前不渲染假卡片（铁律 7 同源纪律） -->
+      <p v-else class="eco-overview__labs-empty">
+        {{ t.home.ecosystem.labsEmpty }}
+        <a
+          v-if="openEntry?.url"
+          :href="openEntry.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="eco-overview__labs-link"
+        >
+          {{ t.home.ecosystem.ctaByProduct.open }}
+          <ArrowUpRight :size="13" aria-hidden="true" />
+        </a>
+      </p>
+    </div>
   </section>
 </template>
 
 <style scoped>
+/* W1-C7 三分组：组标签行（mono 小标 + 延伸细线），组间留白分层 */
+.eco-overview__group {
+  margin-top: var(--space-10);
+}
+
+.eco-overview__group:first-of-type {
+  margin-top: 0;
+}
+
+.eco-overview__group-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text-tertiary);
+}
+
+.eco-overview__group-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Labs 诚实空态：轻文本 + Open 外链指引（不渲染假卡片） */
+.eco-overview__labs-empty {
+  padding-block: var(--space-4);
+  color: var(--text-tertiary);
+  font-size: var(--fs-body-s);
+}
+
+.eco-overview__labs-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: var(--space-1);
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 550;
+}
+
+.eco-overview__labs-link:hover :deep(svg) {
+  transform: translateX(2px);
+}
+
+.eco-overview__labs-link :deep(svg) {
+  transition: transform var(--dur-fast) var(--ease);
+}
+
 .eco-overview__track {
   display: grid;
 }

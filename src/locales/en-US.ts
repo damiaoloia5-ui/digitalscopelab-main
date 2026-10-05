@@ -62,22 +62,27 @@ export const enUS = {
   home: {
     ecosystem: {
       eyebrow: 'Ecosystem',
-      title: 'One ecosystem, five directions',
-      desc: 'From the brand portal to diagramming, publishing, and intelligence — each member deploys and evolves independently; the portal is about discovery and connection.',
+      title: 'One ecosystem, six products',
+      desc: 'Diagramming, publishing, intelligence, tools, open-source releases, and exam training — six products evolving independently, discovered and connected by one portal.',
       ctaByProduct: {
         blog: 'Read the Blog',
         diagram: 'Open the Workbench',
         intelligence: 'Explore Trends',
         tools: 'Use the Tools',
         yanxi: 'Start Training',
+        open: 'Browse Open Releases',
       },
       ctaFallback: 'Learn more',
-      ctaMain: 'Browse the matrix',
       noEntry: 'In development',
+      groupProducts: 'Products',
+      groupLearning: 'Learning',
+      groupLabs: 'Labs',
+      labsEmpty:
+        'Lab experiments are being prepared — the first batch will ship via DigitalScope Open and appear here.',
       overviewAltBlog: 'Blog article page: typography and code highlighting',
       overviewAltDiagram: 'Diagram workbench: ER model generated from SQL',
       overviewAltIntelligence: 'Intelligence dashboard',
-      overviewAltTools: 'Tools home: eight developer utilities',
+      overviewAltTools: 'Tools home: the developer tool index',
       overviewAltYanxi: 'YanXi practice page: real exam question with answer card',
     },
     story: {
@@ -105,8 +110,8 @@ export const enUS = {
   products: {
     eyebrow: 'Product Ecosystem',
     title: 'Product Catalog',
-    desc: 'The five product directions of DigitalScopeLab — diagramming, publishing, intelligence, tools, and exam training. Each product deploys and evolves independently; entry status is labeled honestly, and nothing unreleased gets a link.',
-    memberUnit: 'members',
+    desc: 'The six products of DigitalScopeLab — diagramming, publishing, intelligence, tools, open-source releases, and exam training. Each product deploys and evolves independently; entry status is labeled honestly, and nothing unreleased gets a link.',
+    memberUnit: 'products',
     positionLabel: 'Position',
     capabilitiesLabel: 'Capabilities',
     roadmapLabel: 'Planned directions',
@@ -121,13 +126,13 @@ export const enUS = {
     ctaFallback: 'Learn more',
     noEntry: 'In development',
     tocEyebrow: 'Catalog',
-    tocTitle: 'Five directions, one page',
+    tocTitle: 'Six products, one page',
     tocDesc: 'Jump to any product section below.',
   },
   toolsPage: {
     eyebrow: 'Developer Tools',
     title: 'Tools · Developer Toolbox',
-    desc: 'Eight everyday developer tools: JSON, JWT, Base64, UUID, Regex, Markdown, Timestamp, and Cron. Everything runs locally in your browser — open and use, your input never leaves your device.',
+    desc: 'A dozen everyday developer tools: JSON, JWT, YAML, Base64, UUID, Regex, hashing, Markdown, Timestamp, Cron, and more. Everything runs locally in your browser — open and use, your input never leaves your device.',
     principlesTitle: 'Principles',
     principles: [
       { label: 'Runs locally', desc: 'All computation happens in the browser — open and use.' },
