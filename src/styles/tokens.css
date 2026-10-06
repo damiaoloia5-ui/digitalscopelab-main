@@ -1,3 +1,4 @@
+@import "./dsl-tokens.css";
 /*
  * DigitalScopeLab Design Tokens — structural layer (UI_UX_PLAN §3).
  * Color tokens live in themes.css (per-theme values); this file holds
