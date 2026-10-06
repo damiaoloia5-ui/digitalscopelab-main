@@ -41,6 +41,8 @@ watch(
   (theme) => {
     if (typeof document !== 'undefined') {
       document.documentElement.dataset.theme = theme
+      // Phase 3 / T4：同步生态级 dsl-theme 属性（--dsl-* 令牌消费方）
+      document.documentElement.dataset.dslTheme = theme
     }
   },
   { immediate: true, flush: 'sync' },
