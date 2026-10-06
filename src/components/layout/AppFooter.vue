@@ -2,7 +2,8 @@
 import { RouterLink } from 'vue-router'
 
 import LogoMark from '@/components/common/LogoMark.vue'
-import { ecosystem } from '@/config/ecosystem'
+import { toLocalEcoUrl } from '@/config/eco-local'
+import { ecoFooterGroups, ecoFooterLabel } from '@/config/eco-footer'
 import { navLinks, siteConfig, socials } from '@/config/site'
 import { computed } from 'vue'
 
@@ -10,10 +11,22 @@ import { computed } from 'vue'
 const socialEntries = Object.entries(socials).map(([label, url]) => ({ label, url }))
 import { useI18n } from '@/locales'
 
-// Phase 6.2.2：生态列由 ecosystem 数据驱动——有 url 出外链，
-// 未上线出静态名（不出假链接）。W1-C7：main 自引用条目已从数据移除。
-const { t, lp } = useI18n()
-const ecosystemEntries = computed(() => ecosystem)
+// W1.1/Task B：生态列改由统一 Footer 契约驱动（四分组；本地评审经
+// eco-local 重写为 localhost 端口，跨站跳转统一新标签——Task A4 规则）。
+const { t, lp, locale } = useI18n()
+const ecoFooterView = computed(() => {
+  const loc = locale.value === 'en-US' ? 'en' : 'zh'
+  const hostname = typeof window !== 'undefined' ? window.location.hostname : ''
+  return ecoFooterGroups.map((group) => ({
+    id: group.id,
+    label: ecoFooterLabel(group, loc),
+    links: group.links.map((link) => ({
+      id: link.id,
+      label: ecoFooterLabel(link, loc),
+      href: hostname ? toLocalEcoUrl(link.url, hostname) : link.url,
+    })),
+  }))
+})
 const year = new Date().getFullYear()
 </script>
 
@@ -40,25 +53,24 @@ const year = new Date().getFullYear()
           </ul>
         </nav>
 
-        <div class="app-footer__col">
+        <div class="app-footer__col app-footer__col--eco">
           <p class="mono-label app-footer__heading">{{ t.footer.ecosystem }}</p>
-          <ul>
-            <li v-for="item in ecosystemEntries" :key="item.id">
-              <a
-                v-if="item.url"
-                :href="item.url"
-                class="app-footer__link"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {{ item.name }} ↗
-              </a>
-              <!-- 未上线成员：静态名 + 规划中标注，不出假链接（PRODUCT_PLAN §6.3） -->
-              <span v-else class="app-footer__planned">
-                {{ item.name }} · {{ t.ecosystemStatus[item.status] }}
-              </span>
-            </li>
-          </ul>
+          <!-- W1.1/Task B：统一生态 Footer 契约正本渲染（Products/Resources/Learning/About 四组） -->
+          <div v-for="group in ecoFooterView" :key="group.id" class="app-footer__group">
+            <p class="app-footer__group-label">{{ group.label }}</p>
+            <ul>
+              <li v-for="link in group.links" :key="link.id">
+                <a
+                  :href="link.href"
+                  class="app-footer__link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ link.label }} ↗
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <!-- D5（0.13）：无真实联系渠道——联系列整块省略；socials 登记后恢复 -->
@@ -116,6 +128,17 @@ const year = new Date().getFullYear()
 
 .app-footer__heading {
   margin-bottom: var(--space-3);
+}
+
+/* W1.1/Task B：生态分组（组标签 + 链接列） */
+.app-footer__group + .app-footer__group {
+  margin-top: var(--space-4);
+}
+
+.app-footer__group-label {
+  font-size: var(--fs-caption, 13px);
+  color: var(--text-tertiary);
+  margin-bottom: var(--space-1);
 }
 
 .app-footer__col ul {
