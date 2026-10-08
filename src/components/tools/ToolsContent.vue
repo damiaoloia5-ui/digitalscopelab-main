@@ -1,29 +1,34 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/common/SectionHeader.vue'
 import EcoStatusBadge from '@/components/common/EcoStatusBadge.vue'
-import { ecosystem } from '@/config/ecosystem'
+import { useEcosystem } from '@/services/provider'
 import { useI18n } from '@/locales'
 import { getToolRoadmap } from '@/services/provider'
+import type { EcosystemStatus, ServiceStatus } from '@/types'
 
-/**
- * Tools · 规划中（Phase 6.2.4）：Coming Soon / Roadmap 页——公开已登记的
- * 工具方向与清单，但全部以「规划中」呈现，不制造任何可用入口。
- * 数据：ecosystem tools 条目（状态/描述）+ provider 路线图（分组 + 已登记
- * 工具，含 HIDDEN——公开的是计划而非能力）。
- */
+const ecosystem = useEcosystem()
+
+/** Only public tools from the same pinned content revision are shown. */
 const roadmap = await getToolRoadmap()
 
 const { t, lt } = useI18n()
 
 const toolsEntry = ecosystem.find((entry) => entry.id === 'tools')
 
-/** 首批口径 = ecosystem tools.description 登记值：SQL / JSON / 编码转换 */
-const FIRST_BATCH = new Set(['sql', 'json', 'encoding'])
+const toolStatus: Record<ServiceStatus, EcosystemStatus> = {
+  online: 'live',
+  beta: 'beta',
+  development: 'alpha',
+  maintenance: 'maintenance',
+  offline: 'offline',
+}
 
-const groups = roadmap.groups.map((group) => ({
-  group,
-  tools: roadmap.tools.filter((tool) => tool.group === group.id),
-}))
+const groups = roadmap.groups
+  .map((group) => ({
+    group,
+    tools: roadmap.tools.filter((tool) => tool.group === group.id),
+  }))
+  .filter((entry) => entry.tools.length > 0)
 </script>
 
 <template>
@@ -34,7 +39,9 @@ const groups = roadmap.groups.map((group) => ({
           <EcoStatusBadge v-if="toolsEntry" :status="toolsEntry.status" />
         </template>
       </SectionHeader>
-      <p class="tools-page__desc">{{ t.toolsPage.desc }}</p>
+      <p class="tools-page__desc">
+        {{ toolsEntry ? lt(toolsEntry.description) : t.toolsPage.desc }}
+      </p>
     </section>
 
     <section class="section tools-page__principles" :aria-label="t.toolsPage.principlesTitle">
@@ -63,9 +70,6 @@ const groups = roadmap.groups.map((group) => ({
         >
           <header class="tools-page__group-head">
             <h3 class="tools-page__group-title">{{ lt(entry.group.label) }}</h3>
-            <span v-if="FIRST_BATCH.has(entry.group.id)" class="tools-page__batch">
-              {{ t.toolsPage.firstBatch }}
-            </span>
             <span class="mono-label tools-page__count">{{ entry.tools.length }}</span>
           </header>
           <p class="tools-page__group-desc">{{ lt(entry.group.description) }}</p>
@@ -73,7 +77,7 @@ const groups = roadmap.groups.map((group) => ({
             <li v-for="tool in entry.tools" :key="tool.id" class="tools-page__tool">
               <span class="tools-page__tool-name">{{ tool.name }}</span>
               <span class="tools-page__tool-tagline">{{ lt(tool.tagline) }}</span>
-              <span class="tools-page__planned mono-label">{{ t.toolsPage.plannedTag }}</span>
+              <EcoStatusBadge :status="toolStatus[tool.status]" />
             </li>
           </ul>
         </section>

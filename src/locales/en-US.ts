@@ -36,6 +36,8 @@ export const enUS = {
     backHome: 'Back to Home',
   },
   ecosystemStatus: {
+    maintenance: 'Maintenance',
+    offline: 'Offline',
     live: 'Live',
     beta: 'Beta',
     alpha: 'Alpha',
@@ -62,8 +64,8 @@ export const enUS = {
   home: {
     ecosystem: {
       eyebrow: 'Ecosystem',
-      title: 'One ecosystem, six products',
-      desc: 'Diagramming, publishing, intelligence, tools, open-source releases, and exam training — six products evolving independently, discovered and connected by one portal.',
+      title: 'An ecosystem of independent products',
+      desc: 'Products evolve independently, discovered and connected by one portal. Explore the currently public products below.',
       ctaByProduct: {
         blog: 'Read the Blog',
         diagram: 'Open the Workbench',
@@ -110,7 +112,7 @@ export const enUS = {
   products: {
     eyebrow: 'Product Ecosystem',
     title: 'Product Catalog',
-    desc: 'The six products of DigitalScopeLab — diagramming, publishing, intelligence, tools, open-source releases, and exam training. Each product deploys and evolves independently; entry status is labeled honestly, and nothing unreleased gets a link.',
+    desc: 'The currently public products of DigitalScopeLab. Each deploys and evolves independently; entry status is labeled honestly, and unavailable products have no entry link.',
     memberUnit: 'products',
     positionLabel: 'Position',
     capabilitiesLabel: 'Capabilities',
@@ -126,26 +128,26 @@ export const enUS = {
     ctaFallback: 'Learn more',
     noEntry: 'In development',
     tocEyebrow: 'Catalog',
-    tocTitle: 'Six products, one page',
+    tocTitle: 'Public products, one page',
     tocDesc: 'Jump to any product section below.',
   },
   toolsPage: {
     eyebrow: 'Developer Tools',
     title: 'Tools · Developer Toolbox',
-    desc: 'A dozen everyday developer tools: JSON, JWT, YAML, Base64, UUID, Regex, hashing, Markdown, Timestamp, Cron, and more. Everything runs locally in your browser — open and use, your input never leaves your device.',
-    principlesTitle: 'Principles',
+    desc: 'Browse public developer tools and their current status. See each tool’s description for its features and usage.',
+    principlesTitle: 'Design principles',
     principles: [
-      { label: 'Runs locally', desc: 'All computation happens in the browser — open and use.' },
-      { label: 'No backend', desc: 'No server dependency: nothing to upload, nothing to go down.' },
-      { label: 'Data stays on your device', desc: 'What you type never leaves your machine.' },
+      { label: 'Local first', desc: 'Prefer computation within the browser.' },
+      { label: 'Fewer dependencies', desc: 'Minimize reliance on backend services.' },
+      { label: 'Data ownership', desc: 'Explain clearly how input is processed.' },
     ],
-    roadmapEyebrow: 'Roadmap',
-    roadmapTitle: 'Planned directions',
+    roadmapEyebrow: 'Tool directory',
+    roadmapTitle: 'Tools and status',
     roadmapDesc:
-      'The registered tool directions and inventory below — all planned or in development, with no entries published before they ship.',
+      'Public tools are listed below, each with its own current status.',
     firstBatch: 'First batch',
     plannedTag: 'Planned',
-    note: 'The first batch focuses on SQL, JSON, and encoding utilities; release pace is announced on Updates and in blog devlogs.',
+    note: 'See Updates and each tool’s release notes for progress.',
   },
   updatesPage: {
     eyebrow: 'Lab Journal',

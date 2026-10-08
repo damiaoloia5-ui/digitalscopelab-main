@@ -107,7 +107,7 @@ export interface ServiceStatusInfo {
 /* ---------------- Phase 6.2.1 Content Foundation ---------------- */
 
 /** 生态条目状态：诚实反映研发成熟度（未上线 ≠ live） */
-export type EcosystemStatus = 'live' | 'beta' | 'alpha' | 'planned'
+export type EcosystemStatus = 'live' | 'beta' | 'alpha' | 'planned' | 'maintenance' | 'offline'
 
 /** 生态条目品类（比 ServiceCategory 更贴近叙事层） */
 export type EcosystemCategory =
@@ -138,7 +138,8 @@ export interface ProductStory {
 export interface EcosystemEntry {
   /** kebab-case 唯一，与生态事实对应：blog/diagram/intelligence/tools/yanxi/open
    *  （W1-C7：移除母品牌自引用条目 main——门户自身的故事由 Hero 与区块导语承担） */
-  id: 'blog' | 'diagram' | 'intelligence' | 'tools' | 'yanxi' | 'open'
+  id: string
+  featured?: boolean
   /** 品牌名（不本地化） */
   name: string
   shortName: string

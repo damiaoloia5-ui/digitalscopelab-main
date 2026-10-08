@@ -4,9 +4,11 @@ import { computed } from 'vue'
 
 import BaseButton from '@/components/common/BaseButton.vue'
 import EcoStatusBadge from '@/components/common/EcoStatusBadge.vue'
-import { ecosystem } from '@/config/ecosystem'
+import { useEcosystem } from '@/services/provider'
 import { useI18n } from '@/locales'
 import type { EcosystemEntry, ProductStory } from '@/types'
+
+const ecosystem = useEcosystem()
 
 /**
  * 产品故事（Phase 6.2.2 S3 / 6.6.2 视觉升级）：四个 Featured 产品的
@@ -18,7 +20,8 @@ const { t, lt } = useI18n()
 
 const featured = computed(() =>
   ecosystem.filter(
-    (entry): entry is EcosystemEntry & { story: ProductStory } => entry.story !== undefined,
+    (entry): entry is EcosystemEntry & { story: ProductStory } =>
+      entry.story !== undefined && entry.featured !== false,
   ),
 )
 

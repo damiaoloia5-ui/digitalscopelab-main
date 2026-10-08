@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import SectionHeader from '@/components/common/SectionHeader.vue'
 import UpdateItem from '@/components/updates/UpdateItem.vue'
-import { ecosystem } from '@/config/ecosystem'
+import { useEcosystem } from '@/services/provider'
 import { useI18n } from '@/locales'
 import { getUpdates } from '@/services/provider'
 import { latestUpdates } from '@/utils/collection'
+
+const ecosystem = useEcosystem()
 
 const updateList = await getUpdates()
 

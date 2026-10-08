@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 
-import { ecosystem } from '@/config/ecosystem'
+import { useEcosystem } from '@/services/provider'
 import { useI18n } from '@/locales'
 import type { EcosystemStatus } from '@/types'
 
@@ -10,6 +10,7 @@ import type { EcosystemStatus } from '@/types'
  * 旧 services 模型的双口径已收编（services.ts 删除）。
  */
 export function useEcosystemSummary() {
+  const ecosystem = useEcosystem()
   const { t, formatNumber } = useI18n()
 
   const counts = computed(() => {
@@ -23,7 +24,7 @@ export function useEcosystemSummary() {
   /** zh：5 个成员 · 1 已上线 · 2 测试版 · 1 内测版 · 1 规划中（只列非零状态） */
   const line = computed(() => {
     const parts = [`${formatNumber(ecosystem.length)} ${t.value.products.memberUnit}`]
-    for (const status of ['live', 'beta', 'alpha', 'planned'] as const) {
+    for (const status of ['live', 'beta', 'alpha', 'planned', 'maintenance', 'offline'] as const) {
       const count = counts.value.get(status) ?? 0
       if (count > 0) parts.push(`${formatNumber(count)} ${t.value.ecosystemStatus[status]}`)
     }

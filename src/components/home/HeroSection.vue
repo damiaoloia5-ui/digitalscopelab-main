@@ -2,12 +2,14 @@
 import { ref } from 'vue'
 
 import BaseButton from '@/components/common/BaseButton.vue'
-import { ecosystem } from '@/config/ecosystem'
+import { useEcosystem } from '@/services/provider'
 import { usePointerGlow } from '@/composables/use-pointer-glow'
 import { useEcosystemSummary } from '@/composables/useEcosystemSummary'
 import { useI18n } from '@/locales'
 
 const { t, lp } = useI18n()
+
+const ecosystem = useEcosystem()
 
 /** 前台视觉轮：hero 光标聚光（仅样式变量；细粒度守卫见 composable） */
 const heroEl = ref<HTMLElement | null>(null)
@@ -79,7 +81,7 @@ const FRAGMENTS = {
           />
         </svg>
 
-        <figure class="frag frag--diagram">
+        <figure v-if="ecosystem.some((entry) => entry.id === 'diagram')" class="frag frag--diagram">
           <img
             :src="FRAGMENTS.diagram"
             :alt="t.hero.fragAltDiagram"
@@ -92,7 +94,7 @@ const FRAGMENTS = {
           <figcaption class="mono-label" aria-hidden="true">01 · Diagram / ER</figcaption>
         </figure>
 
-        <figure class="frag frag--blog">
+        <figure v-if="ecosystem.some((entry) => entry.id === 'blog')" class="frag frag--blog">
           <img
             :src="FRAGMENTS.blog"
             :alt="t.hero.fragAltBlog"
@@ -104,7 +106,10 @@ const FRAGMENTS = {
           <figcaption class="mono-label" aria-hidden="true">02 · Blog / Article</figcaption>
         </figure>
 
-        <figure class="frag frag--intel">
+        <figure
+          v-if="ecosystem.some((entry) => entry.id === 'intelligence')"
+          class="frag frag--intel"
+        >
           <img
             :src="FRAGMENTS.intelligence"
             :alt="t.hero.fragAltIntelligence"

@@ -1,5 +1,7 @@
 # DigitalScopeLab
 
+> 生态当前状态与本轮验收边界：[工作区当前状态](../../docs/ECOSYSTEM_CURRENT_STATE.md)（2026-10-08）；历史记录不代表今天的生产状态。
+
 > Independent Software Lab & Digital Workspace — 个人软件实验室统一品牌门户
 
 **See clearly. Build precisely.**

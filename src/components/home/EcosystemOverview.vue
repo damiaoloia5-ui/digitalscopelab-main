@@ -4,9 +4,11 @@ import { computed } from 'vue'
 
 import EcoStatusBadge from '@/components/common/EcoStatusBadge.vue'
 import SectionHeader from '@/components/common/SectionHeader.vue'
-import { ecosystem } from '@/config/ecosystem'
+import { useEcosystem } from '@/services/provider'
 import { useI18n } from '@/locales'
 import type { EcosystemEntry, EcosystemGroup } from '@/types'
+
+const ecosystem = useEcosystem()
 
 /**
  * 生态总览（Phase 6.2.2 S2 / 6.6.3 去板块化 / W1-C7 三分组）：

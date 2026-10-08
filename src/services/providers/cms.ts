@@ -21,9 +21,9 @@ function currentHostname(): string {
  * 构建期从 DigitalScope Admin 的 Main CMS 拉取已发布内容快照
  * （GET /api/v1/cms/main/published，X-CMS-Token 鉴权）。
  *
- * - 仅在构建期执行（vite-ssg）：保持「纯静态零运行时请求」原则；
- * - 拉取失败/为空时抛错由 provider.ts 捕获并回退本地 config —— 保证
- *   CMS 短暂不可用时站点仍可构建、已发布静态版本继续在线；
+ * - 仅在构建期执行（vite-ssg）：公开内容不在浏览器运行时请求 CMS；
+ * - 拉取失败时抛错并中止构建；空的公开产品清单是合法状态。
+ *   构建失败时已发布静态版本继续在线；
  * - 快照已在服务端通过全部内容不变式（URL 白名单/枚举/双语非空/featured）。
  */
 
@@ -101,7 +101,7 @@ export interface CmsContent {
  *   的既定契约——staging 构建机同样以 127.0.0.1:3000 拉取，故不以 NODE_ENV 门控回环）。
  * 边界语义：结构化 URL 解析（new URL）做诊断 + origin 与冻结常量集合**全等匹配**；
  * 请求 URL 只从命中的常量构造（env 值本身永不进入 fetch 参数），
- * 先校验后取 token，任何不合规配置在发起任何网络请求之前抛错 → provider 回退本地内容源。
+ * 先校验后取 token，任何不合规配置在发起任何网络请求之前抛错 → 中止构建。
  */
 const CMS_ALLOWED_ORIGINS = [
   'https://api.digitalscopelab.com',
@@ -159,7 +159,7 @@ export async function loadCmsContent(): Promise<CmsContent> {
     throw new Error('MAIN_CMS_API 未配置')
   }
   // SEC-HARDEN-02：先校验 origin（返回冻结常量），后取 token / 构造请求；
-  // 不合规 URL 在任何网络请求发起之前抛错 → provider 回退本地内容源。
+  // 不合规 URL 在任何网络请求发起之前抛错 → 中止构建。
   const canonicalOrigin = resolveCmsEndpoint(baseUrl)
   const token = process.env.MAIN_CMS_TOKEN
   if (token === undefined || token.length === 0) {
@@ -179,7 +179,7 @@ export async function loadCmsContent(): Promise<CmsContent> {
     headers: { 'X-CMS-Token': token },
     signal: AbortSignal.timeout(15_000),
     // redirect:'error'：CMS 快照端点为直连 API，任何 30x（含跨 origin）一律视为失败
-    // → 回退本地内容源，杜绝允许 host 经重定向把 token 带往其他 origin。
+    // → 中止构建，杜绝允许 host 经重定向把 token 带往其他 origin。
     redirect: 'error',
   })
   if (!response.ok) {
@@ -187,27 +187,86 @@ export async function loadCmsContent(): Promise<CmsContent> {
   }
   const payload = (await response.json()) as { data?: { bundle?: CmsBundle }; error?: unknown }
   const bundle = payload.data?.bundle
-  if (bundle === undefined || bundle.services.length === 0) {
+  if (bundle === undefined) {
     throw new Error('CMS 快照为空（尚未发布内容）')
+  }
+  // Empty published arrays are legitimate. Invalid enums must fail the build,
+  // never silently turn an unavailable product into a working public link.
+  const statuses = new Set(['online', 'beta', 'development', 'maintenance', 'offline'])
+  const visibility = new Set(['PUBLIC', 'HIDDEN', 'INTERNAL'])
+  const localized = (value: CmsLocalizedText) =>
+    value &&
+    typeof value.zhCN === 'string' &&
+    value.zhCN.trim() &&
+    typeof value.enUS === 'string' &&
+    value.enUS.trim()
+  if (
+    !Array.isArray(bundle.services) ||
+    !Array.isArray(bundle.tools) ||
+    !Array.isArray(bundle.toolGroups) ||
+    !Array.isArray(bundle.updates) ||
+    !Number.isFinite(Date.parse(bundle.publishedAt))
+  ) {
+    throw new Error('CMS 快照结构无效')
+  }
+  const ids = new Set<string>()
+  for (const service of bundle.services) {
+    if (
+      typeof service.id !== 'string' ||
+      ids.has(service.id) ||
+      !service.id ||
+      typeof service.name !== 'string' ||
+      !service.name.trim() ||
+      !statuses.has(service.status) ||
+      !['product', 'tool', 'service', 'project'].includes(service.category) ||
+      !localized(service.tagline) ||
+      !localized(service.description) ||
+      (service.visibility !== undefined && !visibility.has(service.visibility)) ||
+      !Number.isFinite(service.order)
+    )
+      throw new Error('CMS 产品契约无效')
+    ids.add(service.id)
+    if (service.url !== null) {
+      const url = new URL(service.url)
+      if (
+        url.protocol !== 'https:' ||
+        url.username ||
+        url.password ||
+        (url.hostname !== 'digitalscopelab.com' && !url.hostname.endsWith('.digitalscopelab.com'))
+      )
+        throw new Error('CMS 产品链接无效')
+    }
+  }
+  for (const tool of bundle.tools) {
+    if (
+      !statuses.has(tool.status) ||
+      !localized(tool.tagline) ||
+      (tool.visibility !== undefined && !visibility.has(tool.visibility))
+    )
+      throw new Error('CMS 工具契约无效')
   }
 
   return {
     services: bundle.services.map(toService),
-    toolGroups: bundle.toolGroups.map((group) => ({
-      id: group.id as ToolGroupId,
-      label: group.label,
-      description: group.description,
-    })),
-    tools: bundle.tools.map((tool) => ({
-      id: tool.id,
-      name: tool.name,
-      group: tool.groupId as ToolGroupId,
-      status: tool.status as ServiceStatus,
-      tagline: tool.tagline,
-      ...(tool.visibility !== undefined
-        ? { visibility: tool.visibility as ToolItem['visibility'] }
-        : {}),
-    })),
+    toolGroups: [...bundle.toolGroups]
+      .sort((a, b) => a.order - b.order)
+      .map((group) => ({
+        id: group.id as ToolGroupId,
+        label: group.label,
+        description: group.description,
+      })),
+    tools: [...bundle.tools]
+      .sort((a, b) => a.order - b.order)
+      .map((tool) => ({
+        id: tool.id,
+        name: tool.name,
+        group: tool.groupId as ToolGroupId,
+        status: tool.status as ServiceStatus,
+        tagline: tool.tagline,
+        ...(tool.visibility !== undefined
+          ? { visibility: tool.visibility as ToolItem['visibility'] }
+          : {}),
+      })),
     updates: bundle.updates.map((update) => ({
       id: update.id,
       date: update.date,

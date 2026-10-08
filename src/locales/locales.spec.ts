@@ -37,12 +37,16 @@ describe('locale dictionaries', () => {
 
   it('maps ecosystem statuses to the agreed bilingual labels (Phase 6.2.5 唯一口径)', () => {
     expect(zhCN.ecosystemStatus).toEqual({
+      maintenance: '维护中',
+      offline: '暂不可用',
       live: '已上线',
       beta: '测试版',
       alpha: '内测版',
       planned: '规划中',
     })
     expect(enUS.ecosystemStatus).toEqual({
+      maintenance: 'Maintenance',
+      offline: 'Offline',
       live: 'Live',
       beta: 'Beta',
       alpha: 'Alpha',

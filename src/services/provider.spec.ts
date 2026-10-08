@@ -21,14 +21,16 @@ describe('provider (async data-source boundary)', () => {
     expect(Object.isFrozen(list)).toBe(true)
   })
 
-  it('resolves the full tool roadmap including planned entries (Phase 6.2.4)', async () => {
+  it('never publishes HIDDEN tools through the roadmap', async () => {
     const roadmap = await getToolRoadmap()
-    // 路线图不过滤 HIDDEN：公开的是计划清单而非入口
-    expect(roadmap.tools.length).toBe(tools.length)
+    // 路线图同样遵守公开可见性，不能从隐藏内容构造兜底。
+    expect(roadmap.tools.length).toBe(
+      tools.filter((tool) => (tool.visibility ?? 'PUBLIC') === 'PUBLIC').length,
+    )
     expect(roadmap.groups.length).toBeGreaterThan(0)
     expect(Object.isFrozen(roadmap.tools)).toBe(true)
     for (const tool of roadmap.tools) {
-      expect(tool.visibility ?? 'PUBLIC').toBe('HIDDEN')
+      expect(tool.visibility ?? 'PUBLIC').toBe('PUBLIC')
     }
   })
 })

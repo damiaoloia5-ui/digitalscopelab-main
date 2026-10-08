@@ -4,10 +4,12 @@ import { ArrowUpRight, Check } from 'lucide-vue-next'
 
 import EcoStatusBadge from '@/components/common/EcoStatusBadge.vue'
 import SectionHeader from '@/components/common/SectionHeader.vue'
-import { ecosystem } from '@/config/ecosystem'
+import { useEcosystem } from '@/services/provider'
 import { useEcosystemSummary } from '@/composables/useEcosystemSummary'
 import { useI18n } from '@/locales'
 import type { EcosystemEntry, LocalizedText, ProductStory } from '@/types'
+
+const ecosystem = useEcosystem()
 
 /**
  * 产品生态目录（Phase 6.2.4）：Hero → 目录索引 → 产品分区（Diagram / Blog /

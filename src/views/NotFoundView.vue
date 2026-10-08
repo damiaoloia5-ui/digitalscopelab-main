@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import AppContainer from '@/components/layout/AppContainer.vue'
 import BaseButton from '@/components/common/BaseButton.vue'
-import { ecosystem } from '@/config/ecosystem'
+import { useEcosystem } from '@/services/provider'
 import { useI18n } from '@/locales'
 
 const { t, lp } = useI18n()
+
+const ecosystem = useEcosystem()
 
 /** Blog 入口（生态内真实域名，来自 ecosystem 数据；无链接则不渲染） */
 const blogUrl = ecosystem.find((entry) => entry.id === 'blog')?.url ?? undefined

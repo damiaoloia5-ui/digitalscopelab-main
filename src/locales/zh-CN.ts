@@ -34,6 +34,8 @@ export const zhCN = {
     backHome: '返回首页',
   },
   ecosystemStatus: {
+    maintenance: '维护中',
+    offline: '暂不可用',
     live: '已上线',
     beta: '测试版',
     alpha: '内测版',
@@ -58,8 +60,8 @@ export const zhCN = {
   home: {
     ecosystem: {
       eyebrow: '生态',
-      title: '一个生态，六个产品',
-      desc: '制图、出版、情报、工具、开源与真题训练——六件独立演进的产品，由一个总站发现与连接。',
+      title: '独立演进的产品生态',
+      desc: '每个产品独立演进，由一个总站发现与连接。以下展示当前公开的产品。',
       // MAIN-CTA-LANG（0.13 §13）：单字「进入」已消灭——按产品给具体动作文案
       ctaByProduct: {
         blog: '阅读博客',
@@ -105,7 +107,7 @@ export const zhCN = {
   products: {
     eyebrow: '产品生态',
     title: '产品目录',
-    desc: 'DigitalScopeLab 的六个产品——制图、出版、情报、工具、开源发布与真题训练。每个产品独立部署、独立演进；入口状态如实标注，未上线不出链接。',
+    desc: 'DigitalScopeLab 当前公开的产品。每个产品独立部署、独立演进；入口状态如实标注，暂不可用的产品不提供入口。',
     memberUnit: '个产品',
     positionLabel: '定位',
     capabilitiesLabel: '核心能力',
@@ -122,25 +124,25 @@ export const zhCN = {
     ctaFallback: '了解产品',
     noEntry: '建设中',
     tocEyebrow: '目录',
-    tocTitle: '六个产品，一页纵览',
+    tocTitle: '公开产品，一页纵览',
     tocDesc: '点击跳转到对应产品章节。',
   },
   toolsPage: {
     eyebrow: '开发者工具',
     title: 'Tools · 开发者工具箱',
-    desc: '十余个常用开发者工具：JSON、JWT、YAML、Base64、UUID、正则、哈希、Markdown、时间戳与 Cron 等。全部在浏览器本地运行，打开即用，输入内容不离开你的设备。',
-    principlesTitle: '使用原则',
+    desc: '浏览已公开的开发者工具及其当前状态。具体功能与使用方式以各工具说明为准。',
+    principlesTitle: '设计原则',
     principles: [
-      { label: '本地运行', desc: '所有计算在浏览器内完成，打开即用。' },
-      { label: '无后端', desc: '不依赖服务端，不存在上传与服务中断。' },
-      { label: '数据不出本机', desc: '输入内容不离开你的设备。' },
+      { label: '本地优先', desc: '优先让计算在浏览器内完成。' },
+      { label: '减少依赖', desc: '尽量减少工具对服务端的依赖。' },
+      { label: '数据自主', desc: '清楚说明输入内容的处理方式。' },
     ],
-    roadmapEyebrow: '路线图',
-    roadmapTitle: '规划方向',
-    roadmapDesc: '以下为已登记的工具方向与清单——全部处于规划/开发状态，上线前不提供任何入口。',
+    roadmapEyebrow: '工具目录',
+    roadmapTitle: '工具与状态',
+    roadmapDesc: '以下列出已公开的工具；每个条目的状态分别展示。',
     firstBatch: '首批',
     plannedTag: '规划中',
-    note: '首批聚焦 SQL、JSON 与编码转换；上线节奏以「动态」页与博客 Devlog 为准。',
+    note: '发布进展请查看「动态」页与各工具的更新说明。',
   },
   updatesPage: {
     eyebrow: '实验室日志',
